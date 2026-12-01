@@ -4,6 +4,7 @@ import type {
   LocationListItem,
   LocationType,
   MapFeature,
+  MapProduct,
   NearbyLocation,
   ProductRole,
 } from '@/types/location'
@@ -176,6 +177,50 @@ export function countFeaturesByType(features: MapFeature[]): LegendEntry[] {
   return [...entries.values()].sort(
     (first, second) => second.count - first.count || first.label.localeCompare(second.label, 'vi'),
   )
+}
+
+export interface ProductCategory {
+  slug: string
+  name: string
+}
+
+export interface ProductCategoryCount extends ProductCategory {
+  location_count: number
+}
+
+/** Danh mục sản phẩm công khai duy nhất tại một địa điểm, khử trùng lặp theo slug. */
+export function uniqueProductCategories(products: MapProduct[] | null | undefined): ProductCategory[] {
+  const categories = new Map<string, ProductCategory>()
+  for (const product of products ?? []) {
+    const slug = product.category_slug?.trim()
+    const name = product.category_name?.trim()
+    if (slug && name && !categories.has(slug)) categories.set(slug, { slug, name })
+  }
+  return [...categories.values()].sort((first, second) => first.name.localeCompare(second.name, 'vi'))
+}
+
+/** Mỗi địa điểm chỉ được tính một lần trong từng danh mục, kể cả khi có sản phẩm trùng nhóm. */
+export function countMapProductCategories(features: MapFeature[]): ProductCategoryCount[] {
+  const counts = new Map<string, ProductCategoryCount & { location_slugs: Set<string> }>()
+  for (const feature of features) {
+    for (const category of uniqueProductCategories(feature.properties.products)) {
+      let entry = counts.get(category.slug)
+      if (!entry) {
+        entry = { ...category, location_count: 0, location_slugs: new Set<string>() }
+        counts.set(category.slug, entry)
+      }
+      if (!entry.location_slugs.has(feature.properties.slug)) {
+        entry.location_slugs.add(feature.properties.slug)
+        entry.location_count += 1
+      }
+    }
+  }
+  return [...counts.values()]
+    .map(({ location_slugs: _locationSlugs, ...entry }) => entry)
+    .sort(
+      (first, second) =>
+        second.location_count - first.location_count || first.name.localeCompare(second.name, 'vi'),
+    )
 }
 
 /**

@@ -6,7 +6,14 @@ import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import type { Coordinate, MapFeature } from '@/types/location'
-import { featureKind, hasValidCoordinates, isInsideLamDong, locationTypeStyle } from '@/utils/location'
+import {
+  countMapProductCategories,
+  featureKind,
+  hasValidCoordinates,
+  isInsideLamDong,
+  locationTypeStyle,
+  uniqueProductCategories,
+} from '@/utils/location'
 import { prefersReducedMotion } from '@/utils/motion'
 
 const props = withDefaults(
@@ -90,6 +97,7 @@ let isUnmounted = false
 const markers = new Map<string, L.Marker>()
 const featuresBySlug = new Map<string, MapFeature>()
 const clusterLayers = new Map<string, L.MarkerClusterGroup>()
+let featureByMarker = new WeakMap<L.Marker, MapFeature>()
 
 let pendingFocus: (() => void) | null = null
 
@@ -129,7 +137,9 @@ function labelledDivIcon(options: L.DivIconOptions, label: string): L.DivIcon {
 }
 
 function markerLabel(feature: MapFeature): string {
-  return `${feature.properties.name}, ${feature.properties.type_label}`
+  const categories = uniqueProductCategories(feature.properties.products)
+  const categoryLabel = categories.length ? `, danh mục sản phẩm: ${categories.map(({ name }) => name).join(', ')}` : ''
+  return `${feature.properties.name}, ${feature.properties.type_label}${categoryLabel}`
 }
 
 function markerIcon(feature: MapFeature, selected: boolean): L.DivIcon {
@@ -162,15 +172,35 @@ function escapeHtml(value: string): string {
 
 function categoryClusterIcon(cluster: L.MarkerCluster, type: string, label: string): L.DivIcon {
   const count = cluster.getChildCount()
+  const categories = countMapProductCategories(
+    cluster.getAllChildMarkers().flatMap((marker) => {
+      const feature = featureByMarker.get(marker)
+      return feature ? [feature] : []
+    }),
+  )
+  const visibleCategories = categories.slice(0, 3)
+  const additionalCount = Math.max(0, categories.length - visibleCategories.length)
   const style = locationTypeStyle(type)
+  const categoryMarkup = visibleCategories
+    .map(
+      (category) =>
+        `<span class="ocop-category-cluster-item" title="${escapeHtml(category.name)}"><span>${escapeHtml(category.name)}</span><b>${category.location_count}</b></span>`,
+    )
+    .join('')
+  const additionalMarkup = additionalCount
+    ? `<span class="ocop-category-cluster-more">+${additionalCount} nhóm</span>`
+    : ''
+  const categoryLabel = categories.length
+    ? `. Danh mục sản phẩm: ${categories.map(({ name, location_count }) => `${name} (${location_count} địa điểm)`).join(', ')}${additionalCount ? `, còn ${additionalCount} nhóm khác` : ''}`
+    : ''
   return labelledDivIcon(
     {
-      html: `<div class="ocop-category-cluster" style="--cluster-color:${style.color};--cluster-on:${style.onColor ?? 'var(--ocop-white)'}"><span>${escapeHtml(label)}</span><strong>${count}</strong></div>`,
+      html: `<div class="ocop-category-cluster" aria-hidden="true" style="--cluster-color:${style.color};--cluster-on:${style.onColor ?? 'var(--ocop-white)'}"><span class="ocop-category-cluster-type">${escapeHtml(label)}</span><strong>${count}</strong>${categoryMarkup || additionalMarkup ? `<div class="ocop-category-cluster-categories">${categoryMarkup}${additionalMarkup}</div>` : ''}</div>`,
       className: 'ocop-category-cluster-anchor',
       iconSize: new L.Point(88, 88),
       iconAnchor: new L.Point(44, 44),
     },
-    `Nhóm ${label}: ${count} địa điểm, bấm để phóng to`,
+    `Nhóm ${label}: ${count} địa điểm${categoryLabel}, bấm để phóng to`,
   )
 }
 
@@ -196,6 +226,12 @@ function tooltipContent(feature: MapFeature): HTMLElement {
   const meta = document.createElement('small')
   meta.textContent = `${feature.properties.type_label} · ${feature.properties.district}`
   wrapper.append(name, document.createElement('br'), meta)
+  const categories = uniqueProductCategories(feature.properties.products)
+  if (categories.length) {
+    const categoryMeta = document.createElement('small')
+    categoryMeta.textContent = `Danh mục sản phẩm: ${categories.map(({ name: categoryName }) => categoryName).join(', ')}`
+    wrapper.append(document.createElement('br'), categoryMeta)
+  }
   return wrapper
 }
 
@@ -232,6 +268,7 @@ function renderMarkers(fitToFeatures: boolean): void {
   clusterLayers.clear()
   markers.clear()
   featuresBySlug.clear()
+  featureByMarker = new WeakMap<L.Marker, MapFeature>()
   const drawn: L.LatLngTuple[] = []
 
   // Điểm không có tọa độ hợp lệ (null, [0,0], ngoài khung Lâm Đồng) bị bỏ qua để không làm hỏng cả bản đồ.
@@ -254,6 +291,7 @@ function renderMarkers(fitToFeatures: boolean): void {
         keyboardEvent.preventDefault()
         emit('select', slug)
       })
+      featureByMarker.set(marker, feature)
       if (props.cluster) {
         let cluster = clusterLayers.get(feature.properties.type)
         if (!cluster) {
@@ -587,11 +625,41 @@ onBeforeUnmount(() => {
   text-align: center;
 }
 
-.ocop-category-cluster span {
+.ocop-category-cluster-type {
   max-width: 68px;
-  overflow-wrap: anywhere;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: var(--ocop-font-size-caption);
   line-height: 1.15;
+}
+
+.ocop-category-cluster-categories {
+  display: grid;
+  max-width: 68px;
+  gap: 1px;
+  font-size: var(--ocop-font-size-caption);
+  line-height: 1.05;
+}
+
+.ocop-category-cluster-item {
+  display: flex;
+  min-width: 0;
+  justify-content: center;
+  gap: 3px;
+}
+
+.ocop-category-cluster-item span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ocop-category-cluster-more {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .ocop-category-cluster strong {

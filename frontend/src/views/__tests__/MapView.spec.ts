@@ -81,7 +81,10 @@ function feature(slug: string, name: string, coordinates: [number, number]): Map
       rating_avg: 0,
       primary_image_url: null,
       subject: { id: 1, name: 'HTX Chè Cầu Đất', district: 'Đà Lạt' },
-      products: [{ id: 10, name: 'Trà xanh Cầu Đất', slug: 'tra-xanh-cau-dat', star: 4, primary_image_url: null }],
+      products: [{
+        id: 10, name: 'Trà xanh Cầu Đất', slug: 'tra-xanh-cau-dat', star: 4, primary_image_url: null,
+        category_slug: 'tra', category_name: 'Trà',
+      }],
     },
   }
 }
@@ -134,7 +137,10 @@ function shopFeature(slug: string, name: string, coordinates: [number, number], 
       contact_phone: '0263 379 8888',
       website: 'https://example.com/',
       products: [
-        { id: 10, name: 'Dâu tây sấy dẻo', slug: 'dau-tay-say-deo', star: 3, primary_image_url: null, role },
+        {
+          id: 10, name: 'Dâu tây sấy dẻo', slug: 'dau-tay-say-deo', star: 3, primary_image_url: null, role,
+          category_slug: 'dau-tay', category_name: 'Dâu tây',
+        },
       ],
     },
   }
@@ -196,6 +202,7 @@ describe('MapView', () => {
     expect(wrapper.get('#map-selected-title').text()).toBe('Cầu Đất Farm')
     expect(wrapper.get('.map-info-overlay').text()).toContain('HTX Chè Cầu Đất')
     expect(wrapper.get('.map-info-overlay').text()).toContain('Trà xanh Cầu Đất')
+    expect(wrapper.get('.map-info-categories').text()).toBe('Trà')
     expect(wrapper.get('.external-directions').attributes('href')).toContain('11.879583%2C108.547398')
 
     map.vm.$emit('select', 'vuon-hong-nha-tom')

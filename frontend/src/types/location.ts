@@ -126,6 +126,8 @@ export interface MapProduct {
   slug: string
   star: number
   primary_image_url: string | null
+  category_slug?: string | null
+  category_name?: string | null
   role?: ProductRole
 }
 

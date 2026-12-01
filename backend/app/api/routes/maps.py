@@ -92,10 +92,11 @@ def get_map_locations(
             location_ocop_products.c.location_id.in_(products_by_location),
             *public_product_filters(),
         )
-        .options(selectinload(Product.images))
+        .options(selectinload(Product.images), joinedload(Product.category))
         .order_by(Product.name.asc(), Product.id.asc())
     ).all()
     for location_id, role, product in product_rows:
+        category = product.category
         products_by_location[location_id].append(
             MapProductRead(
                 id=product.id,
@@ -103,6 +104,8 @@ def get_map_locations(
                 slug=product.slug,
                 star=product.star,
                 primary_image_url=product.images[0].image_url if product.images else None,
+                category_slug=category.slug if category.is_visible else None,
+                category_name=category.name if category.is_visible else None,
                 role=role,
             )
         )

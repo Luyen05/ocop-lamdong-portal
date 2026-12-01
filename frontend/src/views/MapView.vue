@@ -49,6 +49,7 @@ import {
   sortVietnamese,
   splitMappableFeatures,
   telephoneHref,
+  uniqueProductCategories,
 } from '@/utils/location'
 import { scrollBehavior } from '@/utils/motion'
 
@@ -226,6 +227,7 @@ const selectedHasOwnImage = computed(
 const selectedFeature = computed(
   () => displayFeatures.value.find((feature) => feature.properties.slug === selectedSlug.value) ?? null,
 )
+const selectedProductCategories = computed(() => uniqueProductCategories(selectedFeature.value?.properties.products))
 /** Đánh giá, số sản phẩm, giờ mở cửa: chỉ nối mục có dữ liệu để không thừa dấu chấm ở đầu dòng. */
 const selectedMeta = computed(() => {
   const properties = selectedFeature.value?.properties
@@ -1179,6 +1181,9 @@ onBeforeUnmount(() => {
             <p v-if="selectedFeature.properties.description" class="map-info-description">
               {{ selectedFeature.properties.description }}
             </p>
+            <ul v-if="selectedProductCategories.length" class="map-info-categories" aria-label="Danh mục sản phẩm">
+              <li v-for="category in selectedProductCategories" :key="category.slug">{{ category.name }}</li>
+            </ul>
             <ul v-if="selectedFeature.properties.services?.length" class="map-info-services" aria-label="Dịch vụ">
               <li v-for="service in selectedFeature.properties.services.slice(0, 4)" :key="service">{{ service }}</li>
             </ul>
@@ -1606,7 +1611,8 @@ onBeforeUnmount(() => {
   -webkit-line-clamp: 2;
 }
 
-.map-info-services {
+.map-info-services,
+.map-info-categories {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ocop-space-1);
@@ -1615,12 +1621,18 @@ onBeforeUnmount(() => {
   list-style: none;
 }
 
-.map-info-services li {
+.map-info-services li,
+.map-info-categories li {
   padding: 3px 8px;
   border-radius: var(--ocop-radius-pill);
   background: var(--ocop-mint-soft);
   color: var(--ocop-primary-900);
   font-size: var(--ocop-font-size-caption);
+}
+
+.map-info-categories li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .map-info-products {

@@ -22,6 +22,7 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ### Thêm
 
+- Danh mục sản phẩm công khai trên marker, tooltip, thẻ địa điểm và cụm bản đồ; cụm hiển thị tối đa ba nhóm nổi bật cùng số địa điểm mỗi nhóm và `+N nhóm`, không làm thay đổi tổng số điểm hay hành vi phóng to.
 - Tuyến tham quan (giao diện): bản đồ có mục "Tuyến tham quan"; chọn tuyến (URL `tour`) thì chỉ hiện các chặng, nối bằng đường nét đứt theo thứ tự, kèm danh sách chặng có ghi chú; tuyến không còn công khai thì tự bỏ và báo.
 - Tuyến tham quan (backend): bảng `tourism_routes`, `tourism_route_stops` (migration `016_tuyen_tham_quan.sql`), `GET /tours` và `GET /tours/{slug}` (chỉ tuyến published, chỉ chặng còn công khai, đúng thứ tự).
 - Bản đồ số mới (giao diện): lớp Tất cả / Du lịch / Cửa hàng với số điểm từng lớp (lọc phía client nên chuyển lớp tức thì, lớp lưu trên URL `kind`); ghim cửa hàng và cơ sở sản xuất là hình vuông bo góc màu vàng dã quỳ, điểm du lịch giữ ghim giọt nước theo loại hình (phân biệt bằng hình dạng, không chỉ màu); thống kê đầu panel; chip lọc theo nhóm sản phẩm (`category`); lọc theo sản phẩm (`product`) với nhãn vai trò "Bán/Sản xuất/Giới thiệu tại đây" và đường nét đứt nối nơi sản xuất với nơi bán; lọc theo chủ thể (`subject`); chế độ danh sách "Danh sách / Chi tiết"; thẻ điểm có thêm điện thoại, website, giá vé (chỉ điểm du lịch), toàn bộ dịch vụ, sản phẩm kèm vai trò và liên kết "Xem nơi mua và sản xuất", liên kết chủ thể. Bộ lọc sản phẩm hoặc chủ thể không còn công khai thì tự bỏ và báo cho người dùng.
