@@ -81,7 +81,6 @@ const loadError = ref('')
 
 let map: L.Map | null = null
 let markerLayer: L.LayerGroup | null = null
-let clusterLayer: L.MarkerClusterGroup | null = null
 let userLayer: L.LayerGroup | null = null
 let routeLayer: L.Polyline | null = null
 let linkLayer: L.LayerGroup | null = null
@@ -90,6 +89,7 @@ let resizeObserver: ResizeObserver | null = null
 let isUnmounted = false
 const markers = new Map<string, L.Marker>()
 const featuresBySlug = new Map<string, MapFeature>()
+const clusterLayers = new Map<string, L.MarkerClusterGroup>()
 
 let pendingFocus: (() => void) | null = null
 
@@ -151,16 +151,26 @@ function markerIcon(feature: MapFeature, selected: boolean): L.DivIcon {
   )
 }
 
-function clusterIcon(cluster: L.MarkerCluster): L.DivIcon {
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+}
+
+function categoryClusterIcon(cluster: L.MarkerCluster, type: string, label: string): L.DivIcon {
   const count = cluster.getChildCount()
-  const size = count < 10 ? 'small' : count < 100 ? 'medium' : 'large'
+  const style = locationTypeStyle(type)
   return labelledDivIcon(
     {
-      html: `<div><span>${count}</span></div>`,
-      className: `marker-cluster marker-cluster-${size}`,
-      iconSize: new L.Point(40, 40),
+      html: `<div class="ocop-category-cluster" style="--cluster-color:${style.color};--cluster-on:${style.onColor ?? 'var(--ocop-white)'}"><span>${escapeHtml(label)}</span><strong>${count}</strong></div>`,
+      className: 'ocop-category-cluster-anchor',
+      iconSize: new L.Point(88, 88),
+      iconAnchor: new L.Point(44, 44),
     },
-    `Nhóm ${count} điểm, bấm để phóng to`,
+    `Nhóm ${label}: ${count} địa điểm, bấm để phóng to`,
   )
 }
 
@@ -215,8 +225,11 @@ function useTileProvider(index: number): void {
 }
 
 function renderMarkers(fitToFeatures: boolean): void {
-  if (!map || !markerLayer) return
-  markerLayer.clearLayers()
+  if (!map) return
+  if (!props.cluster && !markerLayer) return
+  if (markerLayer) markerLayer.clearLayers()
+  for (const cluster of clusterLayers.values()) cluster.remove()
+  clusterLayers.clear()
   markers.clear()
   featuresBySlug.clear()
   const drawn: L.LatLngTuple[] = []
@@ -241,7 +254,29 @@ function renderMarkers(fitToFeatures: boolean): void {
         keyboardEvent.preventDefault()
         emit('select', slug)
       })
-      marker.addTo(markerLayer)
+      if (props.cluster) {
+        let cluster = clusterLayers.get(feature.properties.type)
+        if (!cluster) {
+          cluster = L.markerClusterGroup({
+            showCoverageOnHover: false,
+            maxClusterRadius: 48,
+            disableClusteringAtZoom: 16,
+            iconCreateFunction: (childCluster: L.MarkerCluster) =>
+              categoryClusterIcon(childCluster, feature.properties.type, feature.properties.type_label),
+          })
+          cluster.on('clusterkeypress', (event: L.LeafletEvent) => {
+            const keyboardEvent = (event as L.LeafletKeyboardEvent).originalEvent
+            if (keyboardEvent?.key !== ' ' && keyboardEvent?.keyCode !== 32) return
+            keyboardEvent.preventDefault()
+            ;(event as unknown as { layer: L.MarkerCluster }).layer.zoomToBounds({ padding: [24, 24] })
+          })
+          cluster.addTo(map)
+          clusterLayers.set(feature.properties.type, cluster)
+        }
+        marker.addTo(cluster)
+      } else {
+        marker.addTo(markerLayer as L.LayerGroup)
+      }
       markers.set(slug, marker)
       featuresBySlug.set(slug, feature)
       drawn.push([latitude, longitude])
@@ -274,8 +309,10 @@ function focusSelected(previousSlug: string | null = null): void {
   marker.closeTooltip()
   const reveal = () => {
     if (!map || props.selectedSlug !== slug) return
-    if (clusterLayer) {
-      clusterLayer.zoomToShowLayer(marker, () => {
+    const feature = featuresBySlug.get(slug)
+    const cluster = feature ? clusterLayers.get(feature.properties.type) : undefined
+    if (cluster) {
+      cluster.zoomToShowLayer(marker, () => {
         marker.closeTooltip()
         keepSelectedInView()
         emitSelectedPosition()
@@ -288,7 +325,10 @@ function focusSelected(previousSlug: string | null = null): void {
   const target = marker.getLatLng()
   const targetZoom = Math.max(map.getZoom(), 14)
   if (!canAnimateMap()) {
-    if (!clusterLayer) map.setView(target, Math.max(map.getZoom(), 13))
+    const feature = featuresBySlug.get(slug)
+    if (!feature || !clusterLayers.has(feature.properties.type)) {
+      map.setView(target, Math.max(map.getZoom(), 13))
+    }
     reveal()
     return
   }
@@ -414,23 +454,10 @@ async function initialize(): Promise<void> {
       ;(window as unknown as { L: typeof L }).L = L
       await import('leaflet.markercluster')
       if (isUnmounted || !map) return
-      clusterLayer = L.markerClusterGroup({
-        showCoverageOnHover: false,
-        maxClusterRadius: 48,
-        iconCreateFunction: clusterIcon,
-      })
-      // Thư viện cụm chỉ xử lý Enter (clusterkeypress); bổ sung Space cho nhất quán với nút.
-      clusterLayer.on('clusterkeypress', (event: L.LeafletEvent) => {
-        const keyboardEvent = (event as L.LeafletKeyboardEvent).originalEvent
-        if (keyboardEvent?.key !== ' ' && keyboardEvent?.keyCode !== 32) return
-        keyboardEvent.preventDefault()
-        ;(event as unknown as { layer: L.MarkerCluster }).layer.zoomToBounds({ padding: [24, 24] })
-      })
-      markerLayer = clusterLayer
     } else {
       markerLayer = L.layerGroup()
+      markerLayer.addTo(map)
     }
-    markerLayer.addTo(map)
     userLayer = L.layerGroup().addTo(map)
 
     renderMarkers(true)
@@ -474,7 +501,7 @@ onBeforeUnmount(() => {
   map?.remove()
   map = null
   markerLayer = null
-  clusterLayer = null
+  clusterLayers.clear()
   userLayer = null
   routeLayer = null
   linkLayer = null
@@ -539,15 +566,41 @@ onBeforeUnmount(() => {
   font-size: var(--ocop-font-size-caption);
 }
 
-/* Cụm ghim: màu trung tính của hệ thiết kế, không dùng xanh/vàng mặc định vì vàng là màu của cửa hàng. */
-.leaflet-container .marker-cluster {
-  background: color-mix(in srgb, var(--ocop-mist-900) 24%, transparent);
+/* Cụm theo loại hình: tên loại lấy từ dữ liệu, số lượng lấy từ marker con. */
+.leaflet-container .ocop-category-cluster-anchor {
+  border: 0;
+  background: transparent;
 }
 
-.leaflet-container .marker-cluster div {
-  background: var(--ocop-mist-900);
-  color: var(--ocop-white);
-  font-weight: var(--ocop-font-weight-semibold);
+.ocop-category-cluster {
+  display: grid;
+  width: 88px;
+  min-height: 88px;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  border: 3px solid var(--ocop-white);
+  border-radius: 50%;
+  background: var(--cluster-color, var(--ocop-mist-900));
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--ocop-neutral-900) 30%, transparent);
+  color: var(--cluster-on, var(--ocop-white));
+  text-align: center;
+}
+
+.ocop-category-cluster span {
+  max-width: 68px;
+  overflow-wrap: anywhere;
+  font-size: var(--ocop-font-size-caption);
+  line-height: 1.15;
+}
+
+.ocop-category-cluster strong {
+  min-width: 26px;
+  border-radius: var(--ocop-radius-pill);
+  background: var(--ocop-white);
+  color: var(--ocop-mist-950);
+  font-size: var(--ocop-font-size-small);
+  line-height: 26px;
 }
 
 /* Nút phóng to, thu nhỏ đủ vùng chạm. */

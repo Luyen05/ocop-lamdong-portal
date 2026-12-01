@@ -5,6 +5,7 @@ import { defineComponent, reactive } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import MapView from '@/views/MapView.vue'
+import { authStore } from '@/stores/auth'
 import { getCategories } from '@/services/categories'
 import {
   getLocationFilterOptions,
@@ -42,6 +43,12 @@ vi.mock('@/services/locations', () => ({
 
 vi.mock('@/services/categories', () => ({
   getCategories: vi.fn(),
+}))
+
+vi.mock('@/stores/auth', () => ({
+  authStore: {
+    currentUser: { value: null },
+  },
 }))
 
 const resetView = vi.fn()
@@ -148,6 +155,7 @@ const mountView = () =>
 describe('MapView', () => {
   beforeEach(() => {
     route.query = {}
+    ;(authStore.currentUser as { value: { role: string } | null }).value = null
     vi.clearAllMocks()
     vi.mocked(getMapLocations).mockResolvedValue({ type: 'FeatureCollection', features })
     vi.mocked(getLocationFilterOptions).mockResolvedValue({
@@ -161,6 +169,17 @@ describe('MapView', () => {
       page_size: 100,
       total: 1,
     })
+  })
+
+  it('chi hien nut them dia diem cho chu the da dang nhap', async () => {
+    const guestWrapper = mountView()
+    await flushPromises()
+    expect(guestWrapper.find('[data-test="map-add-location"]').exists()).toBe(false)
+
+    ;(authStore.currentUser as { value: { role: string } | null }).value = { role: 'subject' }
+    const subjectWrapper = mountView()
+    await flushPromises()
+    expect(subjectWrapper.get('[data-test="map-add-location"]').attributes('aria-label')).toBe('Thêm địa điểm')
   })
 
   it('hien thi diem tren ban do va chon diem tu danh sach', async () => {

@@ -7,6 +7,7 @@ import MapLegend from '@/components/map/MapLegend.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { getApiErrorMessage } from '@/services/api-error'
 import { getCategories } from '@/services/categories'
+import { authStore } from '@/stores/auth'
 import {
   getLocationFilterOptions,
   getMapLocations,
@@ -90,6 +91,7 @@ interface SubjectContext {
 
 const route = useRoute()
 const router = useRouter()
+const canAddLocation = computed(() => authStore.currentUser.value?.role === 'subject')
 
 // Mọi điểm theo bộ lọc gửi lên máy chủ; lớp (kind) lọc tiếp ở phía client để chuyển lớp tức thì và đếm đủ số điểm mỗi lớp.
 const allFeatures = ref<MapFeature[]>([])
@@ -1063,6 +1065,16 @@ onBeforeUnmount(() => {
           @selected-position="selectedMarkerPosition = $event"
         />
         <div class="map-tools" role="group" aria-label="Điều khiển bản đồ">
+          <RouterLink
+            v-if="canAddLocation"
+            :to="{ name: 'subject-location-create' }"
+            class="map-add-location"
+            aria-label="Thêm địa điểm"
+            title="Thêm địa điểm"
+            data-test="map-add-location"
+          >
+            <AppIcon name="plus" :size="18" />
+          </RouterLink>
           <button
             v-if="!isCompact"
             ref="panelToggle"
@@ -2105,7 +2117,8 @@ onBeforeUnmount(() => {
   gap: var(--ocop-space-2);
 }
 
-.map-tools button {
+.map-tools button,
+.map-tools .map-add-location {
   display: grid;
   width: 44px;
   height: 44px;
@@ -2118,11 +2131,13 @@ onBeforeUnmount(() => {
   color: var(--ocop-navy);
 }
 
-.map-tools button:hover {
+.map-tools button:hover,
+.map-tools .map-add-location:hover {
   background: var(--ocop-surface-muted);
 }
 
-.map-tools button:focus-visible {
+.map-tools button:focus-visible,
+.map-tools .map-add-location:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--ocop-primary-500) 60%, transparent);
   outline-offset: 2px;
 }
