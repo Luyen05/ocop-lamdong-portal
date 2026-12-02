@@ -1,7 +1,7 @@
 """Thu thập danh mục sản phẩm OCOP từ nongsandalatlamdong.vn (cổng của Sở Nông nghiệp và Môi trường).
 
 Chỉ dùng thư viện chuẩn. Ghi kết quả ra data/ocop/nongsan_lamdong_raw.json.
-Chỉ lấy dữ liệu công khai của doanh nghiệp (tên, địa chỉ trụ sở, website); KHÔNG lấy
+Chỉ lấy dữ liệu công khai của doanh nghiệp (tên, địa chỉ trụ sở, website, tọa độ trên bản đồ); KHÔNG lấy
 số điện thoại, email, mã số thuế, người liên lạc.
 
 Cách chạy (từ thư mục gốc repo):
@@ -123,11 +123,16 @@ def parse_saler(page: str, page_url: str) -> dict:
         value = clean(m.group(1)) if m else ""
         return value or None
     name = re.search(r"<h2><a[^>]*><b>(.*?)</b>", text, re.S)
-    logo = re.search(r"pi-img-wrapper'>.*?<img src='([^']+)'", page, re.S)
+    # Tọa độ đơn vị tự đánh dấu trên bản đồ; (0, 0) nghĩa là chưa nhập.
+    point = re.search(r"google\.maps\.LatLng\(\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)\s*\)", page)
+    latitude, longitude = (float(point.group(1)), float(point.group(2))) if point else (0.0, 0.0)
+    has_point = bool(point) and not (latitude == 0 and longitude == 0)
     return {
         "name": clean(name.group(1)) if name else None,
         "address": field("Địa chỉ"),
         "website": field("Website"),
+        "latitude": round(latitude, 6) if has_point else None,
+        "longitude": round(longitude, 6) if has_point else None,
     }
 
 

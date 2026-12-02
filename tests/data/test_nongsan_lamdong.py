@@ -28,7 +28,7 @@ def test_raw_products_are_ocop_rated_and_linked():
 def test_raw_has_no_personal_contact_fields():
     data = load()
     for saler in data["salers"]:
-        assert set(saler) == {"id", "url", "name", "address", "website"}
+        assert set(saler) == {"id", "url", "name", "address", "website", "latitude", "longitude"}
     text = RAW.read_text(encoding="utf-8")
     assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", text)
 
@@ -46,3 +46,30 @@ def test_seed_matches_raw_and_is_safe_to_rerun():
     # Tài khoản kỹ thuật bị khóa, không có địa chỉ email thật hay số điện thoại.
     assert "@local.invalid" in seed
     assert not re.search(r"[\w.+-]+@(?!local\.invalid)[\w-]+\.[\w.]+", seed)
+
+
+LOCATIONS_SEED = ROOT / "database" / "seed_nongsan_locations.sql"
+
+
+def test_saler_coordinates_are_missing_or_inside_lam_dong():
+    salers = load()["salers"]
+    with_point = [s for s in salers if s["latitude"] is not None]
+    assert len(with_point) > 50
+    for saler in salers:
+        assert (saler["latitude"] is None) == (saler["longitude"] is None)
+    for saler in with_point:
+        assert 10.3 <= saler["latitude"] <= 12.95 and 107.0 <= saler["longitude"] <= 109.3
+
+
+def test_locations_seed_matches_salers_with_coordinates():
+    seed = LOCATIONS_SEED.read_text(encoding="utf-8")
+    expected = {s["id"] for s in load()["salers"] if s["latitude"] is not None}
+    slugs = re.findall(r"'(nongsan-diem-(\d+)-[a-z0-9-]+)'", seed)
+    assert {int(saler_id) for _, saler_id in slugs} == expected
+    assert len({slug for slug, _ in slugs}) == len(slugs)
+    assert "'workshop'" in seed and "'admin_import'" in seed
+    assert seed.count("BEGIN;") == 1 and seed.rstrip().endswith("COMMIT;")
+    # Không có điểm (0, 0) hay số điện thoại, email.
+    assert not re.search(r", 0\.0, 0\.0, 'https", seed)
+    assert not re.search(r"[\w.+-]+@(?!local\.invalid)[\w-]+\.[\w.]+", seed)
+

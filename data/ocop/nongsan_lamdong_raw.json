@@ -187,931 +187,1197 @@
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=2",
    "name": "Hợp tác xã DVNN tổng hợp Trường Gia Phát",
    "address": "151/6 Phát Chi – Trạm Hành – Đà Lạt – Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.96032,
+   "longitude": 108.448975
   },
   {
    "id": 13,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=13",
    "name": "Công ty TNHH Tám Trình",
    "address": "A1, Quang Trung I, Gia Lâm, huyện Lâm Hà, Lâm Đồng.",
-   "website": null
+   "website": null,
+   "latitude": 11.810122,
+   "longitude": 108.329597
   },
   {
    "id": 14,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=14",
    "name": "Công ty TNHH cà phê nguyên chất Thái Châu",
    "address": "110 Trần Đại Nghĩa, P.8, Tp Đà Lạt",
-   "website": "wwwthaichaucoffee.com"
+   "website": "wwwthaichaucoffee.com",
+   "latitude": 11.977614,
+   "longitude": 108.452568
   },
   {
    "id": 21,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=21",
    "name": "Công ty TNHH KDNS Phước Sơn",
    "address": "Thôn 6, Gia Lâm, Lâm Hà, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 23,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=23",
    "name": "Công ty Cổ phần trà Long Đỉnh",
    "address": "Thôn Phúc Tân, xã Phúc Thọ, huyện Lâm Hà",
-   "website": "www.longdinhtea.com"
+   "website": "www.longdinhtea.com",
+   "latitude": 11.831598,
+   "longitude": 108.143897
   },
   {
    "id": 26,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=26",
    "name": "Công ty TNHH Cà phê Hân Vinh",
    "address": "Khu Đông Anh 2, TT. Nam Ban, H. Lâm Hà, T. Lâm Đồng",
-   "website": "hanvinhcoffee.vn"
+   "website": "hanvinhcoffee.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 41,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=41",
    "name": "Công ty TNHH Daisy International",
    "address": "Thôn Tupoh, xã Đachais, huyện Lạc Dương, Lâm Đồng.",
-   "website": "www.chappicoffee.com"
+   "website": "www.chappicoffee.com",
+   "latitude": 12.144855,
+   "longitude": 108.632115
   },
   {
    "id": 44,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=44",
    "name": "Chi nhánh Công ty cổ phần sản xuất Globeans",
    "address": "Quốc lộ 27, Thôn 1, Xã Liêng Srônh, Huyện Đam Rông",
-   "website": null
+   "website": null,
+   "latitude": 12.032437,
+   "longitude": 108.138642
   },
   {
    "id": 45,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=45",
    "name": "Hợp tác xã Dược Liệu Như Ý",
    "address": "14 thôn 2, xã Đạ Ròn, huyện Đơn Dương, tỉnh Lâm Đồng",
-   "website": "Duoclieunhuy.com"
+   "website": "Duoclieunhuy.com",
+   "latitude": 11.777912,
+   "longitude": 108.430739
   },
   {
    "id": 46,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=46",
    "name": "Công ty TNHH Trà Ngọc Duy",
    "address": "Văn phòng: 73/17 Phan ChuTrinh, p9, tp Đà Lạt",
-   "website": "https://trangocduy.com/"
+   "website": "https://trangocduy.com/",
+   "latitude": 11.952094,
+   "longitude": 108.467535
   },
   {
    "id": 47,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=47",
    "name": "Công ty Cổ phần Dược Lâm Đồng - LADOPHAR",
    "address": "Văn phòng: 18 Ngô Quyền, P6, Tp Đà Lạt, Lâm Đồng",
-   "website": "https://ladopharma.com/"
+   "website": "https://ladopharma.com/",
+   "latitude": 11.95095,
+   "longitude": 108.430916
   },
   {
    "id": 50,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=50",
    "name": "Công ty TNHH Thương mại và Dịch vụ Sao vàng Macca",
    "address": "Thôn Vinh Quang, xã Hoài Đức, huyện Lâm Hà , tỉnh Lâm Đồng",
-   "website": "maccasaovang.vn"
+   "website": "maccasaovang.vn",
+   "latitude": 11.472514,
+   "longitude": 107.947888
   },
   {
    "id": 51,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=51",
    "name": "Công ty cổ phần Nguyên Long",
    "address": "Đạ Đum, Xã Đạ Sar, Huyện Lạc Dương, Tỉnh Lâm Đồng, Việt Nam",
-   "website": "nguyenlongmushroom.com"
+   "website": "nguyenlongmushroom.com",
+   "latitude": 12.08518,
+   "longitude": 108.53186
   },
   {
    "id": 52,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=52",
    "name": "Hợp tác xã DV Nông Nghiệp TH Đất Làng Cầu Đất",
    "address": "Thôn Đất Làng , Xã Xuân Trường, TP Đà Lạt, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.890866,
+   "longitude": 108.560342
   },
   {
    "id": 54,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=54",
    "name": "Hợp tác xã liên kết mắc ca macadamia Di Linh",
    "address": "119 Tân Lạc 1, xã Đinh Lạc, huyện Di Linh, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.633323,
+   "longitude": 108.122981
   },
   {
    "id": 56,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=56",
    "name": "Công ty TNHH nông sản Đa Nhim",
    "address": "Đường Nguyễn Du, Thôn Quảng Lạc, Xã D'Ran, Tỉnh Lâm Đồng",
-   "website": "gieostore.com"
+   "website": "gieostore.com",
+   "latitude": 11.849869,
+   "longitude": 108.603699
   },
   {
    "id": 57,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=57",
    "name": "Hợp tác xã Nông nghiệp và dịch vụ Tân Hưng Phát",
    "address": "Thôn Trung Hưng, xã Gia Viễn, Cát Tiên, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.634845,
+   "longitude": 107.37307
   },
   {
    "id": 59,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=59",
    "name": "HTX NN và DV Tổng hợp Cát Tiên",
    "address": "Địa chỉ: TDP 13, thị trấn Cát Tiên, Cát Tiên, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.567902,
+   "longitude": 107.369328
   },
   {
    "id": 75,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=75",
    "name": "Công Ty Cổ Phần Viên Sơn",
    "address": "Km 06, Quốc Lộ 27, thôn An Tĩnh, xã Liên Hiệp, huyện Đức Trọng, Lâm Đồng",
-   "website": "www.gardenmountain.com.vn"
+   "website": "www.gardenmountain.com.vn",
+   "latitude": 11.764567,
+   "longitude": 108.399375
   },
   {
    "id": 85,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=85",
    "name": "Công ty trang trại Trường Phúc",
    "address": "450 Nguyễn Tử Lực, phường 8, TP Đà Lạt, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.964417,
+   "longitude": 108.452922
   },
   {
    "id": 105,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=105",
    "name": "Công ty TNHH Mật Ong Thái Dương",
    "address": "444 Thống Nhất -thị trấn Liên Nghĩa - Huyện Đức Trọng - Lâm Đồng",
-   "website": "thaiduonghoney.com"
+   "website": "thaiduonghoney.com",
+   "latitude": 11.72,
+   "longitude": 108.377048
   },
   {
    "id": 109,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=109",
    "name": "Công ty TNHH SX TM Mật Ong Việt Ý",
    "address": "21/23 Ỷ Lan, Thôn 3, Xã Đại Lào, Tp. Bảo Lộc, tỉnh Lâm Đồng",
-   "website": "www.vihoney.vn"
+   "website": "www.vihoney.vn",
+   "latitude": 11.498939,
+   "longitude": 107.746468
   },
   {
    "id": 123,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=123",
    "name": "Hợp tác xã dịch vụ nông nghiệp Tổng hợp Phước Lộc",
    "address": "tổ 01, thôn Lộc Qúy, xã Xuân Thọ, thành phố Đà Lạt, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.946117,
+   "longitude": 108.510304
   },
   {
    "id": 149,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=149",
    "name": "Công ty TNHH Phúc Bồn Tử Huỳnh Trung Quân",
    "address": "18B tổ 9, Bắc Hội, Hiệp Thạnh, Đức Trọng, tỉnh Lâm Đồng",
-   "website": "Phucbontu.net"
+   "website": "Phucbontu.net",
+   "latitude": 11.778718,
+   "longitude": 108.423297
   },
   {
    "id": 151,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=151",
    "name": "Công ty TNHH sản xuất thương mại Long Thủy",
    "address": "Quốc lộ 20, xóm 2, thôn 6, xã Lộc An, huyên Bảo Lâm, tỉnh Lâm Đồng",
-   "website": "www.saurienglongthuy.com"
+   "website": "www.saurienglongthuy.com",
+   "latitude": 11.495128,
+   "longitude": 107.941975
   },
   {
    "id": 154,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=154",
    "name": "HTX NN&DV trái cây Mỹ Đức",
    "address": "Thôn 6, xã Mỹ Đức, huyện Đạ Tẻh, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.567842,
+   "longitude": 107.523089
   },
   {
    "id": 156,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=156",
    "name": "Hợp tác xã Thương mại, Dịch vụ Bình Minh",
    "address": "Thôn 1, Xã Lộc Ngãi, Huyện Bảo Lâm, Lâm Đồng",
-   "website": "www.htxbinhminh.com"
+   "website": "www.htxbinhminh.com",
+   "latitude": 11.625299,
+   "longitude": 107.844673
   },
   {
    "id": 157,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=157",
    "name": "Hợp tác xã Laba Banana Đạ K’Nàng",
    "address": "thôn Đạ Mur, xã Đạ Knàng, huyện Đam Rông, tỉnh Lâm Đồng",
-   "website": "www.labaqueen.vn"
+   "website": "www.labaqueen.vn",
+   "latitude": 11.903862,
+   "longitude": 108.135136
   },
   {
    "id": 163,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=163",
    "name": "Công ty TNHH Thực Phẩm Đại Bình Dương",
    "address": "Số 52 thôn Lạc Xuân 1, xã Lạc Xuân, huyện Đơn Dương, tỉnh Lâm Đồng",
-   "website": "www.daibinhduong.com"
+   "website": "www.daibinhduong.com",
+   "latitude": 11.777936,
+   "longitude": 108.605347
   },
   {
    "id": 164,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=164",
    "name": "Công ty TNHH Hoàng Anh Maca",
    "address": "Thôn K’Rái 2, Xã Ka Đơn, Huyện Đơn Dương.",
-   "website": null
+   "website": null,
+   "latitude": 11.712371,
+   "longitude": 108.492928
   },
   {
    "id": 165,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=165",
    "name": "Công ty TNHH Sản xuất Thương mại Hồng Ân",
    "address": "thôn Ninh Hòa, xã Ninh Gia, huyện Đức Trọng",
-   "website": null
+   "website": null,
+   "latitude": 11.646643,
+   "longitude": 108.302187
   },
   {
    "id": 166,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=166",
    "name": "Công ty TNHH SX-TM-DV Ngô Mai Hoa",
    "address": "Số 41 Tô Hiến Thành, Thị trấn Liên Nghĩa, Đức Trọng",
-   "website": null
+   "website": null,
+   "latitude": 11.735857,
+   "longitude": 108.378429
   },
   {
    "id": 168,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=168",
    "name": "Công ty TNHH cà phê rang xay Phú Đoan",
    "address": "Số 206-207, Quốc Lộ 20, Thôn 8, Xã Liên Đầm, Huyện Di Linh, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.55312,
+   "longitude": 108.012018
   },
   {
    "id": 169,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=169",
    "name": "Công ty TNHH Mắc Ca Mai Thao",
    "address": "Số 51, Thôn 8, Gia Hiệp, Di Linh",
-   "website": null
+   "website": null,
+   "latitude": 11.627029,
+   "longitude": 108.16139
   },
   {
    "id": 170,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=170",
    "name": "Công ty cổ phần trà Cầu Đất Đà Lạt",
    "address": "Thôn Trường Thọ, xã Trạm Hành, thành phố Đà Lạt, tỉnh Lâm Đồng.",
-   "website": "https://caudatfarm.com/"
+   "website": "https://caudatfarm.com/",
+   "latitude": 11.88457,
+   "longitude": 108.564148
   },
   {
    "id": 171,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=171",
    "name": "Cơ sở Thuần Trịnh",
    "address": "Số 100 Trần Phú 2, xã Đinh Lạc, huyện Di Linh, tỉnh Lâm Đồng.",
-   "website": null
+   "website": null,
+   "latitude": 11.630425,
+   "longitude": 108.146701
   },
   {
    "id": 172,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=172",
    "name": "Cơ sở sản xuất Di Linh mắc ca",
    "address": "Số 24, Thôn 1, Hòa Nam, Di Linh",
-   "website": null
+   "website": null,
+   "latitude": 11.538514,
+   "longitude": 107.945916
   },
   {
    "id": 174,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=174",
    "name": "Danh Trà cà phê Làn Hương Văn Hương",
    "address": "Số 14 Trần Phú, Lộc Sơn, Tp. Bảo Lộc",
-   "website": null
+   "website": null,
+   "latitude": 11.52979,
+   "longitude": 107.835831
   },
   {
    "id": 176,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=176",
    "name": "Công ty TNHH Lê Dương",
    "address": "Thôn 3, xã Lộc Bảo, huyện Bảo Lâm",
-   "website": null
+   "website": null,
+   "latitude": 11.475558,
+   "longitude": 107.905608
   },
   {
    "id": 177,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=177",
    "name": "Cơ sở sản xuất chế biến Trà Hoa Vàng Trịnh Anh",
    "address": "Số 54 Phạm Ngọc Thạch, Tổ dân phố 5, thị trấn Mađaguôi, Đạ Huoai, Lâm Đồng",
-   "website": "hoavangdahuoai.wixsite.com/home"
+   "website": "hoavangdahuoai.wixsite.com/home",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 179,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=179",
    "name": "Cơ sở SX - KD trái cây Thái Sơn",
    "address": "Thôn 3, Triệu Hải, Đạ Tẻh",
-   "website": null
+   "website": null,
+   "latitude": 11.572348,
+   "longitude": 107.509227
   },
   {
    "id": 180,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=180",
    "name": "Công ty TNHH Chánh Thu",
    "address": "Xã Đạ Lây, Đa Tẻh",
-   "website": null
+   "website": null,
+   "latitude": 11.526261,
+   "longitude": 107.417144
   },
   {
    "id": 181,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=181",
    "name": "Cơ sở SXKD Hoàng Thị Sinh",
    "address": "TDP 3C, Thị trấn Đạ Tẻh, huyện Đạ Tẻh.",
-   "website": null
+   "website": null,
+   "latitude": 11.504385,
+   "longitude": 107.485911
   },
   {
    "id": 182,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=182",
    "name": "Cơ sở Kinh Doanh Nguyễn Thị Lợi",
    "address": "Thôn Hương Vân, xã Đạ Lây, huyện Đạ Tẻh.",
-   "website": null
+   "website": null,
+   "latitude": 11.536191,
+   "longitude": 107.42904
   },
   {
    "id": 186,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=186",
    "name": "Hộ kinh doanh Đông trùng hạ thảo LangBiang.",
    "address": "Đường Phạm Hùng, thị trấn Lạc Dương, huyện Lạc Dương",
-   "website": "https://dthtlangbiang.com/"
+   "website": "https://dthtlangbiang.com/",
+   "latitude": 12.005212,
+   "longitude": 108.41984
   },
   {
    "id": 187,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=187",
    "name": "Công ty TNHH Vĩnh Tiến",
    "address": "162-164 Phạm Ngọc Thạch, Phường 6, TP. Đà Lạt, tỉnh Lâm Đồng",
-   "website": "https://vinhtientea.com.vn"
+   "website": "https://vinhtientea.com.vn",
+   "latitude": 11.947878,
+   "longitude": 108.431718
   },
   {
    "id": 188,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=188",
    "name": "HTX thương mại dịch vụ và chế biến Lê Gia",
    "address": "Thôn Cát An, xã Cát Tiên 2, tỉnh Lâm Đồng.",
-   "website": "https://nongsanlegia.com/"
+   "website": "https://nongsanlegia.com/",
+   "latitude": 11.57786,
+   "longitude": 107.319832
   },
   {
    "id": 189,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=189",
    "name": "HTX NN & DV Tổng hợp xã Tư Nghĩa",
    "address": "Thôn 3, Quảng Ngãi, Cát Tiên",
-   "website": null
+   "website": null,
+   "latitude": 11.570436,
+   "longitude": 107.399467
   },
   {
    "id": 190,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=190",
    "name": "THT sản xuất rượu cần - Dệt thổ cẩm bản Buôn Go",
    "address": "Bản Buôn Go, Thị trấn Cát Tiên, Cát Tiên",
-   "website": null
+   "website": null,
+   "latitude": 11.597674,
+   "longitude": 107.367411
   },
   {
    "id": 191,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=191",
    "name": "Tổ hợp tác Ong Dú Cát Tiên",
    "address": "Địa chỉ :Thôn 3, Xã Đức Phổ, Huyện Cát Tiên.",
-   "website": null
+   "website": null,
+   "latitude": 11.557682,
+   "longitude": 107.348237
   },
   {
    "id": 192,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=192",
    "name": "Hợp tác xã Nông nghiệp Đồng Tâm",
    "address": "Thôn Bù Ra Giá, Đồng Nai Thượng, Cát Tiên.",
-   "website": null
+   "website": null,
+   "latitude": 11.741857,
+   "longitude": 107.467816
   },
   {
    "id": 193,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=193",
    "name": "Tổ hợp tác sản xuất chế biến Ca cao.",
    "address": "Tổ dân phố 10, Thị trấn Phước Cát, huyện Cát Tiên.",
-   "website": null
+   "website": null,
+   "latitude": 11.580846,
+   "longitude": 107.31971
   },
   {
    "id": 194,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=194",
    "name": "Công ty TNHH Ngọc Thảo",
    "address": "143 Y Dinh, Phường 5, Đà Lạt, Lâm Đồng",
-   "website": "www.ngocthaodalat.com"
+   "website": "www.ngocthaodalat.com",
+   "latitude": 11.938988,
+   "longitude": 108.417794
   },
   {
    "id": 195,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=195",
    "name": "Công ty cổ phần Nông sản thực phẩm Lâm Đồng",
    "address": "Lô 30, Xã Hiệp Thạnh,Lâm Đồng",
-   "website": "www.dalatagrifoods.com"
+   "website": "www.dalatagrifoods.com",
+   "latitude": 11.957859,
+   "longitude": 108.442177
   },
   {
    "id": 196,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=196",
    "name": "Công ty Rau Hoa Song Bill - thương hiệu Dalat Newfarm",
    "address": "Số 267 Nguyên Tử Lực, phường 8, thành phố Đà Lạt, tỉnh Lâm Đồng.",
-   "website": "https://dalatproducts.com/"
+   "website": "https://dalatproducts.com/",
+   "latitude": 11.975682,
+   "longitude": 108.452639
   },
   {
    "id": 198,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=198",
    "name": "Công ty TNHH ENNY",
    "address": "B4 Khu quy hoạch Hàn Thuyên, Phường 5, Đà Lạt",
-   "website": "https://ennydalat.com/"
+   "website": "https://ennydalat.com/",
+   "latitude": 11.945087,
+   "longitude": 108.424856
   },
   {
    "id": 199,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=199",
    "name": "Hộ kinh doanh Nam Anh Farm",
    "address": "Tổ 4, Lộc Quý, Xuân Thọ, TP. Đà Lạt",
-   "website": null
+   "website": null,
+   "latitude": 11.940852,
+   "longitude": 108.440343
   },
   {
    "id": 200,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=200",
    "name": "Hợp tác xã DVNNTH Thành Đạt Tà Nung",
    "address": "Tổ 11, Thôn 4, Tà Nung, Tp. Đà Lạt",
-   "website": null
+   "website": null,
+   "latitude": 11.926259,
+   "longitude": 108.347626
   },
   {
    "id": 204,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=204",
    "name": "Công ty TNHH Thương mại Dịch vụ Phát triển Phước Tín",
    "address": "Số 2/12 Trần Qúy Cáp, phường 9, thành phố Đà Lạt",
-   "website": null
+   "website": null,
+   "latitude": 11.949548,
+   "longitude": 108.465566
   },
   {
    "id": 205,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=205",
    "name": "Công ty TNHH DALAHUF",
    "address": "E11, KQH An Sơn, phường 4",
-   "website": null
+   "website": null,
+   "latitude": 11.923942,
+   "longitude": 108.421021
   },
   {
    "id": 206,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=206",
    "name": "Công ty TNHH SX TM DV DALATA",
    "address": "Số 212 Tô Hiến Thành, phường 3",
-   "website": "dalatacoffee.com"
+   "website": "dalatacoffee.com",
+   "latitude": 11.927767,
+   "longitude": 108.444389
   },
   {
    "id": 207,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=207",
    "name": "Công ty TNHH LAFRESH Đà Lạt",
    "address": "Tổ 87 Khu biệt thự An Sơn, phường 4",
-   "website": "https://lafreshdalat.vn/"
+   "website": "https://lafreshdalat.vn/",
+   "latitude": 11.923636,
+   "longitude": 108.426208
   },
   {
    "id": 208,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=208",
    "name": "Công ty TNHH Hoàng Nguyên Garden",
    "address": "Tổ 23 An Sơn, Phường 4, Thành phố Đà Lạt, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": 11.926765,
+   "longitude": 108.432232
   },
   {
    "id": 210,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=210",
    "name": "HTX TM DV La Ba Phú Sơn",
    "address": "Thôn Bằng Tiên, Phú Sơn, Lâm Hà",
-   "website": null
+   "website": null,
+   "latitude": 11.931427,
+   "longitude": 108.174939
   },
   {
    "id": 211,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=211",
    "name": "Cơ sở Mật Ong PT Lâm Đồng",
    "address": "Quế Dương, Hoài Đức, Lâm Hà",
-   "website": null
+   "website": null,
+   "latitude": 11.755857,
+   "longitude": 108.165518
   },
   {
    "id": 212,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=212",
    "name": "Công ty TNHH Nông sản Macca Hoài Anh",
    "address": "Thôn Thanh Hà, Đông Thanh, Lâm Hà",
-   "website": null
+   "website": null,
+   "latitude": 11.850632,
+   "longitude": 108.366596
   },
   {
    "id": 213,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=213",
    "name": "Công ty TNHH nông sản sạch Huy Hiếu",
    "address": "Thôn Phúc Tân 2, xã Tân Hà, huyện Lâm Hà, tỉnh Lâm Đồng.",
-   "website": "http://vietsnuts.vn/"
+   "website": "http://vietsnuts.vn/",
+   "latitude": 11.761918,
+   "longitude": 108.202188
   },
   {
    "id": 214,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=214",
    "name": "HTX Nông sản Hữu Cơ Hùng Thắng",
    "address": "Thôn Liên Trung, Tân Hà, Lâm Hà",
-   "website": null
+   "website": null,
+   "latitude": 11.759154,
+   "longitude": 108.21249
   },
   {
    "id": 217,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=217",
    "name": "Công ty TNHH SACHI Sao Vàng",
    "address": "Thôn Sóc Sơn, Xã Nam Hà, huyện Lâm Hà",
-   "website": null
+   "website": null,
+   "latitude": 11.874035,
+   "longitude": 108.36882
   },
   {
    "id": 218,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=218",
    "name": "Công ty TNHH SACHI VIỆT",
    "address": "Thôn Đầm Pao, Xã Đạ Đờn, huyện Lâm Hà, tỉnh Lâm Đồng",
-   "website": "sachiviet.vn"
+   "website": "sachiviet.vn",
+   "latitude": 11.827173,
+   "longitude": 108.202454
   },
   {
    "id": 219,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=219",
    "name": "HTX Cây ăn trái Thanh Long Nam Hà",
    "address": "Thôn Nam Hà, Xã Nam Hà, Huyện Lâm Hà.",
-   "website": null
+   "website": null,
+   "latitude": 11.836669,
+   "longitude": 108.291165
   },
   {
    "id": 221,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=221",
    "name": "Hộ kinh doanh Phan Văn Hội",
    "address": "thôn Trung Tâm, xã Phi Liêng, huyện Đam Rông",
-   "website": null
+   "website": null,
+   "latitude": 11.966771,
+   "longitude": 108.114049
   },
   {
    "id": 222,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=222",
    "name": "Trang trại Dũng Đẹp",
    "address": "Thôn Pang Pế Nâm, xã Đạ Rsal, huyện Đam Rông.",
-   "website": null
+   "website": null,
+   "latitude": 12.12841,
+   "longitude": 108.132874
   },
   {
    "id": 223,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=223",
    "name": "Tổ hợp tác Dứa mật Rô Men",
    "address": "Thôn 2, xã Rô Men, huyện Đam Rông.",
-   "website": null
+   "website": null,
+   "latitude": 12.064479,
+   "longitude": 108.205372
   },
   {
    "id": 224,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=224",
    "name": "Hộ kinh doanh Lê Thị Huệ",
    "address": "Thôn 1, Xã Liêng Srônh, huyện Đam Rông",
-   "website": null
+   "website": null,
+   "latitude": 12.032059,
+   "longitude": 108.139114
   },
   {
    "id": 225,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=225",
    "name": "Hộ kinh doanh Yũ M'Nang",
    "address": "Thôn 4, Đa Sar, Lạc Dương",
-   "website": null
+   "website": null,
+   "latitude": 12.054336,
+   "longitude": 108.503285
   },
   {
    "id": 226,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=226",
    "name": "Công ty TNHH LanbianVF Dâu rừng",
    "address": "Số 14/3 TDP Đăng Gia Rít B, thị trấn Lạc Dương, huyện Lạc Dương, tỉnh Lâm Đồng.",
-   "website": null
+   "website": null,
+   "latitude": 12.015472,
+   "longitude": 108.414088
   },
   {
    "id": 227,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=227",
    "name": "Công ty TNHH Jan’s.",
    "address": "Km 100,Quốc lộ 27C, Xã Đạ Sar, Huyện Lạc Dương, Tỉnh Lâm Đồng, Việt Nam",
-   "website": null
+   "website": null,
+   "latitude": 12.080045,
+   "longitude": 108.524223
   },
   {
    "id": 238,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=238",
    "name": "CÔNG TY TRÁCH NHIỆM HỮU HẠN ICHIFOODS",
    "address": "thửa 1921, TBĐ số 12, xã Đạ Ròn, H. Đơn Dương, Lâm Đồng",
-   "website": "https://ichifoods.com"
+   "website": "https://ichifoods.com",
+   "latitude": 11.776535,
+   "longitude": 108.440567
   },
   {
    "id": 239,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=239",
    "name": "Cơ sở Bột bí Nhật An",
    "address": "Thôn 1, xã Đạ Ròn, huyện Đơn Dương, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 240,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=240",
    "name": "CÔNG TY TNHH TRÀ VIỆT VƯƠNG",
    "address": "Thôn 14, Xã Đam Bri, Thành phố Bảo Lộc, Tỉnh Lâm Đồng, Việt Nam",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 241,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=241",
    "name": "CÔNG TY TNHH ÂN ĐỨC PHÚC",
    "address": "Số 13, đường Lý Tự Trọng, Phường 1, Thành phố Bảo Lộc, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 244,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=244",
    "name": "Hộ kinh doanh Trương Viết Phú",
    "address": "314 Trần Phú Lộc Thắng huyện Bảo Lâm",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 245,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=245",
    "name": "Tổ hợp tác Sang Trọng",
    "address": "Tổ 1 thị trấn Lộc Thắng huyện Bảo Lâm",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 246,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=246",
    "name": "Hộ kinh doanh Nguyễn Văn Dậu",
    "address": "Tổ 1 thị trấn Lộc Thắng huyện Bảo lâm",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 247,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=247",
    "name": "CÔNG TY CP NÔNG NGHIỆP CÔNG NGHỆ CAO DKM",
    "address": "Thôn Đạ Đum, Xã Đạ Sar, huyện Lạc Dương, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 248,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=248",
    "name": "Công ty TNHH Rừng Hoa Bạch Cúc",
    "address": "Tiểu khu 227A – Thôn Đạ Nghịt, Xã Lat, Huyện Lạc Dương",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 283,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=283",
    "name": "CÔNG TY CỔ PHẦN CHẾ BIẾN THỰC PHẨM ĐÀ LẠT TỰ NHIÊN",
    "address": "Thôn Phú Trung, Xã Phú Hội, Huyện Đức Trọng, Lâm Đồng",
-   "website": "http://dalatnatural.com/"
+   "website": "http://dalatnatural.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 308,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=308",
    "name": "CÔNG TY TNHH THIÊN HƯƠNG PHÁT ĐÀ LẠT",
    "address": "109 Võ Trường Toản, Phường 8, TP Đà Lạt, Lâm Đồng.",
-   "website": "thienhuongphatdalat.com"
+   "website": "thienhuongphatdalat.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 332,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=332",
    "name": "Cơ sở sản xuất nông sản – trái cây xuất nhập khẩu Anh Như",
    "address": "Thôn 3 – xã Quảng Trị – huyện Đạ Tẻh – Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 333,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=333",
    "name": "CƠ SỞ SẢN XUẤT, KINH DOANH NGUYỄN HỮU TRƯỜNG",
    "address": "Thôn 4 – xã Mỹ Đức – huyện Đạ Tẻh – Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 334,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=334",
    "name": "VHC FARM",
    "address": "Thôn 3 – xã Triệu Hải – huyện Đạ Tẻh – Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 335,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=335",
    "name": "CƠ SỞ SẢN XUẤT BÙI VĂN DƯƠNG",
    "address": "Địa chỉ: Thôn Hà Mỹ – xã Quốc Oai – huyện Đạ Tẻh – Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 336,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=336",
    "name": "HỘ KINH DOANH CHÂU FARM",
    "address": "TDP Từ Liêm 2, Thị trấn Nam Ban, Huyện Lâm Hà",
-   "website": "Chaufarm.com"
+   "website": "Chaufarm.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 337,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=337",
    "name": "AVOCADO FARM",
    "address": "Đường xóm mới, Quảng Lợi, Quảng Lập, Lâm Đồng",
-   "website": "https://www.facebook.com/AvocadoFarm.LD"
+   "website": "https://www.facebook.com/AvocadoFarm.LD",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 348,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=348",
    "name": "Công ty TNHH NÔNG NGHIỆP Miền Đất Hy Vọng Việt Nam",
    "address": "số 99 Quốc Lộ 27, thôn Đoàn Kết, xã N'Thol Hạ, Đức Trọng",
-   "website": "https://www.facebook.com/RauNhatBan"
+   "website": "https://www.facebook.com/RauNhatBan",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 353,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=353",
    "name": "HỢP TÁC XÃ NÔNG NGHIỆP TỔNG HỢP GIA NGUYỄN LÂM ĐỒNG",
    "address": "Đường 413 Thôn Quảng Thuận, Xã Quảng Lập, Huyện Đơn Dương, Tỉnh Lâm Đồng",
-   "website": "gianguyenlamdong.com.vn"
+   "website": "gianguyenlamdong.com.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 516,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=516",
    "name": "CÔNG TY TNHH NÔNG SẢN NHÀ HUỲNH",
    "address": "908/4 Quang Trung, Phường 8, Quận Gò Vấp, TP. HCM",
-   "website": "https://nhahuynhfarm.com/"
+   "website": "https://nhahuynhfarm.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 527,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=527",
    "name": "Hộ Kinh Doanh Ka Nhụy",
    "address": "Thôn 15, Lộc Thành, Bảo Lâm, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 530,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=530",
    "name": "Công Ty TNHH SPICEFURY",
    "address": "Số nhà 339, đường 30/4, TDP 4D, T.T Đạ Tẻh, H. Đạ Tẻh, T. Lâm Đồng",
-   "website": "Spicefury.com.vn"
+   "website": "Spicefury.com.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 535,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=535",
    "name": "Công ty TNHH Bánh kẹo NLC",
    "address": "16/34 Nam Hồ, Phường 11, thành phố Đà Đạt",
-   "website": "nguoilacoffee.com"
+   "website": "nguoilacoffee.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 543,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=543",
    "name": "Công ty TNHH nấm dược liệu Thiên Bảo Nguyên",
    "address": "Số 32, Đường Xô Viết Nghệ Tĩnh, Phường 8, Thành phố Đà Lạt, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 545,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=545",
    "name": "RIO MACCA",
    "address": "Thôn Đoàn Kết, xã Đan Phượng, huyện Lâm Hà, tỉnh Lâm Đồng",
-   "website": "http://riofarm.vn"
+   "website": "http://riofarm.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 550,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=550",
    "name": "Hộ kinh doanh Huỳnh Thị Kim Tiên",
    "address": "thôn Đang Lèn, TT Lạc Dương, Huyện Lạc Dương,",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 551,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=551",
    "name": "Hộ kinh doanh Nông sản Đà Lạt",
    "address": "Langbiang, thị trấn Lạc Dương huyện Lạc Dương",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 560,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=560",
    "name": "Htx Macca Cao Nguyên Lâm Viên",
    "address": "thôn Lăng Kú, xã Gung Ré, huyện Di Linh, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 562,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=562",
    "name": "Hộ Kinh Doanh Nguyễn Văn Dũng",
    "address": "Thôn Phú Hiệp 1, Xã Gia Hiệp, Huyện Di Linh",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 569,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=569",
    "name": "Hộ kinh doanh Trần Văn Thọ",
    "address": "Số 230, thôn Hiệp Thành 2, xã Tam Bố, huyện Di Linh",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 575,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=575",
    "name": "CÔNG TY TNHH MTV SX-TM-DV XUẤT NHẬP KHẨU TRẦM HƯƠNG THIÊN DU",
    "address": "22 (Số cũ 10) Nguyễn Đình Chiểu, Tổ dân phố 5A, Thị Trấn Đạ Terh, Huyện Đạ Tẻh , Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 579,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=579",
    "name": "Công ty TNHH Trà Tằng Vĩnh An",
    "address": "Thôn 12, xã Đam Bri",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 580,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=580",
    "name": "Hộ kinh doanh Đỗ Danh Chiến",
    "address": "Thôn 6, xã Đạ Oai, huyện Đạ Huoai, Lâm Đồng",
-   "website": "https://ruouchienthang.com/"
+   "website": "https://ruouchienthang.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 581,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=581",
    "name": "Hộ kinh doanh Rượu Nếp Quýt AKAY",
    "address": "Đường Phạm Ngọc Thạch, TDP 3C, thị trấn Đạ Terh, Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 582,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=582",
    "name": "Công ty Cổ phần đầu tư sản xuất chế biến VINASAURIENG",
    "address": "Thôn Phước Trung ,xã Phước Lộc ,huyện Đạ Huoai , tỉnh Lâm Đồng.",
-   "website": "Sauriengminhhoangkhoi.vn"
+   "website": "Sauriengminhhoangkhoi.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 590,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=590",
    "name": "CÔNG TY TNHH HANA SAUCE",
    "address": "H100 Nguyễn Thị Nghĩa, P. 2, TP. Đà Lạt, Tỉnh Lâm Đồng",
-   "website": "https://hanasauce.com/"
+   "website": "https://hanasauce.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 595,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=595",
    "name": "Công ty cổ phần thực phẩm Nhật Minh Food - chi nhánh Lâm Đồng",
    "address": "Số 4/5, tổ 5, Thôn Nghĩa Hiệp, Xã Liên Hiệp, Huyện Đức Trọng",
-   "website": "nhatminhfoods.com"
+   "website": "nhatminhfoods.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 599,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=599",
    "name": "Công ty TNHH Nông nghiệp Đại Nghĩa",
    "address": "Thôn Diom A, Xã Lạc Xuân, Huyện Đơn Dương",
-   "website": "http://camcaradainghia.com"
+   "website": "http://camcaradainghia.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 600,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=600",
    "name": "Công ty TNHH 2G",
    "address": "148 Xuân Thượng, Lạc Lâm, Đơn Dương",
-   "website": "www.2gtrading.com.vn"
+   "website": "www.2gtrading.com.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 615,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=615",
    "name": "Công Ty TNHH SX - TM - DV Vương Anh",
    "address": "Tổ 2, Phường Nam Gia Nghĩa, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 617,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=617",
    "name": "Công Ty TNHH Xuất Nhập Khẩu Maca Hills",
    "address": "Tổ dân phố 3, Phường Bắc Gia Nghĩa, Tỉnh Lâm Đồng",
-   "website": "macahills.com"
+   "website": "macahills.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 619,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=619",
    "name": "Công ty TNHH SX - TM & DV Hương Trung",
    "address": "Lô D3, Khu quy hoạch sản xuất nước mắm Phú Hài, Phường Phú Thủy, Tỉnh Lâm Đồng.",
-   "website": "huongtrung.vn"
+   "website": "huongtrung.vn",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 621,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=621",
    "name": "Cơ Sở Sản Xuất Nước Mắm Hồng Huy",
    "address": "296 Nguyễn Thông, Phường Phú Thủy, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 622,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=622",
    "name": "Hộ kinh doanh yến sào Thanh Nhàn",
    "address": "Xóm, thôn 4, Xã Tánh Linh, tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 624,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=624",
    "name": "Hộ kinh doanh Yến sào FaThi",
    "address": "Số 25 QL1A, Thôn Thái Hoà, xã Hồng Thái, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 626,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=626",
    "name": "Hợp Tác Xã Chăn Nuôi Hữu Cơ Thiện Nghiệp",
    "address": "Thôn Thiện Trung, Phường Mũi Né, Tỉnh Lâm Đồng, Việt Nam",
-   "website": "htxnongnghiepxanh.com"
+   "website": "htxnongnghiepxanh.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 627,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=627",
    "name": "Công Ty TNHH Hải Sản Kim Châu",
    "address": "Số 320 Đường Lương Định Của, Thôn Bình An 2(Cụm Công nghiệp Tân Bình), Phường LaGi, Tỉnh Lâm Đồng",
-   "website": "https://kimchauseafood.com/"
+   "website": "https://kimchauseafood.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 628,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=628",
    "name": "Hợp Tác Xã Thanh Long Sạch Hòa Lệ",
    "address": "Số 67 Nguyễn Văn Trỗi, Thôn Nà Bồi, Xã Hàm Thuận, Tỉnh Lâm Đồng",
-   "website": "htxthanhlongsachhoale.com"
+   "website": "htxthanhlongsachhoale.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 629,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=629",
    "name": "Công ty TNHH Hoàng Phương Tây Nguyên",
    "address": "Thôn Thuận Thành, Xã Thuận Hạnh, Tỉnh Lâm Đồng",
-   "website": "https://nongsanhoangphuong.com/"
+   "website": "https://nongsanhoangphuong.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 630,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=630",
    "name": "Công ty TNHH SX Kinh doanh XNK Nông Sản Hoàng Gia",
    "address": "02 Lê Văn Triều, xã Tánh Linh, Tỉnh Lâm Đồng",
-   "website": "https://hoanggiaagri.com/about-us"
+   "website": "https://hoanggiaagri.com/about-us",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 646,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=646",
    "name": "HKD Cơ Sở Nước Mắm Gia Truyền Nam Thạnh Hương",
    "address": "Lô 38A Khu Quy hoach sản xuất nước mắm Phú Hài, Phường Phú Thủy tỉnh Lâm Đồng",
-   "website": "https://nuocmamnamthanhhuong.com"
+   "website": "https://nuocmamnamthanhhuong.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 652,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=652",
    "name": "Hộ Kinh Doanh Nước Mắm Quang Long",
    "address": "Số 209 Nguyễn Thông, Phương Phan Thiết, Tỉnh Lâm Đồng",
-   "website": null
+   "website": null,
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 655,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=655",
    "name": "Hợp tác xã nông nghiệp thương mại Bình Tiến",
    "address": "xã Đức An",
-   "website": "binhtiencoop.com"
+   "website": "binhtiencoop.com",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 657,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=657",
    "name": "Công ty TNHH Bản Cacao",
    "address": "Thôn Phước Trung, xã Cát Tiên 2, tỉnh Lâm Đồng",
-   "website": "): https://villagecacao.com/"
+   "website": "): https://villagecacao.com/",
+   "latitude": null,
+   "longitude": null
   },
   {
    "id": 835,
    "url": "https://nongsandalatlamdong.vn/homepages/pSaler/SalerDetail.aspx?idSaler=835",
    "name": "Công ty cổ phần Godere",
    "address": "Phường Nam Gia Nghĩa, tỉnh Lâm Đồng",
-   "website": "godere.vn"
+   "website": "godere.vn",
+   "latitude": null,
+   "longitude": null
   }
  ],
  "products": [
