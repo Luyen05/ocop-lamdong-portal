@@ -172,18 +172,24 @@ function escapeHtml(value: string): string {
 
 // Phải khớp --cluster-size trong CSS bên dưới: vòng có kích thước cố định để chữ không làm nó méo thành hình bầu dục.
 const CLUSTER_SIZE = 96
+// Mọi loại hình dùng chung một lớp cụm; bán kính gom bằng đường kính vòng nên hai vòng không thể đè lên nhau.
+const CLUSTER_KEY = 'all'
+const MIXED_CLUSTER_LABEL = 'Nhiều loại'
 
-function categoryClusterIcon(cluster: L.MarkerCluster, type: string, label: string): L.DivIcon {
+function categoryClusterIcon(cluster: L.MarkerCluster): L.DivIcon {
   const count = cluster.getChildCount()
-  const categories = countMapProductCategories(
-    cluster.getAllChildMarkers().flatMap((marker) => {
-      const feature = featureByMarker.get(marker)
-      return feature ? [feature] : []
-    }),
-  )
+  const childFeatures = cluster.getAllChildMarkers().flatMap((marker) => {
+    const feature = featureByMarker.get(marker)
+    return feature ? [feature] : []
+  })
+  const types = new Set(childFeatures.map((feature) => feature.properties.type))
+  const singleType = types.size === 1 ? childFeatures[0].properties.type : null
+  const label = singleType ? childFeatures[0].properties.type_label : MIXED_CLUSTER_LABEL
+  const categories = countMapProductCategories(childFeatures)
   const visibleCategories = categories.slice(0, 3)
   const additionalCount = Math.max(0, categories.length - visibleCategories.length)
-  const style = locationTypeStyle(type)
+  // Cụm một loại hình lấy màu của loại đó; cụm nhiều loại dùng màu trung tính của hệ thiết kế.
+  const style = singleType ? locationTypeStyle(singleType) : { color: 'var(--ocop-mist-900)', onColor: 'var(--ocop-white)' }
   const categoryMarkup = visibleCategories
     .map(
       (category) =>
@@ -203,7 +209,7 @@ function categoryClusterIcon(cluster: L.MarkerCluster, type: string, label: stri
       iconSize: new L.Point(CLUSTER_SIZE, CLUSTER_SIZE),
       iconAnchor: new L.Point(CLUSTER_SIZE / 2, CLUSTER_SIZE / 2),
     },
-    `Nhóm ${label}: ${count} địa điểm${categoryLabel}, bấm để phóng to`,
+    `Cụm ${count} địa điểm (${label})${categoryLabel}, bấm để phóng to`,
   )
 }
 
@@ -296,14 +302,13 @@ function renderMarkers(fitToFeatures: boolean): void {
       })
       featureByMarker.set(marker, feature)
       if (props.cluster) {
-        let cluster = clusterLayers.get(feature.properties.type)
+        let cluster = clusterLayers.get(CLUSTER_KEY)
         if (!cluster) {
           cluster = L.markerClusterGroup({
             showCoverageOnHover: false,
-            maxClusterRadius: 48,
+            maxClusterRadius: CLUSTER_SIZE,
             disableClusteringAtZoom: 16,
-            iconCreateFunction: (childCluster: L.MarkerCluster) =>
-              categoryClusterIcon(childCluster, feature.properties.type, feature.properties.type_label),
+            iconCreateFunction: categoryClusterIcon,
           })
           cluster.on('clusterkeypress', (event: L.LeafletEvent) => {
             const keyboardEvent = (event as L.LeafletKeyboardEvent).originalEvent
@@ -312,7 +317,7 @@ function renderMarkers(fitToFeatures: boolean): void {
             ;(event as unknown as { layer: L.MarkerCluster }).layer.zoomToBounds({ padding: [24, 24] })
           })
           cluster.addTo(map)
-          clusterLayers.set(feature.properties.type, cluster)
+          clusterLayers.set(CLUSTER_KEY, cluster)
         }
         marker.addTo(cluster)
       } else {
@@ -350,8 +355,7 @@ function focusSelected(previousSlug: string | null = null): void {
   marker.closeTooltip()
   const reveal = () => {
     if (!map || props.selectedSlug !== slug) return
-    const feature = featuresBySlug.get(slug)
-    const cluster = feature ? clusterLayers.get(feature.properties.type) : undefined
+    const cluster = clusterLayers.get(CLUSTER_KEY)
     if (cluster) {
       cluster.zoomToShowLayer(marker, () => {
         marker.closeTooltip()
@@ -366,8 +370,7 @@ function focusSelected(previousSlug: string | null = null): void {
   const target = marker.getLatLng()
   const targetZoom = Math.max(map.getZoom(), 14)
   if (!canAnimateMap()) {
-    const feature = featuresBySlug.get(slug)
-    if (!feature || !clusterLayers.has(feature.properties.type)) {
+    if (!clusterLayers.has(CLUSTER_KEY)) {
       map.setView(target, Math.max(map.getZoom(), 13))
     }
     reveal()

@@ -184,6 +184,41 @@ describe('LeafletMap', () => {
     }
   })
 
+  it('nhieu loai hinh o gan nhau chi tao mot cum trung tinh, khong chong nhieu vong len nhau', async () => {
+    const mixed = [
+      pointAt('a', 'Điểm A', [108.5474, 11.8795]),
+      pointAt('b', 'Cửa hàng B', [108.5484, 11.8795]),
+      pointAt('c', 'Điểm C', [108.5494, 11.8795]),
+    ]
+    mixed[0].properties.type = 'tea_coffee_farm'
+    mixed[0].properties.type_label = 'Đồi chè & cà phê'
+    mixed[1].properties.type = 'ocop_store'
+    mixed[1].properties.type_label = 'Cửa hàng OCOP'
+    mixed[2].properties.type = 'tea_coffee_farm'
+    mixed[2].properties.type_label = 'Đồi chè & cà phê'
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800)
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600)
+    ;(window as unknown as { L: typeof L }).L = L
+    await import('leaflet.markercluster')
+    const createCluster = vi.spyOn(L, 'markerClusterGroup')
+    const wrapper = mount(LeafletMap, { attachTo: document.body, props: { features: mixed } })
+    try {
+      await vi.waitFor(() => expect(wrapper.find('.ocop-category-cluster-anchor').exists()).toBe(true))
+
+      expect(createCluster).toHaveBeenCalledTimes(1)
+      // Leaflet có thể vẽ bản sao của cùng một cụm khi đang chuyển động: chỉ cần mọi vòng đều là một cụm 3 điểm.
+      const labels = new Set(wrapper.findAll('.ocop-category-cluster-anchor').map((a) => a.attributes('aria-label')))
+      expect([...labels]).toEqual(['Cụm 3 địa điểm (Nhiều loại), bấm để phóng to'])
+      const icon = wrapper.get('.ocop-category-cluster-anchor')
+      expect(icon.text()).toContain('3')
+      expect(icon.text()).toContain('Nhiều loại')
+      expect(icon.attributes('aria-label')).toContain('3 địa điểm')
+    } finally {
+      wrapper.unmount()
+      vi.restoreAllMocks()
+    }
+  })
+
   it('bo qua diem toa do null, [0,0] hoac ngoai Lam Dong ma khong lam hong marker con lai', async () => {
     const mixed = [
       pointAt('ok', 'Điểm tốt', [108.45, 11.94]),

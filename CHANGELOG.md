@@ -20,6 +20,7 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 ### Sửa cụm ghim bản đồ có danh mục
 
 - Sửa: vòng cụm ghim trên bản đồ có kích thước cố định (96px), chữ vượt quá bị cắt thay vì làm vòng méo thành hình bầu dục; kích thước đặt thành biến CSS. Ghi chú: từ mức phóng 16 trở lên các ghim không gom thành cụm nữa. Chưa đo bằng trình duyệt thật.
+- Sửa: mọi loại hình dùng chung một lớp cụm thay vì mỗi loại một lớp, nên các vòng cụm không còn chồng lên nhau (bán kính gom bằng đường kính vòng); cụm một loại hình giữ màu loại đó, cụm nhiều loại dùng màu trung tính và nhãn "Nhiều loại".
 
 ### Thêm dữ liệu từ cổng nông sản Đà Lạt – Lâm Đồng
 
