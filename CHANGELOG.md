@@ -19,7 +19,7 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ### Trả cụm ghim bản đồ về kiểu cũ
 
-- Sửa: bỏ kiểu cụm mới (vòng to theo loại hình kèm danh sách nhóm sản phẩm, các vòng chồng lên nhau); dùng lại một lớp cụm với vòng trung tính kèm số điểm như trước. Giữ phần danh mục sản phẩm ở nhãn ghim, tooltip và thẻ thông tin, và nút thêm địa điểm cho chủ thể. Bỏ hàm đếm danh mục theo cụm vì không còn dùng.
+- Sửa: bỏ kiểu cụm mới (vòng to theo loại hình kèm danh sách nhóm sản phẩm, các vòng chồng lên nhau); dùng lại một lớp cụm với vòng trung tính như trước, nay thêm icon ghim phía trên số điểm và các chấm icon theo loại hình có trong cụm (tối đa 3 chấm, loại nhiều điểm nhất trước); nhãn đọc cho trình đọc màn hình ghi số điểm theo từng loại. Giữ phần danh mục sản phẩm ở nhãn ghim, tooltip và thẻ thông tin, và nút thêm địa điểm cho chủ thể. Bỏ hàm đếm danh mục theo cụm vì không còn dùng.
 
 ### Thêm dữ liệu từ cổng nông sản Đà Lạt – Lâm Đồng
 

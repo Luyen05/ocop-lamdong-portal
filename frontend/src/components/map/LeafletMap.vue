@@ -96,6 +96,7 @@ let resizeObserver: ResizeObserver | null = null
 let isUnmounted = false
 const markers = new Map<string, L.Marker>()
 const featuresBySlug = new Map<string, MapFeature>()
+let featureByMarker = new WeakMap<L.Marker, MapFeature>()
 
 let pendingFocus: (() => void) | null = null
 
@@ -159,16 +160,43 @@ function markerIcon(feature: MapFeature, selected: boolean): L.DivIcon {
   )
 }
 
+// Phải khớp --cluster-size trong CSS bên dưới.
+const CLUSTER_SIZE = 48
+
+/** Tối đa bao nhiêu chấm loại hình hiện dưới vòng cụm; các loại còn lại chỉ nằm trong nhãn đọc cho trình đọc màn hình. */
+const CLUSTER_TYPE_CHIPS = 3
+
 function clusterIcon(cluster: L.MarkerCluster): L.DivIcon {
   const count = cluster.getChildCount()
   const size = count < 10 ? 'small' : count < 100 ? 'medium' : 'large'
+  // Đếm số điểm theo loại hình trong cụm, nhiều nhất trước.
+  const byType = new Map<string, { label: string; count: number }>()
+  for (const marker of cluster.getAllChildMarkers()) {
+    const feature = featureByMarker.get(marker)
+    if (!feature) continue
+    const entry = byType.get(feature.properties.type) ?? { label: feature.properties.type_label, count: 0 }
+    entry.count += 1
+    byType.set(feature.properties.type, entry)
+  }
+  const types = [...byType.entries()].sort((first, second) => second[1].count - first[1].count)
+  // HTML chỉ ghép từ hằng số nội bộ (màu, tên icon); nhãn loại hình chỉ nằm trong aria-label do Leaflet gắn bằng thuộc tính.
+  const chips = types
+    .slice(0, CLUSTER_TYPE_CHIPS)
+    .map(([type]) => {
+      const style = locationTypeStyle(type)
+      return `<span class="ocop-cluster-type" style="--chip-color:${style.color};--chip-on:${style.onColor ?? 'var(--ocop-white)'}"><i class="bi bi-${style.markerIcon}"></i></span>`
+    })
+    .join('')
+  const breakdown = types.map(([, entry]) => `${entry.count} ${entry.label}`).join(', ')
   return labelledDivIcon(
     {
-      html: `<div><span>${count}</span></div>`,
+      html: `<div><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>${count}</span></div>${
+        chips ? `<span class="ocop-cluster-types" aria-hidden="true">${chips}</span>` : ''
+      }`,
       className: `marker-cluster marker-cluster-${size}`,
-      iconSize: new L.Point(40, 40),
+      iconSize: new L.Point(CLUSTER_SIZE, CLUSTER_SIZE),
     },
-    `Nhóm ${count} điểm, bấm để phóng to`,
+    `Nhóm ${count} điểm${breakdown ? `: ${breakdown}` : ''}, bấm để phóng to`,
   )
 }
 
@@ -233,6 +261,7 @@ function renderMarkers(fitToFeatures: boolean): void {
   markerLayer.clearLayers()
   markers.clear()
   featuresBySlug.clear()
+  featureByMarker = new WeakMap<L.Marker, MapFeature>()
   const drawn: L.LatLngTuple[] = []
 
   // Điểm không có tọa độ hợp lệ (null, [0,0], ngoài khung Lâm Đồng) bị bỏ qua để không làm hỏng cả bản đồ.
@@ -255,6 +284,8 @@ function renderMarkers(fitToFeatures: boolean): void {
         keyboardEvent.preventDefault()
         emit('select', slug)
       })
+      // Phải có trước khi thêm vào lớp cụm: cụm vẽ icon ngay lúc thêm và cần biết loại hình của từng marker.
+      featureByMarker.set(marker, feature)
       marker.addTo(markerLayer)
       markers.set(slug, marker)
       featuresBySlug.set(slug, feature)
@@ -555,13 +586,58 @@ onBeforeUnmount(() => {
 
 /* Cụm ghim: màu trung tính của hệ thiết kế, không dùng xanh/vàng mặc định vì vàng là màu của cửa hàng. */
 .leaflet-container .marker-cluster {
+  --cluster-size: 48px;
+  --cluster-inner: 38px;
   background: color-mix(in srgb, var(--ocop-mist-900) 24%, transparent);
 }
 
 .leaflet-container .marker-cluster div {
+  display: flex;
+  width: var(--cluster-inner);
+  height: var(--cluster-inner);
+  margin: calc((var(--cluster-size) - var(--cluster-inner)) / 2);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 50%;
   background: var(--ocop-mist-900);
   color: var(--ocop-white);
   font-weight: var(--ocop-font-weight-semibold);
+  line-height: 1;
+}
+
+.leaflet-container .marker-cluster div i {
+  font-size: var(--ocop-font-size-caption);
+}
+
+.leaflet-container .marker-cluster div span {
+  font-size: var(--ocop-font-size-small);
+  line-height: 1;
+}
+
+/* Chấm icon theo loại hình có trong cụm, nằm ngay dưới vòng. */
+.leaflet-container .ocop-cluster-types {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  margin-top: -2px;
+  transform: translateX(-50%);
+}
+
+.leaflet-container .ocop-cluster-type {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 2px solid var(--ocop-white);
+  border-radius: 50%;
+  background: var(--chip-color, var(--ocop-mist-900));
+  color: var(--chip-on, var(--ocop-white));
+  font-size: var(--ocop-font-size-caption);
+  line-height: 1;
 }
 
 /* Nút phóng to, thu nhỏ đủ vùng chạm. */

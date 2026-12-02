@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { flushPromises, mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import L from 'leaflet'
+import { describe, expect, it, vi } from 'vitest'
 
 import LeafletMap from '@/components/map/LeafletMap.vue'
 import type { MapFeature } from '@/types/location'
@@ -127,6 +128,40 @@ describe('LeafletMap', () => {
     await marker.trigger('mouseover')
     expect(wrapper.get('.leaflet-tooltip').text()).toContain('Danh mục sản phẩm: Dâu tây, Hoa')
     wrapper.unmount()
+  })
+
+  it('cum co icon ghim, so diem va cham icon theo loai hinh ben trong', async () => {
+    const group = [
+      pointAt('a', 'Điểm A', [108.5474, 11.8795]),
+      pointAt('b', 'Cửa hàng B', [108.5484, 11.8795]),
+      pointAt('c', 'Điểm C', [108.5494, 11.8795]),
+    ]
+    group[0].properties.type = 'tea_coffee_farm'
+    group[0].properties.type_label = 'Đồi chè & cà phê'
+    group[1].properties.type = 'ocop_store'
+    group[1].properties.type_label = 'Cửa hàng OCOP'
+    group[2].properties.type = 'tea_coffee_farm'
+    group[2].properties.type_label = 'Đồi chè & cà phê'
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(800)
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(600)
+    ;(window as unknown as { L: typeof L }).L = L
+    await import('leaflet.markercluster')
+    const wrapper = mount(LeafletMap, { attachTo: document.body, props: { features: group } })
+    try {
+      await vi.waitFor(() => expect(wrapper.find('.marker-cluster').exists()).toBe(true))
+      const cluster = wrapper.get('.marker-cluster')
+
+      expect(cluster.find('i.bi-geo-alt-fill').exists()).toBe(true)
+      expect(cluster.text()).toContain('3')
+      // Loại nhiều điểm nhất đứng trước; mỗi loại một chấm kèm icon của loại đó.
+      const chipIcons = cluster.findAll('.ocop-cluster-type i').map((icon) => icon.classes().find((name) => name !== 'bi'))
+      expect(chipIcons).toEqual(['bi-cup-hot-fill', 'bi-bag-fill'])
+      expect(cluster.attributes('aria-label')).toBe('Nhóm 3 điểm: 2 Đồi chè & cà phê, 1 Cửa hàng OCOP, bấm để phóng to')
+      expect(cluster.find('.ocop-cluster-types').attributes('aria-hidden')).toBe('true')
+    } finally {
+      wrapper.unmount()
+      vi.restoreAllMocks()
+    }
   })
 
   it('bo qua diem toa do null, [0,0] hoac ngoai Lam Dong ma khong lam hong marker con lai', async () => {
