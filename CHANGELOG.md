@@ -4,6 +4,10 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Thêm dữ liệu từ cổng nông sản Đà Lạt – Lâm Đồng
+
+- Thêm: `tools/crawl_nongsan_lamdong.py` (thu thập), `tools/build_nongsan_seed.py` (sinh seed), `data/ocop/nongsan_lamdong_raw.json` và `database/seed_nongsan_lamdong.sql`: 312 sản phẩm OCOP, 133 chủ thể, nguồn B1, ảnh phụ lưu URL gốc, ảnh chính đẩy lên Cloudinary bằng `tools/day_anh_nongsan_len_cloudinary.py` (chạy trong container backend). Test dữ liệu ở `tests/data/test_nongsan_lamdong.py`.
+
 ### Bỏ
 
 - Dữ liệu minh họa của bản đồ (5 điểm giới thiệu OCOP, các cơ sở sản xuất tự sinh theo chủ thể, 2 tuyến tham quan) và hai file `seed_cua_hang_ban_do.sql`, `seed_tuyen_tham_quan.sql`. Chức năng cửa hàng và tuyến tham quan vẫn còn; mục "Tuyến tham quan" tự ẩn khi chưa có tuyến.
