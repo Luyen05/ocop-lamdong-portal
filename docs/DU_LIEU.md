@@ -26,7 +26,7 @@ Database mới tạo bằng Docker tự chạy `schema.sql`, `seed_dev.sql`, `se
 | Thứ tự | File | Nội dung | Sau khi nạp (tích lũy) |
 |---|---|---|---|
 | 1 | `seed_dev.sql` | 6 danh mục, 4 sản phẩm demo (ẩn khỏi trang công khai), 2 tài khoản demo bị khóa | 4 sản phẩm |
-| 2 | `seed_tourism_locations.sql` | 9 điểm du lịch nông nghiệp đã duyệt (sinh từ CSV, mục 5) | 9 điểm |
+| 2 | `seed_tourism_locations.sql` | 11 điểm du lịch nông nghiệp đã duyệt (sinh từ CSV, mục 5) | 11 điểm |
 | 3 | `seed_public_reference.sql` | 16 sản phẩm tham khảo từ nguồn công khai, 7 chủ thể kỹ thuật | 20 sản phẩm |
 | 4 | `seed_ocop_2025_2026.sql` | Sản phẩm OCOP 2025–2026 sinh từ `data/ocop`, kèm 17 văn bản nguồn | 71 sản phẩm, 34 chủ thể |
 | 5 | `seed_product_workflow.sql` | 6 sản phẩm và 3 tài khoản để trình diễn quy trình kiểm duyệt (mục 6) | 77 sản phẩm, 10 điểm |
@@ -35,6 +35,7 @@ Database mới tạo bằng Docker tự chạy `schema.sql`, `seed_dev.sql`, `se
 | 8 | `seed_dalavi_reference.sql` | DaLaVi: 1 sản phẩm OCOP, 1 chủ thể, 2 cơ sở và quan hệ sản phẩm–địa điểm | 2 điểm, 4 nguồn |
 | 9 | `seed_product_drafts_public_sources.sql` | Sản phẩm tham khảo từ Aso Farm/DaLaVi và Dalat Hasfarm, lưu bản nháp | 16 bản nháp |
 | 10 | `seed_nongsan_lamdong.sql` | 312 sản phẩm OCOP từ cổng nongsandalatlamdong.vn (mục 4), nguồn B1, hiển thị công khai | +312 sản phẩm, +128 chủ thể |
+| 12 | `seed_tourism_media.sql` | Ảnh Wikimedia Commons (giấy phép tự do, ghi tác giả và trang gốc) cho điểm có ảnh đúng địa điểm: Cầu Đất Farm, 2 ảnh | +2 ảnh |
 | 11 | `seed_nongsan_locations.sql` | 76 điểm "Cơ sở sản xuất" trên bản đồ, từ tọa độ đơn vị tự đánh dấu trên cổng, gắn 169 sản phẩm | +76 điểm |
 
 Nạp đủ 8 file đầu: **62 sản phẩm** và **12 điểm du lịch** hiển thị công khai (còn lại là dữ liệu demo, nháp, chờ duyệt hoặc thiếu nguồn công nhận).
@@ -66,7 +67,8 @@ Văn bản hành chính dùng làm bằng chứng được lưu trong `docs/sour
 - **Tiêu chí chọn:** điểm tham quan gắn với sản xuất nông nghiệp (đồi chè, cà phê, vườn trái cây, vườn hoa, nông trại), đang đón khách, có tọa độ công khai. Tọa độ chưa kiểm chứng thực địa.
 - **Dữ liệu gốc:** `data/tourism/diem_du_lich_nong_nghiep_2026.csv` (UTF-8). Các cột chính: `slug`, `type` (`tea_coffee_farm`, `fruit_garden`, `flower_garden`, `dairy_farm`, `vegetable_farm`, `craft_village`, `farmstay`, `other`), `district`, `latitude`, `longitude` (WGS84), `ticket_price` (đồng; trống là chưa rõ, `0` là miễn phí), `services` (phân tách bằng `|`), `source_url`.
 - **Sinh seed:** `python tools/build_tourism_seed.py`. Script dừng khi slug trùng, loại hình sai, giá âm, nguồn không phải `https`, hoặc tọa độ ngoài khung tỉnh Lâm Đồng (vĩ độ 10,3–12,95; kinh độ 107,0–109,3). Chạy lại seed cập nhật mô tả, tọa độ nhưng giữ trạng thái duyệt, điểm đánh giá, lượt xem.
-- Các điểm này do quản trị viên nhập (không gắn chủ thể) và chưa có ảnh thật; giao diện dùng ảnh dự phòng theo loại hình.
+- Các điểm này do quản trị viên nhập (không gắn chủ thể). Ảnh: chỉ **Cầu Đất Farm** có 2 ảnh thật từ Wikimedia Commons (CC BY 2.0, tác giả Hmoong, `seed_tourism_media.sql`); 10 điểm còn lại chưa có ảnh đúng địa điểm có giấy phép nên giao diện dùng ảnh dự phòng ghi "Ảnh minh họa". Tìm ảnh bằng `python tools/tim_anh_commons.py "<từ khóa>"` (chỉ liệt kê ứng viên và giấy phép, không tự gán). Bảng `04-database/diem-du-lich-can-them-anh.csv` để nhóm bổ sung ảnh có xin phép.
+- **Thêm ngày 02/12/2026:** làng hoa Thái Phiên và làng hoa Vạn Thành (loại vườn hoa), tọa độ lấy từ OpenStreetMap (nguồn ghi ở `source_url`, giấy phép ODbL), là điểm đại diện, gần đúng, chưa kiểm chứng thực địa; giờ mở cửa, giá vé, dịch vụ để trống vì chưa có nguồn. Các điểm khác được báo nhắc tới (vườn dâu Su Bơ, Trí Đức, Bà Lan, Phước Lộc, Vinamilk Organic Milk Farm…) không có trong dữ liệu mở nên chưa đặt tọa độ; bảng `04-database/diem-du-lich-moi-can-bo-sung.csv` để nhóm điền tọa độ và nguồn xác nhận.
 
 ## 6. Dữ liệu kiểm thử quy trình
 

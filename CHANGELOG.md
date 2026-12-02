@@ -4,6 +4,11 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Điểm du lịch: thêm điểm và ảnh có giấy phép
+
+- Thêm: 2 điểm du lịch (làng hoa Thái Phiên, làng hoa Vạn Thành, tọa độ từ OpenStreetMap, gần đúng); 2 ảnh thật của đồi chè Cầu Đất từ Wikimedia Commons (CC BY 2.0, ghi tác giả và trang gốc) trong `seed_tourism_media.sql`; `tools/tim_anh_commons.py` để tìm ảnh có giấy phép. 10 điểm còn lại chưa có ảnh đúng địa điểm có giấy phép.
+- Sửa: `tools/build_tourism_seed.py` sinh lại đúng như file seed đang dùng (thêm cột người duyệt, thời điểm duyệt).
+
 ### Thêm điểm cơ sở sản xuất cho chủ thể nông sản
 
 - Thêm: `tools/build_nongsan_locations_seed.py` và `database/seed_nongsan_locations.sql`: 76 điểm "Cơ sở sản xuất" từ tọa độ đơn vị tự đánh dấu trên cổng nông sản (bản đồ từ 11 lên 87 điểm), gắn 169 sản phẩm với vai trò "giới thiệu tại đây". Bộ thu thập thêm trường `latitude`, `longitude`. Tọa độ chưa kiểm chứng thực địa; 57 chủ thể chưa có tọa độ trên cổng.
