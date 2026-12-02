@@ -170,6 +170,9 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#039;')
 }
 
+// Phải khớp --cluster-size trong CSS bên dưới: vòng có kích thước cố định để chữ không làm nó méo thành hình bầu dục.
+const CLUSTER_SIZE = 96
+
 function categoryClusterIcon(cluster: L.MarkerCluster, type: string, label: string): L.DivIcon {
   const count = cluster.getChildCount()
   const categories = countMapProductCategories(
@@ -197,8 +200,8 @@ function categoryClusterIcon(cluster: L.MarkerCluster, type: string, label: stri
     {
       html: `<div class="ocop-category-cluster" aria-hidden="true" style="--cluster-color:${style.color};--cluster-on:${style.onColor ?? 'var(--ocop-white)'}"><span class="ocop-category-cluster-type">${escapeHtml(label)}</span><strong>${count}</strong>${categoryMarkup || additionalMarkup ? `<div class="ocop-category-cluster-categories">${categoryMarkup}${additionalMarkup}</div>` : ''}</div>`,
       className: 'ocop-category-cluster-anchor',
-      iconSize: new L.Point(88, 88),
-      iconAnchor: new L.Point(44, 44),
+      iconSize: new L.Point(CLUSTER_SIZE, CLUSTER_SIZE),
+      iconAnchor: new L.Point(CLUSTER_SIZE / 2, CLUSTER_SIZE / 2),
     },
     `Nhóm ${label}: ${count} địa điểm${categoryLabel}, bấm để phóng to`,
   )
@@ -611,12 +614,17 @@ onBeforeUnmount(() => {
 }
 
 .ocop-category-cluster {
+  --cluster-size: 96px;
+  --cluster-text-width: 76px;
+  --cluster-count-size: 22px;
+  box-sizing: border-box;
   display: grid;
-  width: 88px;
-  min-height: 88px;
+  width: var(--cluster-size);
+  height: var(--cluster-size);
+  overflow: hidden;
   place-items: center;
   align-content: center;
-  gap: 2px;
+  gap: 1px;
   border: 3px solid var(--ocop-white);
   border-radius: 50%;
   background: var(--cluster-color, var(--ocop-mist-900));
@@ -626,7 +634,7 @@ onBeforeUnmount(() => {
 }
 
 .ocop-category-cluster-type {
-  max-width: 68px;
+  max-width: var(--cluster-text-width);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -636,7 +644,7 @@ onBeforeUnmount(() => {
 
 .ocop-category-cluster-categories {
   display: grid;
-  max-width: 68px;
+  max-width: var(--cluster-text-width);
   gap: 1px;
   font-size: var(--ocop-font-size-caption);
   line-height: 1.05;
@@ -663,12 +671,12 @@ onBeforeUnmount(() => {
 }
 
 .ocop-category-cluster strong {
-  min-width: 26px;
+  min-width: var(--cluster-count-size);
   border-radius: var(--ocop-radius-pill);
   background: var(--ocop-white);
   color: var(--ocop-mist-950);
   font-size: var(--ocop-font-size-small);
-  line-height: 26px;
+  line-height: var(--cluster-count-size);
 }
 
 /* Nút phóng to, thu nhỏ đủ vùng chạm. */

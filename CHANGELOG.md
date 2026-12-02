@@ -4,6 +4,10 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Sửa cụm ghim bản đồ có danh mục
+
+- Sửa: vòng cụm ghim trên bản đồ có kích thước cố định (96px), chữ vượt quá bị cắt thay vì làm vòng méo thành hình bầu dục; kích thước đặt thành biến CSS. Ghi chú: từ mức phóng 16 trở lên các ghim không gom thành cụm nữa. Chưa đo bằng trình duyệt thật.
+
 ### Thêm dữ liệu từ cổng nông sản Đà Lạt – Lâm Đồng
 
 - Thêm: `tools/crawl_nongsan_lamdong.py` (thu thập), `tools/build_nongsan_seed.py` (sinh seed), `data/ocop/nongsan_lamdong_raw.json` và `database/seed_nongsan_lamdong.sql`: 312 sản phẩm OCOP, 133 chủ thể, nguồn B1, ảnh phụ lưu URL gốc, ảnh chính đẩy lên Cloudinary bằng `tools/day_anh_nongsan_len_cloudinary.py` (chạy trong container backend). Test dữ liệu ở `tests/data/test_nongsan_lamdong.py`.
