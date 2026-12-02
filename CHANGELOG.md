@@ -17,10 +17,9 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 - Sửa: tên tài khoản chủ thể và ghi chú duyệt sản phẩm trong `seed_ocop_2025_2026.sql` (và bộ sinh `tools/build_ocop_seed.mjs`), tên hai tài khoản kỹ thuật trong `seed_dev.sql` không còn chữ "Dữ liệu mẫu"; ghi chú duyệt giờ bắt đầu bằng "Nguồn …".
 
-### Sửa cụm ghim bản đồ có danh mục
+### Trả cụm ghim bản đồ về kiểu cũ
 
-- Sửa: vòng cụm ghim trên bản đồ có kích thước cố định (96px), chữ vượt quá bị cắt thay vì làm vòng méo thành hình bầu dục; kích thước đặt thành biến CSS. Ghi chú: từ mức phóng 16 trở lên các ghim không gom thành cụm nữa. Chưa đo bằng trình duyệt thật.
-- Sửa: mọi loại hình dùng chung một lớp cụm thay vì mỗi loại một lớp, nên các vòng cụm không còn chồng lên nhau (bán kính gom bằng đường kính vòng); cụm một loại hình giữ màu loại đó, cụm nhiều loại dùng màu trung tính và nhãn "Nhiều loại".
+- Sửa: bỏ kiểu cụm mới (vòng to theo loại hình kèm danh sách nhóm sản phẩm, các vòng chồng lên nhau); dùng lại một lớp cụm với vòng trung tính kèm số điểm như trước. Giữ phần danh mục sản phẩm ở nhãn ghim, tooltip và thẻ thông tin, và nút thêm địa điểm cho chủ thể. Bỏ hàm đếm danh mục theo cụm vì không còn dùng.
 
 ### Thêm dữ liệu từ cổng nông sản Đà Lạt – Lâm Đồng
 
@@ -44,7 +43,7 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ### Thêm
 
-- Danh mục sản phẩm công khai trên marker, tooltip, thẻ địa điểm và cụm bản đồ; cụm hiển thị tối đa ba nhóm nổi bật cùng số địa điểm mỗi nhóm và `+N nhóm`, không làm thay đổi tổng số điểm hay hành vi phóng to.
+- Danh mục sản phẩm công khai trên nhãn ghim, tooltip và thẻ địa điểm của bản đồ (cụm ghim giữ kiểu cũ: vòng trung tính kèm số điểm).
 - Tuyến tham quan (giao diện): bản đồ có mục "Tuyến tham quan"; chọn tuyến (URL `tour`) thì chỉ hiện các chặng, nối bằng đường nét đứt theo thứ tự, kèm danh sách chặng có ghi chú; tuyến không còn công khai thì tự bỏ và báo.
 - Tuyến tham quan (backend): bảng `tourism_routes`, `tourism_route_stops` (migration `016_tuyen_tham_quan.sql`), `GET /tours` và `GET /tours/{slug}` (chỉ tuyến published, chỉ chặng còn công khai, đúng thứ tự).
 - Bản đồ số mới (giao diện): lớp Tất cả / Du lịch / Cửa hàng với số điểm từng lớp (lọc phía client nên chuyển lớp tức thì, lớp lưu trên URL `kind`); ghim cửa hàng và cơ sở sản xuất là hình vuông bo góc màu vàng dã quỳ, điểm du lịch giữ ghim giọt nước theo loại hình (phân biệt bằng hình dạng, không chỉ màu); thống kê đầu panel; chip lọc theo nhóm sản phẩm (`category`); lọc theo sản phẩm (`product`) với nhãn vai trò "Bán/Sản xuất/Giới thiệu tại đây" và đường nét đứt nối nơi sản xuất với nơi bán; lọc theo chủ thể (`subject`); chế độ danh sách "Danh sách / Chi tiết"; thẻ điểm có thêm điện thoại, website, giá vé (chỉ điểm du lịch), toàn bộ dịch vụ, sản phẩm kèm vai trò và liên kết "Xem nơi mua và sản xuất", liên kết chủ thể. Bộ lọc sản phẩm hoặc chủ thể không còn công khai thì tự bỏ và báo cho người dùng.

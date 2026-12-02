@@ -7,7 +7,6 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import type { Coordinate, MapFeature } from '@/types/location'
 import {
-  countMapProductCategories,
   featureKind,
   hasValidCoordinates,
   isInsideLamDong,
@@ -88,6 +87,7 @@ const loadError = ref('')
 
 let map: L.Map | null = null
 let markerLayer: L.LayerGroup | null = null
+let clusterLayer: L.MarkerClusterGroup | null = null
 let userLayer: L.LayerGroup | null = null
 let routeLayer: L.Polyline | null = null
 let linkLayer: L.LayerGroup | null = null
@@ -96,8 +96,6 @@ let resizeObserver: ResizeObserver | null = null
 let isUnmounted = false
 const markers = new Map<string, L.Marker>()
 const featuresBySlug = new Map<string, MapFeature>()
-const clusterLayers = new Map<string, L.MarkerClusterGroup>()
-let featureByMarker = new WeakMap<L.Marker, MapFeature>()
 
 let pendingFocus: (() => void) | null = null
 
@@ -161,55 +159,16 @@ function markerIcon(feature: MapFeature, selected: boolean): L.DivIcon {
   )
 }
 
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;')
-}
-
-// Phải khớp --cluster-size trong CSS bên dưới: vòng có kích thước cố định để chữ không làm nó méo thành hình bầu dục.
-const CLUSTER_SIZE = 96
-// Mọi loại hình dùng chung một lớp cụm; bán kính gom bằng đường kính vòng nên hai vòng không thể đè lên nhau.
-const CLUSTER_KEY = 'all'
-const MIXED_CLUSTER_LABEL = 'Nhiều loại'
-
-function categoryClusterIcon(cluster: L.MarkerCluster): L.DivIcon {
+function clusterIcon(cluster: L.MarkerCluster): L.DivIcon {
   const count = cluster.getChildCount()
-  const childFeatures = cluster.getAllChildMarkers().flatMap((marker) => {
-    const feature = featureByMarker.get(marker)
-    return feature ? [feature] : []
-  })
-  const types = new Set(childFeatures.map((feature) => feature.properties.type))
-  const singleType = types.size === 1 ? childFeatures[0].properties.type : null
-  const label = singleType ? childFeatures[0].properties.type_label : MIXED_CLUSTER_LABEL
-  const categories = countMapProductCategories(childFeatures)
-  const visibleCategories = categories.slice(0, 3)
-  const additionalCount = Math.max(0, categories.length - visibleCategories.length)
-  // Cụm một loại hình lấy màu của loại đó; cụm nhiều loại dùng màu trung tính của hệ thiết kế.
-  const style = singleType ? locationTypeStyle(singleType) : { color: 'var(--ocop-mist-900)', onColor: 'var(--ocop-white)' }
-  const categoryMarkup = visibleCategories
-    .map(
-      (category) =>
-        `<span class="ocop-category-cluster-item" title="${escapeHtml(category.name)}"><span>${escapeHtml(category.name)}</span><b>${category.location_count}</b></span>`,
-    )
-    .join('')
-  const additionalMarkup = additionalCount
-    ? `<span class="ocop-category-cluster-more">+${additionalCount} nhóm</span>`
-    : ''
-  const categoryLabel = categories.length
-    ? `. Danh mục sản phẩm: ${categories.map(({ name, location_count }) => `${name} (${location_count} địa điểm)`).join(', ')}${additionalCount ? `, còn ${additionalCount} nhóm khác` : ''}`
-    : ''
+  const size = count < 10 ? 'small' : count < 100 ? 'medium' : 'large'
   return labelledDivIcon(
     {
-      html: `<div class="ocop-category-cluster" aria-hidden="true" style="--cluster-color:${style.color};--cluster-on:${style.onColor ?? 'var(--ocop-white)'}"><span class="ocop-category-cluster-type">${escapeHtml(label)}</span><strong>${count}</strong>${categoryMarkup || additionalMarkup ? `<div class="ocop-category-cluster-categories">${categoryMarkup}${additionalMarkup}</div>` : ''}</div>`,
-      className: 'ocop-category-cluster-anchor',
-      iconSize: new L.Point(CLUSTER_SIZE, CLUSTER_SIZE),
-      iconAnchor: new L.Point(CLUSTER_SIZE / 2, CLUSTER_SIZE / 2),
+      html: `<div><span>${count}</span></div>`,
+      className: `marker-cluster marker-cluster-${size}`,
+      iconSize: new L.Point(40, 40),
     },
-    `Cụm ${count} địa điểm (${label})${categoryLabel}, bấm để phóng to`,
+    `Nhóm ${count} điểm, bấm để phóng to`,
   )
 }
 
@@ -270,14 +229,10 @@ function useTileProvider(index: number): void {
 }
 
 function renderMarkers(fitToFeatures: boolean): void {
-  if (!map) return
-  if (!props.cluster && !markerLayer) return
-  if (markerLayer) markerLayer.clearLayers()
-  for (const cluster of clusterLayers.values()) cluster.remove()
-  clusterLayers.clear()
+  if (!map || !markerLayer) return
+  markerLayer.clearLayers()
   markers.clear()
   featuresBySlug.clear()
-  featureByMarker = new WeakMap<L.Marker, MapFeature>()
   const drawn: L.LatLngTuple[] = []
 
   // Điểm không có tọa độ hợp lệ (null, [0,0], ngoài khung Lâm Đồng) bị bỏ qua để không làm hỏng cả bản đồ.
@@ -300,29 +255,7 @@ function renderMarkers(fitToFeatures: boolean): void {
         keyboardEvent.preventDefault()
         emit('select', slug)
       })
-      featureByMarker.set(marker, feature)
-      if (props.cluster) {
-        let cluster = clusterLayers.get(CLUSTER_KEY)
-        if (!cluster) {
-          cluster = L.markerClusterGroup({
-            showCoverageOnHover: false,
-            maxClusterRadius: CLUSTER_SIZE,
-            disableClusteringAtZoom: 16,
-            iconCreateFunction: categoryClusterIcon,
-          })
-          cluster.on('clusterkeypress', (event: L.LeafletEvent) => {
-            const keyboardEvent = (event as L.LeafletKeyboardEvent).originalEvent
-            if (keyboardEvent?.key !== ' ' && keyboardEvent?.keyCode !== 32) return
-            keyboardEvent.preventDefault()
-            ;(event as unknown as { layer: L.MarkerCluster }).layer.zoomToBounds({ padding: [24, 24] })
-          })
-          cluster.addTo(map)
-          clusterLayers.set(CLUSTER_KEY, cluster)
-        }
-        marker.addTo(cluster)
-      } else {
-        marker.addTo(markerLayer as L.LayerGroup)
-      }
+      marker.addTo(markerLayer)
       markers.set(slug, marker)
       featuresBySlug.set(slug, feature)
       drawn.push([latitude, longitude])
@@ -355,9 +288,8 @@ function focusSelected(previousSlug: string | null = null): void {
   marker.closeTooltip()
   const reveal = () => {
     if (!map || props.selectedSlug !== slug) return
-    const cluster = clusterLayers.get(CLUSTER_KEY)
-    if (cluster) {
-      cluster.zoomToShowLayer(marker, () => {
+    if (clusterLayer) {
+      clusterLayer.zoomToShowLayer(marker, () => {
         marker.closeTooltip()
         keepSelectedInView()
         emitSelectedPosition()
@@ -370,9 +302,7 @@ function focusSelected(previousSlug: string | null = null): void {
   const target = marker.getLatLng()
   const targetZoom = Math.max(map.getZoom(), 14)
   if (!canAnimateMap()) {
-    if (!clusterLayers.has(CLUSTER_KEY)) {
-      map.setView(target, Math.max(map.getZoom(), 13))
-    }
+    if (!clusterLayer) map.setView(target, Math.max(map.getZoom(), 13))
     reveal()
     return
   }
@@ -498,10 +428,23 @@ async function initialize(): Promise<void> {
       ;(window as unknown as { L: typeof L }).L = L
       await import('leaflet.markercluster')
       if (isUnmounted || !map) return
+      clusterLayer = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        maxClusterRadius: 48,
+        iconCreateFunction: clusterIcon,
+      })
+      // Thư viện cụm chỉ xử lý Enter (clusterkeypress); bổ sung Space cho nhất quán với nút.
+      clusterLayer.on('clusterkeypress', (event: L.LeafletEvent) => {
+        const keyboardEvent = (event as L.LeafletKeyboardEvent).originalEvent
+        if (keyboardEvent?.key !== ' ' && keyboardEvent?.keyCode !== 32) return
+        keyboardEvent.preventDefault()
+        ;(event as unknown as { layer: L.MarkerCluster }).layer.zoomToBounds({ padding: [24, 24] })
+      })
+      markerLayer = clusterLayer
     } else {
       markerLayer = L.layerGroup()
-      markerLayer.addTo(map)
     }
+    markerLayer.addTo(map)
     userLayer = L.layerGroup().addTo(map)
 
     renderMarkers(true)
@@ -545,7 +488,7 @@ onBeforeUnmount(() => {
   map?.remove()
   map = null
   markerLayer = null
-  clusterLayers.clear()
+  clusterLayer = null
   userLayer = null
   routeLayer = null
   linkLayer = null
@@ -610,76 +553,15 @@ onBeforeUnmount(() => {
   font-size: var(--ocop-font-size-caption);
 }
 
-/* Cụm theo loại hình: tên loại lấy từ dữ liệu, số lượng lấy từ marker con. */
-.leaflet-container .ocop-category-cluster-anchor {
-  border: 0;
-  background: transparent;
+/* Cụm ghim: màu trung tính của hệ thiết kế, không dùng xanh/vàng mặc định vì vàng là màu của cửa hàng. */
+.leaflet-container .marker-cluster {
+  background: color-mix(in srgb, var(--ocop-mist-900) 24%, transparent);
 }
 
-.ocop-category-cluster {
-  --cluster-size: 96px;
-  --cluster-text-width: 76px;
-  --cluster-count-size: 22px;
-  box-sizing: border-box;
-  display: grid;
-  width: var(--cluster-size);
-  height: var(--cluster-size);
-  overflow: hidden;
-  place-items: center;
-  align-content: center;
-  gap: 1px;
-  border: 3px solid var(--ocop-white);
-  border-radius: 50%;
-  background: var(--cluster-color, var(--ocop-mist-900));
-  box-shadow: 0 8px 18px color-mix(in srgb, var(--ocop-neutral-900) 30%, transparent);
-  color: var(--cluster-on, var(--ocop-white));
-  text-align: center;
-}
-
-.ocop-category-cluster-type {
-  max-width: var(--cluster-text-width);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--ocop-font-size-caption);
-  line-height: 1.15;
-}
-
-.ocop-category-cluster-categories {
-  display: grid;
-  max-width: var(--cluster-text-width);
-  gap: 1px;
-  font-size: var(--ocop-font-size-caption);
-  line-height: 1.05;
-}
-
-.ocop-category-cluster-item {
-  display: flex;
-  min-width: 0;
-  justify-content: center;
-  gap: 3px;
-}
-
-.ocop-category-cluster-item span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ocop-category-cluster-more {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ocop-category-cluster strong {
-  min-width: var(--cluster-count-size);
-  border-radius: var(--ocop-radius-pill);
-  background: var(--ocop-white);
-  color: var(--ocop-mist-950);
-  font-size: var(--ocop-font-size-small);
-  line-height: var(--cluster-count-size);
+.leaflet-container .marker-cluster div {
+  background: var(--ocop-mist-900);
+  color: var(--ocop-white);
+  font-weight: var(--ocop-font-weight-semibold);
 }
 
 /* Nút phóng to, thu nhỏ đủ vùng chạm. */
