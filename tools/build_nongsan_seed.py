@@ -118,7 +118,7 @@ def main() -> int:
         region = next(p["region"] for p in products if p["saler_id"] == sid)
         address = (s.get("address") or "").strip() or region
         email = f"nongsan-saler-{sid}@local.invalid"
-        user_rows.append([q(email), q(f"Dữ liệu mẫu - {name}")])
+        user_rows.append([q(email), q(name)])
         subject_rows.append([q(email), q(name), q(subject_type(name)), q(address), q(district_of(region))])
 
     product_rows, source_rows, image_rows = [], [], []
