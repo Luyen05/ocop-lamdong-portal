@@ -76,7 +76,7 @@ function subjectEmail(name) {
 function subjectType(name) {
   if (/^(Hợp tác xã|HTX)/i.test(name)) return "cooperative";
   if (/^(Hộ kinh doanh|Cơ sở)/i.test(name)) return "household";
-  return "company";
+  return "enterprise";
 }
 
 function categorySlug(category) {
