@@ -47,7 +47,8 @@ class SubjectApplicationRead(SubjectApplicationPayload):
 
 class ApplicantRead(BaseModel):
     id: int
-    email: EmailStr
+    # Dữ liệu đọc từ database: không kiểm tra lại chuẩn email, vì tài khoản kỹ thuật dùng miền .invalid.
+    email: str
     full_name: str
     role: RoleName
     is_active: bool

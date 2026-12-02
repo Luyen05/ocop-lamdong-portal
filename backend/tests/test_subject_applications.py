@@ -1,4 +1,5 @@
 from collections.abc import Generator
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -225,3 +226,41 @@ def test_rejection_requires_note_and_user_can_resubmit(subject_context) -> None:
     assert resubmitted.status_code == 200
     assert resubmitted.json()["status"] == "pending"
     assert resubmitted.json()["moderation_note"] is None
+
+
+def test_admin_list_includes_technical_accounts_with_invalid_email_domain(subject_context) -> None:
+    """Chủ thể nhập từ nguồn công khai dùng email kỹ thuật @local.invalid; danh sách quản trị không được lỗi 500."""
+    client, testing_session = subject_context
+    admin_token = make_admin(client, testing_session)
+    with testing_session() as session:
+        admin = session.query(User).filter_by(email="admin@example.com").one()
+        technical = User(
+            role=session.get(Role, 2),
+            email="nongsan-saler-835@local.invalid",
+            hashed_password="x",
+            full_name="Dữ liệu mẫu - Công ty TNHH Mẫu",
+            is_active=False,
+        )
+        session.add(technical)
+        session.flush()
+        session.add(
+            Subject(
+                user_id=technical.id,
+                name="Công ty TNHH Mẫu",
+                type="enterprise",
+                representative="Tài khoản kỹ thuật - không công khai",
+                phone="Không công khai",
+                address="Phường Xuân Hương, Đà Lạt",
+                district="phường Xuân Hương",
+                status="approved",
+                reviewed_by=admin.id,
+                reviewed_at=datetime.now(UTC),
+            )
+        )
+        session.commit()
+
+    listed = client.get("/api/v1/admin/subject-applications", headers=auth_header(admin_token))
+
+    assert listed.status_code == 200
+    emails = [item["applicant"]["email"] for item in listed.json()["items"]]
+    assert "nongsan-saler-835@local.invalid" in emails
