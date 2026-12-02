@@ -1,3 +1,4 @@
+import { cacheKey, cachedGet } from '@/services/cache'
 import http from '@/services/http'
 import type {
   ProductDetail,
@@ -7,8 +8,10 @@ import type {
 } from '@/types/product'
 
 export async function getProducts(filters: ProductFilters = {}): Promise<ProductListResponse> {
-  const response = await http.get<ProductListResponse>('/products', { params: filters })
-  return response.data
+  return cachedGet(cacheKey('products', filters), async () => {
+    const response = await http.get<ProductListResponse>('/products', { params: filters })
+    return response.data
+  })
 }
 
 export async function getProduct(slug: string): Promise<ProductDetail> {
@@ -17,6 +20,8 @@ export async function getProduct(slug: string): Promise<ProductDetail> {
 }
 
 export async function getProductFilterOptions(): Promise<ProductFilterOptions> {
-  const response = await http.get<ProductFilterOptions>('/products/filter-options')
-  return response.data
+  return cachedGet(cacheKey('product-filter-options'), async () => {
+    const response = await http.get<ProductFilterOptions>('/products/filter-options')
+    return response.data
+  })
 }

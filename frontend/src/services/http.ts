@@ -1,5 +1,6 @@
 import axios from 'axios'
 
+import { clearApiCache } from '@/services/cache'
 import { expireAccessToken, getAccessToken } from '@/services/token'
 import { pageStatus } from '@/stores/page-status'
 
@@ -29,6 +30,8 @@ http.interceptors.request.use((config) => {
 http.interceptors.response.use(
   (response) => {
     pageStatus.requestFinished()
+    // Thao tác ghi thành công làm dữ liệu công khai có thể đã đổi: bỏ cache để lần đọc sau lấy dữ liệu mới.
+    if ((response.config?.method ?? 'get').toLowerCase() !== 'get') clearApiCache()
     return response
   },
   (error: unknown) => {

@@ -1,3 +1,4 @@
+import { cacheKey, cachedGet } from '@/services/cache'
 import http from '@/services/http'
 import type {
   Coordinate,
@@ -18,8 +19,10 @@ import type {
 } from '@/types/location'
 
 export async function getLocations(filters: LocationFilters = {}): Promise<LocationListResponse> {
-  const response = await http.get<LocationListResponse>('/locations', { params: filters })
-  return response.data
+  return cachedGet(cacheKey('locations', filters), async () => {
+    const response = await http.get<LocationListResponse>('/locations', { params: filters })
+    return response.data
+  })
 }
 
 export async function getLocation(slug: string): Promise<LocationDetail> {
@@ -30,13 +33,17 @@ export async function getLocation(slug: string): Promise<LocationDetail> {
 export async function getLocationFilterOptions(
   kind: LocationKindFilter = 'attraction',
 ): Promise<LocationFilterOptions> {
-  const response = await http.get<LocationFilterOptions>('/locations/filter-options', { params: { kind } })
-  return response.data
+  return cachedGet(cacheKey('location-filter-options', kind), async () => {
+    const response = await http.get<LocationFilterOptions>('/locations/filter-options', { params: { kind } })
+    return response.data
+  })
 }
 
 export async function getMapLocations(filters: MapFilters = {}): Promise<MapFeatureCollection> {
-  const response = await http.get<MapFeatureCollection>('/map/locations', { params: filters })
-  return response.data
+  return cachedGet(cacheKey('map-locations', filters), async () => {
+    const response = await http.get<MapFeatureCollection>('/map/locations', { params: filters })
+    return response.data
+  })
 }
 
 export async function getNearbyLocations(
@@ -71,25 +78,33 @@ export async function getRoute(destinationSlug: string, origin: Coordinate): Pro
 
 /** Nơi mua, xem hoặc sản xuất một sản phẩm (cửa hàng và điểm du lịch đã duyệt). */
 export async function getProductLocations(slug: string): Promise<ProductLocationResponse> {
-  const response = await http.get<ProductLocationResponse>(
-    `/products/${encodeURIComponent(slug)}/locations`,
-  )
-  return response.data
+  return cachedGet(cacheKey('product-locations', slug), async () => {
+    const response = await http.get<ProductLocationResponse>(
+      `/products/${encodeURIComponent(slug)}/locations`,
+    )
+    return response.data
+  })
 }
 
 /** Chủ thể đã duyệt cùng mọi điểm và sản phẩm công khai của chủ thể. */
 export async function getPublicSubject(id: number): Promise<PublicSubjectDetail> {
-  const response = await http.get<PublicSubjectDetail>(`/subjects/${id}`)
-  return response.data
+  return cachedGet(cacheKey('public-subject', id), async () => {
+    const response = await http.get<PublicSubjectDetail>(`/subjects/${id}`)
+    return response.data
+  })
 }
 
 /** Các tuyến tham quan đang công khai. */
 export async function getTours(): Promise<TourListItem[]> {
-  const response = await http.get<TourListItem[]>('/tours')
-  return response.data
+  return cachedGet(cacheKey('tours'), async () => {
+    const response = await http.get<TourListItem[]>('/tours')
+    return response.data
+  })
 }
 
 export async function getTour(slug: string): Promise<TourDetail> {
-  const response = await http.get<TourDetail>(`/tours/${encodeURIComponent(slug)}`)
-  return response.data
+  return cachedGet(cacheKey('tour', slug), async () => {
+    const response = await http.get<TourDetail>(`/tours/${encodeURIComponent(slug)}`)
+    return response.data
+  })
 }
