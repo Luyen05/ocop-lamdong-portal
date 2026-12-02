@@ -143,7 +143,9 @@ def main() -> int:
             q(f"Nhập từ cổng nongsandalatlamdong.vn (nguồn B1, thu thập {retrieved}). Hạng sao theo cổng, chưa đối chiếu quyết định công nhận."),
         ])
         source_rows.append([q(slug), q(region), q(p["detail_url"])])
-        for index, url in enumerate(p["images"][:MAX_IMAGES]):
+        # Cổng có sản phẩm trỏ tới ảnh rỗng (.../Images/0): bỏ, giao diện dùng ảnh dự phòng.
+        usable = [url for url in p["images"] if not re.search(r"/Images/[^/]{0,3}$", url)]
+        for index, url in enumerate(usable[:MAX_IMAGES]):
             image_rows.append([
                 q(slug), q(f"external/product-images/nongsan-lamdong/{p['id']}-{index + 1}"), q(url),
                 q(f"{name}" if index == 0 else f"{name} - ảnh {index + 1}"),

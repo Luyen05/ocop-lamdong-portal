@@ -42,6 +42,7 @@ def test_seed_matches_raw_and_is_safe_to_rerun():
     raw_ids = {p["id"] for p in load()["products"]}
     seed_ids = {int(s.split("-")[1]) for s in slugs}
     assert seed_ids <= raw_ids and len(seed_ids) > 300
+    assert not re.search(r"nongsandalatlamdong\.vn/pages/[^']*/Images/[^/']{0,3}'", seed)
     # Tài khoản kỹ thuật bị khóa, không có địa chỉ email thật hay số điện thoại.
     assert "@local.invalid" in seed
     assert not re.search(r"[\w.+-]+@(?!local\.invalid)[\w-]+\.[\w.]+", seed)
