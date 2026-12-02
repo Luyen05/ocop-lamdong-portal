@@ -89,8 +89,8 @@ describe('MyReviewsView', () => {
     await flushPromises()
 
     expect(updateReview).toHaveBeenCalledWith(2, { rating: 2, comment: 'Vườn đẹp, nhân viên hướng dẫn kỹ.' })
-    expect(wrapper.get('[data-test="review-2"]').text()).toContain('Đang chờ duyệt')
-    expect(wrapper.get('.notice').text()).toContain('sau khi được duyệt')
+    expect(wrapper.get('[data-test="review-2"]').text()).toContain('Chưa hiển thị')
+    expect(wrapper.get('.notice').text()).toContain('sớm hiển thị')
   })
 
   it('xoa danh gia sau khi xac nhan', async () => {

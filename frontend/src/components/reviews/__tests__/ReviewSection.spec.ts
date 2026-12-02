@@ -198,8 +198,8 @@ describe('ReviewSection', () => {
     await flushPromises()
 
     expect(createReview).toHaveBeenCalledWith('product', 1, { rating: 4, comment: 'Ngon, sẽ mua lại lần sau.' })
-    expect(wrapper.get('[role="status"]').text()).toContain('sau khi được duyệt')
-    expect(wrapper.get('[data-test="my-review"]').text()).toContain('Đang chờ duyệt')
+    expect(wrapper.get('[role="status"]').text()).toContain('sớm hiển thị')
+    expect(wrapper.get('[data-test="my-review"]').text()).toContain('Chưa hiển thị')
   })
 
   it('hien danh gia bi tu choi kem ly do, cho sua va xoa', async () => {
@@ -224,7 +224,7 @@ describe('ReviewSection', () => {
     await wrapper.get('form').trigger('submit')
     await flushPromises()
     expect(updateReview).toHaveBeenCalledWith(30, { rating: 5, comment: myPending.comment })
-    expect(wrapper.get('[data-test="my-review"]').text()).toContain('Đang chờ duyệt')
+    expect(wrapper.get('[data-test="my-review"]').text()).toContain('Chưa hiển thị')
 
     await wrapper.get('[data-test="delete-review"]').trigger('click')
     await wrapper.get('[data-test="confirm-delete"]').trigger('click')

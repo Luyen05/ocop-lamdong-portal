@@ -93,7 +93,7 @@ async function saveReview(review: MyReview, payload: ReviewPayload): Promise<voi
     const updated = await updateReview(review.id, payload)
     reviews.value = reviews.value.map((item) => (item.id === updated.id ? updated : item))
     editingId.value = null
-    notice.value = `Đã lưu đánh giá cho "${updated.target.name}". Đánh giá sẽ hiển thị lại sau khi được duyệt.`
+    notice.value = `Đã lưu đánh giá cho "${updated.target.name}". Đánh giá sẽ sớm hiển thị lại trên trang.`
   } catch (error) {
     setItemError(review.id, getApiErrorMessage(error, 'Chưa lưu được đánh giá. Vui lòng thử lại.'))
   } finally {
@@ -137,7 +137,7 @@ onUnmounted(() => {
         <p class="ocop-eyebrow">Tài khoản cá nhân</p>
         <h1 class="ocop-section-title">Đánh giá của tôi</h1>
         <p class="ocop-section-copy">
-          Xem lại, sửa hoặc xóa các đánh giá bạn đã viết. Đánh giá mới hoặc vừa sửa sẽ hiển thị sau khi được duyệt.
+          Xem lại, sửa hoặc xóa các đánh giá bạn đã viết. Đánh giá mới hoặc vừa sửa sẽ sớm hiển thị trên trang.
         </p>
       </header>
 
@@ -159,7 +159,7 @@ onUnmounted(() => {
 
       <template v-else>
         <p class="list-meta">
-          {{ total }} đánh giá<template v-if="pendingCount"> · {{ pendingCount }} đang chờ duyệt</template>
+          {{ total }} đánh giá<template v-if="pendingCount"> · {{ pendingCount }} chưa hiển thị</template>
         </p>
         <ul class="my-review-list">
           <li v-for="review in reviews" :key="review.id" class="my-review-card" :data-test="`review-${review.id}`">

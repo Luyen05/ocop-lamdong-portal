@@ -192,10 +192,10 @@ async function submitReview(payload: ReviewPayload): Promise<void> {
   try {
     if (myReview.value) {
       myReview.value = await updateReview(myReview.value.id, payload)
-      notice.value = 'Đã lưu thay đổi. Đánh giá sẽ hiển thị lại sau khi được duyệt.'
+      notice.value = 'Đã lưu thay đổi. Đánh giá sẽ sớm hiển thị lại trên trang.'
     } else {
       myReview.value = await createReview(props.targetType, props.targetId, payload)
-      notice.value = 'Đã gửi đánh giá. Đánh giá sẽ hiển thị sau khi được duyệt.'
+      notice.value = 'Đã gửi đánh giá. Cảm ơn bạn, đánh giá sẽ sớm hiển thị trên trang.'
     }
     isEditing.value = false
     focusNotice()
@@ -291,7 +291,7 @@ function startEdit(): void {
 
           <p v-else-if="isOwner" class="write-note" data-test="owner-note">
             Đây là {{ targetNoun }} của đơn vị bạn nên bạn không tự đánh giá được. Đánh giá do khách hàng gửi
-            sẽ hiển thị ở đây sau khi được duyệt.
+            sẽ hiển thị ở đây.
           </p>
 
           <article v-else-if="myReview && !isEditing" class="my-review" data-test="my-review">
@@ -331,7 +331,7 @@ function startEdit(): void {
 
           <div v-else-if="canWrite" class="write-form">
             <h3>{{ myReview ? 'Sửa đánh giá của bạn' : 'Viết đánh giá' }}</h3>
-            <p v-if="myReview" class="write-hint">Sau khi sửa, đánh giá sẽ được duyệt lại trước khi hiển thị.</p>
+            <p v-if="myReview" class="write-hint">Sau khi sửa, đánh giá sẽ tạm ẩn rồi hiển thị lại trên trang.</p>
             <ReviewForm
               :id-prefix="`review-${targetType}-${targetId}`"
               :initial-rating="myReview?.rating ?? null"

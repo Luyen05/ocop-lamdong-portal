@@ -14,7 +14,7 @@ export const RATING_LABELS: Record<number, string> = {
 }
 
 export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
-  pending: 'Đang chờ duyệt',
+  pending: 'Chưa hiển thị',
   approved: 'Đang hiển thị',
   rejected: 'Bị từ chối',
 }

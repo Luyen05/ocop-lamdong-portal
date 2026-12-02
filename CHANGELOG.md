@@ -4,6 +4,10 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Đổi chữ về đánh giá chờ hiển thị
+
+- Sửa: phía người viết đánh giá không còn chữ "chờ duyệt" hay "sau khi được duyệt"; thông báo nói đánh giá "sẽ sớm hiển thị trên trang", nhãn trạng thái là "Chưa hiển thị". Trang quản trị giữ nguyên chữ "chờ duyệt".
+
 ### Bỏ nhãn "Dữ liệu mẫu" khỏi dữ liệu
 
 - Sửa: tên tài khoản chủ thể và ghi chú duyệt sản phẩm trong `seed_ocop_2025_2026.sql` (và bộ sinh `tools/build_ocop_seed.mjs`), tên hai tài khoản kỹ thuật trong `seed_dev.sql` không còn chữ "Dữ liệu mẫu"; ghi chú duyệt giờ bắt đầu bằng "Nguồn …".
