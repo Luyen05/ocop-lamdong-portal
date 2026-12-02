@@ -8,6 +8,10 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 - Thêm: `tools/build_nongsan_locations_seed.py` và `database/seed_nongsan_locations.sql`: 76 điểm "Cơ sở sản xuất" từ tọa độ đơn vị tự đánh dấu trên cổng nông sản (bản đồ từ 11 lên 87 điểm), gắn 169 sản phẩm với vai trò "giới thiệu tại đây". Bộ thu thập thêm trường `latitude`, `longitude`. Tọa độ chưa kiểm chứng thực địa; 57 chủ thể chưa có tọa độ trên cổng.
 
+### Thử tra tọa độ bằng Nominatim
+
+- Thêm: `tools/geocode_nongsan_nominatim.py` và `data/ocop/nongsan_geocode_nominatim.json` (kết quả tra 57 địa chỉ chưa có tọa độ). Độ chính xác thấp nên không nạp lên bản đồ; bổ sung bằng bảng điền tay.
+
 ### Cache cho API công khai
 
 - Thêm (backend): `Cache-Control` (mặc định 60 giây, biến `PUBLIC_CACHE_SECONDS`, `0` là tắt) và `ETag` (trả 304 khi dữ liệu không đổi) cho danh sách và tổng hợp công khai: danh mục, sản phẩm, điểm du lịch, bản đồ, tin tức, tuyến, chủ thể. Không áp dụng cho trang chi tiết sản phẩm và điểm (mỗi lần mở tăng lượt xem), yêu cầu có đăng nhập, quản trị và chủ thể.
