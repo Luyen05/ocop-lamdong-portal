@@ -1,6 +1,6 @@
 -- Dữ liệu tham khảo điểm du lịch nông nghiệp tỉnh Lâm Đồng.
 -- Sinh tự động bằng tools/build_tourism_seed.py từ
--- data/tourism/diem_du_lich_nong_nghiep_2026.csv ngày 2026-09-23.
+-- data/tourism/diem_du_lich_nong_nghiep_2026.csv ngày 2026-12-02.
 -- Tọa độ, địa chỉ và giờ mở cửa lấy từ trang địa điểm công khai ghi ở cột
 -- source_url; đây KHÔNG phải dữ liệu hành chính chính thức và có thể đã thay đổi.
 -- Chạy lặp lại an toàn: cập nhật thông tin theo slug nhưng giữ nguyên trạng thái
@@ -173,6 +173,42 @@ VALUES
     'Cánh đồng hoa oải hương ven khu vực hồ Tuyền Lâm, có không gian ngắm hoa và phục vụ đồ uống.',
     NULL,
     'https://www.foody.vn/lam-dong/canh-dong-lavender-ho-tuyen-lam',
+    'approved',
+    (SELECT id FROM users WHERE email = 'public-reference-admin@local.invalid'),
+    CURRENT_TIMESTAMP
+  ),
+  (
+    'Làng hoa Thái Phiên',
+    'lang-hoa-thai-phien',
+    'flower_garden',
+    'Đà Lạt',
+    'Phường Lâm Viên - Đà Lạt, Lâm Đồng',
+    ST_SetSRID(ST_MakePoint(108.4824500, 11.9726300), 4326),
+    NULL,
+    NULL,
+    NULL,
+    '{}'::TEXT[],
+    'Làng hoa Thái Phiên ở phường Lâm Viên, Đà Lạt, khu trồng hoa nổi tiếng của thành phố. Vị trí lấy từ OpenStreetMap (điểm đại diện cho làng), chưa kiểm chứng thực địa; giờ mở cửa, giá vé và dịch vụ chưa có nguồn nên để trống.',
+    NULL,
+    'https://www.openstreetmap.org/node/11916375221',
+    'approved',
+    (SELECT id FROM users WHERE email = 'public-reference-admin@local.invalid'),
+    CURRENT_TIMESTAMP
+  ),
+  (
+    'Làng hoa Vạn Thành',
+    'lang-hoa-van-thanh',
+    'flower_garden',
+    'Đà Lạt',
+    'Hoàng Văn Thụ, Phường Cam Ly - Đà Lạt, Lâm Đồng',
+    ST_SetSRID(ST_MakePoint(108.4144700, 11.9473410), 4326),
+    NULL,
+    NULL,
+    NULL,
+    '{}'::TEXT[],
+    'Làng hoa Vạn Thành ở phường Cam Ly, Đà Lạt. Vị trí lấy từ điểm cùng tên trên OpenStreetMap, gần đúng và chưa kiểm chứng thực địa; giờ mở cửa, giá vé và dịch vụ chưa có nguồn nên để trống.',
+    NULL,
+    'https://www.openstreetmap.org/node/4444199589',
     'approved',
     (SELECT id FROM users WHERE email = 'public-reference-admin@local.invalid'),
     CURRENT_TIMESTAMP

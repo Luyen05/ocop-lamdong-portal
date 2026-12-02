@@ -111,7 +111,9 @@ def build_values(row: dict[str, str]) -> str:
         f"    {sql_text(row.get('description'))},\n"
         f"    {sql_text(row.get('website'))},\n"
         f"    {sql_text(row['source_url'])},\n"
-        "    'approved'\n"
+        "    'approved',\n"
+        "    (SELECT id FROM users WHERE email = 'public-reference-admin@local.invalid'),\n"
+        "    CURRENT_TIMESTAMP\n"
         "  )"
     )
 
@@ -145,7 +147,8 @@ def main() -> int:
         "BEGIN;\n\n"
         "INSERT INTO tourism_locations (\n"
         "  name, slug, type, district, address, geom, contact_phone, opening_hours,\n"
-        "  ticket_price, services, description, website, source_url, status\n"
+        "  ticket_price, services, description, website, source_url, status,\n"
+        "  reviewed_by, reviewed_at\n"
         ")\nVALUES\n"
         + ",\n".join(build_values(row) for row in rows)
         + "\nON CONFLICT (slug) DO UPDATE SET\n"
@@ -164,6 +167,7 @@ def main() -> int:
         "COMMIT;\n"
     )
     SEED_PATH.write_text(header + "\n" + body, encoding="utf-8", newline="\n")
+    sys.stdout.reconfigure(encoding="utf-8")
     print(f"Đã ghi {len(rows)} điểm du lịch vào {SEED_PATH.relative_to(ROOT)}")
     return 0
 
