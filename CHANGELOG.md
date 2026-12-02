@@ -4,6 +4,10 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Bỏ nhãn "Dữ liệu mẫu" khỏi dữ liệu
+
+- Sửa: tên tài khoản chủ thể và ghi chú duyệt sản phẩm trong `seed_ocop_2025_2026.sql` (và bộ sinh `tools/build_ocop_seed.mjs`), tên hai tài khoản kỹ thuật trong `seed_dev.sql` không còn chữ "Dữ liệu mẫu"; ghi chú duyệt giờ bắt đầu bằng "Nguồn …".
+
 ### Sửa cụm ghim bản đồ có danh mục
 
 - Sửa: vòng cụm ghim trên bản đồ có kích thước cố định (96px), chữ vượt quá bị cắt thay vì làm vòng méo thành hình bầu dục; kích thước đặt thành biến CSS. Ghi chú: từ mức phóng 16 trở lên các ghim không gom thành cụm nữa. Chưa đo bằng trình duyệt thật.

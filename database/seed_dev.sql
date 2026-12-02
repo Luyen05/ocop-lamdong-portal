@@ -20,7 +20,7 @@ SELECT
   id,
   'demo-admin@local.invalid',
   '$argon2id$v=19$m=65536,t=3,p=4$1AXbivzI3q9g7C7t+AK3xw$tLhgXDoJ5dqNYxG+nCTIwFIoMMBaSu2+gcynwqteNVE',
-  'Quản trị dữ liệu mẫu',
+  'Tài khoản quản trị kỹ thuật',
   FALSE
 FROM roles
 WHERE name = 'admin'
@@ -38,7 +38,7 @@ SELECT
   id,
   'demo-subject@local.invalid',
   '$argon2id$v=19$m=65536,t=3,p=4$1AXbivzI3q9g7C7t+AK3xw$tLhgXDoJ5dqNYxG+nCTIwFIoMMBaSu2+gcynwqteNVE',
-  'Tài khoản dữ liệu mẫu',
+  'Tài khoản chủ thể kỹ thuật',
   '0900000000',
   FALSE
 FROM roles

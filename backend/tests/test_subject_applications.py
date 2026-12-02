@@ -238,7 +238,7 @@ def test_admin_list_includes_technical_accounts_with_invalid_email_domain(subjec
             role=session.get(Role, 2),
             email="nongsan-saler-835@local.invalid",
             hashed_password="x",
-            full_name="Dữ liệu mẫu - Công ty TNHH Mẫu",
+            full_name="Công ty TNHH Mẫu",
             is_active=False,
         )
         session.add(technical)

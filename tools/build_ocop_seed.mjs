@@ -112,13 +112,13 @@ const sourceRows = sources.map((source) => [
   q(source.local_file), q(source.sha256), `${q(source.retrieved_at)}::DATE`,
 ]);
 
-const userRows = subjects.map((subject) => [q(subject.email), q(`Dữ liệu mẫu - ${subject.name}`)]);
+const userRows = subjects.map((subject) => [q(subject.email), q(subject.name)]);
 const subjectRows = subjects.map((subject) => [q(subject.email), q(subject.name), q(subject.type), q(subject.address), q(subject.district)]);
 
 const productRows = products.map((product) => {
   const source = sourceById.get(product.batch.source_id);
   const description = `Sản phẩm OCOP ${product.product_name} của ${product.subject_name}. Dữ liệu mô tả tối thiểu được tổng hợp từ nguồn công khai và cần được chủ thể bổ sung trước khi dùng cho mục đích thương mại.`;
-  const reviewNote = `Dữ liệu mẫu; nguồn ${product.batch.verification_level}: ${product.batch.source_id}. ${product.batch.batch_notes || "Đã đối chiếu quyết định chính thức."}`;
+  const reviewNote = `Nguồn ${product.batch.verification_level}: ${product.batch.source_id}. ${product.batch.batch_notes || "Đã đối chiếu quyết định chính thức."}`;
   const reviewDate = product.batch.cert_issued_at || source.published_at;
   return [
     q(subjectEmail(product.subject_name)), q(categorySlug(product.category)), q(product.product_name), q(product.slug),
