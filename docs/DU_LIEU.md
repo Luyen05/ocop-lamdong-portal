@@ -34,8 +34,9 @@ Database mới tạo bằng Docker tự chạy `schema.sql`, `seed_dev.sql`, `se
 | 7 | `seed_dehavi_media.sql` | Ảnh chính thức có ghi nguồn cho Dehavi Valley và Dehavi Showroom | |
 | 8 | `seed_dalavi_reference.sql` | DaLaVi: 1 sản phẩm OCOP, 1 chủ thể, 2 cơ sở và quan hệ sản phẩm–địa điểm | 2 điểm, 4 nguồn |
 | 9 | `seed_product_drafts_public_sources.sql` | Sản phẩm tham khảo từ Aso Farm/DaLaVi và Dalat Hasfarm, lưu bản nháp | 16 bản nháp |
+| 10 | `seed_nongsan_lamdong.sql` | 312 sản phẩm OCOP từ cổng nongsandalatlamdong.vn (mục 4), nguồn B1, hiển thị công khai | +312 sản phẩm, +128 chủ thể |
 
-Nạp đủ 8 file: **62 sản phẩm** và **12 điểm du lịch** hiển thị công khai (còn lại là dữ liệu demo, nháp, chờ duyệt hoặc thiếu nguồn công nhận).
+Nạp đủ 8 file đầu: **62 sản phẩm** và **12 điểm du lịch** hiển thị công khai (còn lại là dữ liệu demo, nháp, chờ duyệt hoặc thiếu nguồn công nhận).
 
 **Tài khoản kỹ thuật `@local.invalid`:** chủ thể nhập từ nguồn công khai được gắn với tài khoản kỹ thuật luôn ở trạng thái khóa, không đăng nhập được. Nội dung của chúng vẫn hiển thị (xem `docs/NGHIEP_VU.md` mục 3).
 
@@ -54,6 +55,7 @@ Văn bản hành chính dùng làm bằng chứng được lưu trong `docs/sour
 
 - **`seed_public_reference.sql`** (thu thập 10/09/2026): 16 sản phẩm của 7 chủ thể (Trà Ngọc Duy, Cà phê Hân Vinh/Dehavi, Seagull, Ceres, HTX Bechamp Đắk Nông, Atiso Hoàng An…) từ cổng thông tin tỉnh, chuyên trang OCOP Báo Nhân Dân và website chủ thể. Sản phẩm không công bố giá lưu `price = 0`, đơn vị "liên hệ chủ thể". Ảnh là SVG minh họa cục bộ. Chạy lại không đưa sản phẩm admin đã `suspended`/`archived` trở lại `approved`.
 - **`seed_ocop_2025_2026.sql`**: sinh từ `data/ocop/ocop_records.json` và `ocop_lamdong_2025_2026.xlsx` bằng `tools/build_ocop_seed.mjs`; mỗi sản phẩm gắn với văn bản nguồn theo mức xác minh. Phạm vi là tỉnh Lâm Đồng sau sắp xếp đơn vị hành chính (gồm khu vực Bình Thuận, Đắk Nông trước đây); địa chỉ giữ theo nguồn, chỉ thêm địa chỉ hiện hành khi có ánh xạ theo Nghị quyết 1671/NQ-UBTVQH15.
+- **`seed_nongsan_lamdong.sql`** (thu thập 02/12/2026, giảng viên cung cấp nguồn và xác nhận là mức B1): danh mục sản phẩm OCOP của cổng thông tin nông sản Đà Lạt – Lâm Đồng (Sở Nông nghiệp và Môi trường). Quy trình: `python tools/crawl_nongsan_lamdong.py --cache <thư mục>` ghi `data/ocop/nongsan_lamdong_raw.json` (tải tuần tự, chỉ trang công khai), rồi `python tools/build_nongsan_seed.py` sinh seed. Lấy tên, hạng sao, giá, khu vực, danh mục, ảnh và chủ thể (tên, địa chỉ trụ sở, website); **không** lấy số điện thoại, email, mã số thuế. Hạng sao theo cổng, chưa đối chiếu quyết định công nhận (ghi trong `product_sources.notes`). Danh mục của cổng ánh xạ sang 3 danh mục của dự án (Đồ uống: trà, cà phê, rượu, nước cốt; Thảo dược: dược liệu, atiso, hoa khô; còn lại Thực phẩm). Giá cổng không công bố lưu `0`, đơn vị "liên hệ chủ thể". Ảnh lưu URL gốc (`external/product-images/nongsan-lamdong/...`), `license` để trống. Sản phẩm đăng trùng trên cổng (cùng chủ thể, tên, sao, giá) chỉ giữ một; chủ thể trùng tên với chủ thể đã có thì dùng lại.
 - Số liệu tổng quan của tỉnh (527 chủ thể, 941 sản phẩm sau đợt 1/2026, theo Tạp chí Khoa học và Công nghệ Việt Nam) chỉ để tham khảo, không phải số bản ghi cần nhập.
 
 ## 5. Điểm du lịch nông nghiệp
