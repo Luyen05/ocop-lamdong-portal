@@ -12,6 +12,7 @@ from app.api.router import api_router
 from app.api.routes import seo
 from app.core.config import get_settings
 from app.core.errors import UnhandledErrorMiddleware
+from app.core.http_cache import PublicCacheMiddleware
 
 
 settings = get_settings()
@@ -25,6 +26,12 @@ app = FastAPI(
 
 # Thêm trước CORSMiddleware để nằm bên trong nó: phản hồi lỗi 500 vẫn có header CORS.
 app.add_middleware(UnhandledErrorMiddleware)
+# Nằm trong CORSMiddleware để phản hồi 304 vẫn có header CORS.
+app.add_middleware(
+    PublicCacheMiddleware,
+    api_prefix=settings.api_v1_prefix,
+    max_age_seconds=settings.public_cache_seconds,
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origin_list,

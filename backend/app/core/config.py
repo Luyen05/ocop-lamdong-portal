@@ -46,6 +46,8 @@ class Settings(BaseSettings):
     news_rss_timeout_seconds: float = Field(default=8.0, ge=1.0, le=30.0)
     news_rss_max_bytes: int = Field(default=1024 * 1024, ge=1024, le=5 * 1024 * 1024)
     news_cache_ttl_seconds: int = Field(default=900, ge=60, le=86400)
+    # Thời gian trình duyệt được dùng lại phản hồi của API công khai chỉ đọc (giây); 0 là tắt.
+    public_cache_seconds: int = Field(default=60, ge=0, le=3600)
     osrm_base_url: str = "https://router.project-osrm.org"
     osrm_timeout_seconds: float = Field(default=8.0, ge=1.0, le=30.0)
     # Đăng nhập bằng Google/Facebook. Để trống khóa của nhà cung cấp nào thì nút của nhà cung cấp đó bị ẩn.

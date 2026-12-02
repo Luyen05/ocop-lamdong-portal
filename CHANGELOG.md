@@ -4,6 +4,11 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Cache cho API công khai
+
+- Thêm (backend): `Cache-Control` (mặc định 60 giây, biến `PUBLIC_CACHE_SECONDS`, `0` là tắt) và `ETag` (trả 304 khi dữ liệu không đổi) cho danh sách và tổng hợp công khai: danh mục, sản phẩm, điểm du lịch, bản đồ, tin tức, tuyến, chủ thể. Không áp dụng cho trang chi tiết sản phẩm và điểm (mỗi lần mở tăng lượt xem), yêu cầu có đăng nhập, quản trị và chủ thể.
+- Thêm (giao diện): cache 30 giây trong bộ nhớ (`services/cache.ts`) cho các lời gọi API công khai chỉ đọc, dùng chung request đang chạy, trả bản sao cho từng nơi gọi, bỏ khi có thao tác ghi thành công. Hệ quả: dữ liệu công khai có thể cũ tối đa khoảng một phút sau khi quản trị viên duyệt hoặc sửa.
+
 ### Đổi chữ về đánh giá chờ hiển thị
 
 - Sửa: phía người viết đánh giá không còn chữ "chờ duyệt" hay "sau khi được duyệt"; thông báo nói đánh giá "sẽ sớm hiển thị trên trang", nhãn trạng thái là "Chưa hiển thị". Trang quản trị giữ nguyên chữ "chờ duyệt".

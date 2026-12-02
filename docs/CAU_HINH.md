@@ -26,6 +26,7 @@ Mọi cấu hình nằm trong file `.env` ở thư mục gốc repo (tạo từ 
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | | Bật đăng nhập Google (mục 3); trống thì ẩn nút |
 | `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_GRAPH_VERSION` | `v26.0` | Bật đăng nhập Facebook (mục 3); trống thì ẩn nút |
 | `NEWS_RSS_URL`, `NEWS_RSS_TIMEOUT_SECONDS`, `NEWS_RSS_MAX_BYTES`, `NEWS_CACHE_TTL_SECONDS` | RSS cổng OCOP tỉnh, 8 giây, 1 MB, 900 giây | Nguồn tin tức |
+| `PUBLIC_CACHE_SECONDS` | `60` | Thời gian (giây) trình duyệt dùng lại phản hồi của danh sách và tổng hợp công khai (danh mục, sản phẩm, điểm du lịch, bản đồ, tin tức, tuyến); kèm `ETag` để nhận 304 khi hết hạn. `0` là tắt. Không áp dụng cho trang chi tiết (tăng lượt xem), yêu cầu có đăng nhập, quản trị và chủ thể |
 | `OSRM_BASE_URL`, `OSRM_TIMEOUT_SECONDS` | máy chủ OSRM công khai, 8 giây | Dịch vụ chỉ đường |
 
 ## 2. Lưu ảnh trên Cloudinary
