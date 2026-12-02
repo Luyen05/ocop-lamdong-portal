@@ -343,6 +343,8 @@ def test_map_locations_return_geojson_in_longitude_latitude_order(
             "slug": "tra-xanh-cau-dat",
             "star": 4,
             "primary_image_url": None,
+            "category_slug": "do-uong",
+            "category_name": "Đồ uống",
             "role": "sold_here",
         }
     ]

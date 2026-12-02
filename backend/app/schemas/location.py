@@ -71,6 +71,8 @@ class MapProductRead(BaseModel):
     slug: str
     star: int
     primary_image_url: str | None
+    category_slug: str | None = None
+    category_name: str | None = None
     # Vai trò của sản phẩm tại điểm: produced_here, sold_here hoặc displayed.
     role: Literal["produced_here", "sold_here", "displayed"] = "sold_here"
 

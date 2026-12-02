@@ -10,6 +10,7 @@ import {
   formatDuration,
   formatTicketPrice,
   countFeaturesByType,
+  countMapProductCategories,
   hasValidCoordinates,
   isInsideLamDong,
   isLocationType,
@@ -21,6 +22,7 @@ import {
   locationTypeStyle,
   safeExternalUrl,
   sortVietnamese,
+  uniqueProductCategories,
 } from '@/utils/location'
 import type { MapFeature, NearbyLocation } from '@/types/location'
 
@@ -110,6 +112,53 @@ describe('chu giai loai hinh', () => {
       { type: 'other', label: 'Khác', count: 1 },
     ])
     expect(countFeaturesByType([])).toEqual([])
+  })
+
+  describe('danh muc san pham tren ban do', () => {
+    const mapFeatureWithProducts = (
+      slug: string,
+      products: NonNullable<MapFeature['properties']['products']>,
+    ): MapFeature => {
+      const feature = pointFeature(slug, [108.4, 11.9])
+      return { ...feature, properties: { ...feature.properties, products } }
+    }
+
+    it('khử trùng danh mục theo slug và bỏ qua metadata không công khai', () => {
+      expect(
+        uniqueProductCategories([
+          { id: 1, name: 'Sản phẩm 1', slug: 'sp-1', star: 3, primary_image_url: null, category_slug: 'dau-tay', category_name: 'Dâu tây' },
+          { id: 2, name: 'Sản phẩm 2', slug: 'sp-2', star: 3, primary_image_url: null, category_slug: 'dau-tay', category_name: 'Dâu tây' },
+          { id: 3, name: 'Sản phẩm 3', slug: 'sp-3', star: 3, primary_image_url: null, category_slug: null, category_name: null },
+        ]),
+      ).toEqual([{ slug: 'dau-tay', name: 'Dâu tây' }])
+      expect(uniqueProductCategories(undefined)).toEqual([])
+    })
+
+    it('đếm địa điểm một lần cho mỗi danh mục và xếp theo số địa điểm', () => {
+      const strawberryProduct = {
+        id: 1, name: 'Dâu sấy', slug: 'dau-say', star: 3, primary_image_url: null,
+        category_slug: 'dau-tay', category_name: 'Dâu tây',
+      }
+      const coffeeProduct = {
+        id: 2, name: 'Cà phê', slug: 'ca-phe', star: 3, primary_image_url: null,
+        category_slug: 'ca-phe', category_name: 'Cà phê',
+      }
+      const flowerProduct = {
+        id: 3, name: 'Hoa', slug: 'hoa', star: 3, primary_image_url: null,
+        category_slug: 'hoa', category_name: 'Hoa',
+      }
+      expect(
+        countMapProductCategories([
+          mapFeatureWithProducts('diem-1', [strawberryProduct, strawberryProduct, coffeeProduct]),
+          mapFeatureWithProducts('diem-2', [strawberryProduct, flowerProduct]),
+          mapFeatureWithProducts('diem-1', [strawberryProduct]),
+        ]),
+      ).toEqual([
+        { slug: 'dau-tay', name: 'Dâu tây', location_count: 2 },
+        { slug: 'ca-phe', name: 'Cà phê', location_count: 1 },
+        { slug: 'hoa', name: 'Hoa', location_count: 1 },
+      ])
+    })
   })
 
   it('hai loai hinh dairy_farm va other khong dung chung mau', () => {

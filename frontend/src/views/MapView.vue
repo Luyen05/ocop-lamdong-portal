@@ -7,6 +7,7 @@ import MapLegend from '@/components/map/MapLegend.vue'
 import AppIcon from '@/components/ui/AppIcon.vue'
 import { getApiErrorMessage } from '@/services/api-error'
 import { getCategories } from '@/services/categories'
+import { authStore } from '@/stores/auth'
 import {
   getLocationFilterOptions,
   getMapLocations,
@@ -48,6 +49,7 @@ import {
   sortVietnamese,
   splitMappableFeatures,
   telephoneHref,
+  uniqueProductCategories,
 } from '@/utils/location'
 import { scrollBehavior } from '@/utils/motion'
 
@@ -90,6 +92,7 @@ interface SubjectContext {
 
 const route = useRoute()
 const router = useRouter()
+const canAddLocation = computed(() => authStore.currentUser.value?.role === 'subject')
 
 // Mọi điểm theo bộ lọc gửi lên máy chủ; lớp (kind) lọc tiếp ở phía client để chuyển lớp tức thì và đếm đủ số điểm mỗi lớp.
 const allFeatures = ref<MapFeature[]>([])
@@ -224,6 +227,7 @@ const selectedHasOwnImage = computed(
 const selectedFeature = computed(
   () => displayFeatures.value.find((feature) => feature.properties.slug === selectedSlug.value) ?? null,
 )
+const selectedProductCategories = computed(() => uniqueProductCategories(selectedFeature.value?.properties.products))
 /** Đánh giá, số sản phẩm, giờ mở cửa: chỉ nối mục có dữ liệu để không thừa dấu chấm ở đầu dòng. */
 const selectedMeta = computed(() => {
   const properties = selectedFeature.value?.properties
@@ -1063,6 +1067,16 @@ onBeforeUnmount(() => {
           @selected-position="selectedMarkerPosition = $event"
         />
         <div class="map-tools" role="group" aria-label="Điều khiển bản đồ">
+          <RouterLink
+            v-if="canAddLocation"
+            :to="{ name: 'subject-location-create' }"
+            class="map-add-location"
+            aria-label="Thêm địa điểm"
+            title="Thêm địa điểm"
+            data-test="map-add-location"
+          >
+            <AppIcon name="plus" :size="18" />
+          </RouterLink>
           <button
             v-if="!isCompact"
             ref="panelToggle"
@@ -1167,6 +1181,9 @@ onBeforeUnmount(() => {
             <p v-if="selectedFeature.properties.description" class="map-info-description">
               {{ selectedFeature.properties.description }}
             </p>
+            <ul v-if="selectedProductCategories.length" class="map-info-categories" aria-label="Danh mục sản phẩm">
+              <li v-for="category in selectedProductCategories" :key="category.slug">{{ category.name }}</li>
+            </ul>
             <ul v-if="selectedFeature.properties.services?.length" class="map-info-services" aria-label="Dịch vụ">
               <li v-for="service in selectedFeature.properties.services.slice(0, 4)" :key="service">{{ service }}</li>
             </ul>
@@ -1594,7 +1611,8 @@ onBeforeUnmount(() => {
   -webkit-line-clamp: 2;
 }
 
-.map-info-services {
+.map-info-services,
+.map-info-categories {
   display: flex;
   flex-wrap: wrap;
   gap: var(--ocop-space-1);
@@ -1603,12 +1621,18 @@ onBeforeUnmount(() => {
   list-style: none;
 }
 
-.map-info-services li {
+.map-info-services li,
+.map-info-categories li {
   padding: 3px 8px;
   border-radius: var(--ocop-radius-pill);
   background: var(--ocop-mint-soft);
   color: var(--ocop-primary-900);
   font-size: var(--ocop-font-size-caption);
+}
+
+.map-info-categories li {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .map-info-products {
@@ -2105,7 +2129,8 @@ onBeforeUnmount(() => {
   gap: var(--ocop-space-2);
 }
 
-.map-tools button {
+.map-tools button,
+.map-tools .map-add-location {
   display: grid;
   width: 44px;
   height: 44px;
@@ -2118,11 +2143,13 @@ onBeforeUnmount(() => {
   color: var(--ocop-navy);
 }
 
-.map-tools button:hover {
+.map-tools button:hover,
+.map-tools .map-add-location:hover {
   background: var(--ocop-surface-muted);
 }
 
-.map-tools button:focus-visible {
+.map-tools button:focus-visible,
+.map-tools .map-add-location:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--ocop-primary-500) 60%, transparent);
   outline-offset: 2px;
 }

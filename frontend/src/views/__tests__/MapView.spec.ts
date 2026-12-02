@@ -5,6 +5,7 @@ import { defineComponent, reactive } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import MapView from '@/views/MapView.vue'
+import { authStore } from '@/stores/auth'
 import { getCategories } from '@/services/categories'
 import {
   getLocationFilterOptions,
@@ -44,6 +45,12 @@ vi.mock('@/services/categories', () => ({
   getCategories: vi.fn(),
 }))
 
+vi.mock('@/stores/auth', () => ({
+  authStore: {
+    currentUser: { value: null },
+  },
+}))
+
 const resetView = vi.fn()
 
 const LeafletMapStub = defineComponent({
@@ -74,7 +81,10 @@ function feature(slug: string, name: string, coordinates: [number, number]): Map
       rating_avg: 0,
       primary_image_url: null,
       subject: { id: 1, name: 'HTX Chè Cầu Đất', district: 'Đà Lạt' },
-      products: [{ id: 10, name: 'Trà xanh Cầu Đất', slug: 'tra-xanh-cau-dat', star: 4, primary_image_url: null }],
+      products: [{
+        id: 10, name: 'Trà xanh Cầu Đất', slug: 'tra-xanh-cau-dat', star: 4, primary_image_url: null,
+        category_slug: 'tra', category_name: 'Trà',
+      }],
     },
   }
 }
@@ -127,7 +137,10 @@ function shopFeature(slug: string, name: string, coordinates: [number, number], 
       contact_phone: '0263 379 8888',
       website: 'https://example.com/',
       products: [
-        { id: 10, name: 'Dâu tây sấy dẻo', slug: 'dau-tay-say-deo', star: 3, primary_image_url: null, role },
+        {
+          id: 10, name: 'Dâu tây sấy dẻo', slug: 'dau-tay-say-deo', star: 3, primary_image_url: null, role,
+          category_slug: 'dau-tay', category_name: 'Dâu tây',
+        },
       ],
     },
   }
@@ -148,6 +161,7 @@ const mountView = () =>
 describe('MapView', () => {
   beforeEach(() => {
     route.query = {}
+    ;(authStore.currentUser as { value: { role: string } | null }).value = null
     vi.clearAllMocks()
     vi.mocked(getMapLocations).mockResolvedValue({ type: 'FeatureCollection', features })
     vi.mocked(getLocationFilterOptions).mockResolvedValue({
@@ -161,6 +175,17 @@ describe('MapView', () => {
       page_size: 100,
       total: 1,
     })
+  })
+
+  it('chi hien nut them dia diem cho chu the da dang nhap', async () => {
+    const guestWrapper = mountView()
+    await flushPromises()
+    expect(guestWrapper.find('[data-test="map-add-location"]').exists()).toBe(false)
+
+    ;(authStore.currentUser as { value: { role: string } | null }).value = { role: 'subject' }
+    const subjectWrapper = mountView()
+    await flushPromises()
+    expect(subjectWrapper.get('[data-test="map-add-location"]').attributes('aria-label')).toBe('Thêm địa điểm')
   })
 
   it('hien thi diem tren ban do va chon diem tu danh sach', async () => {
@@ -177,6 +202,7 @@ describe('MapView', () => {
     expect(wrapper.get('#map-selected-title').text()).toBe('Cầu Đất Farm')
     expect(wrapper.get('.map-info-overlay').text()).toContain('HTX Chè Cầu Đất')
     expect(wrapper.get('.map-info-overlay').text()).toContain('Trà xanh Cầu Đất')
+    expect(wrapper.get('.map-info-categories').text()).toBe('Trà')
     expect(wrapper.get('.external-directions').attributes('href')).toContain('11.879583%2C108.547398')
 
     map.vm.$emit('select', 'vuon-hong-nha-tom')

@@ -91,6 +91,7 @@ def link_client() -> Generator[TestClient, None, None]:
                 User(id=3, role=role, email="c@example.com", hashed_password="x", full_name="C", is_active=False),
                 Category(id=1, name="Đồ uống", slug="do-uong"),
                 Category(id=2, name="Thực phẩm", slug="thuc-pham"),
+                Category(id=3, name="Danh mục ẩn", slug="danh-muc-an", is_visible=False),
             ]
         )
         session.flush()
@@ -118,6 +119,8 @@ def link_client() -> Generator[TestClient, None, None]:
                 _product(1, 1, 1, "Trà xanh Cầu Đất", "tra-xanh-cau-dat"),
                 _product(2, 2, 2, "Mứt dâu tây", "mut-dau-tay"),
                 _product(3, 1, 1, "Trà chưa duyệt", "tra-chua-duyet", status="pending"),
+                _product(4, 1, 1, "Cà phê Cầu Đất", "ca-phe-cau-dat"),
+                _product(5, 1, 3, "Mật ong tham khảo", "mat-ong-tham-khao"),
                 _location(1, "Đồi chè Cầu Đất", "doi-che-cau-dat", "tea_coffee_farm", CAU_DAT, subject_id=1),
                 _location(2, "Cửa hàng OCOP trung tâm", "cua-hang-ocop-trung-tam", "ocop_store", SHOP_CENTER),
                 _location(3, "Xưởng mứt Đà Lạt", "xuong-mut-da-lat", "workshop", WORKSHOP, subject_id=2),
@@ -134,6 +137,8 @@ def link_client() -> Generator[TestClient, None, None]:
                 {"location_id": 2, "product_id": 2, "role": "sold_here"},
                 {"location_id": 3, "product_id": 2, "role": "produced_here"},
                 {"location_id": 2, "product_id": 3, "role": "sold_here"},
+                {"location_id": 2, "product_id": 4, "role": "sold_here"},
+                {"location_id": 2, "product_id": 5, "role": "sold_here"},
                 {"location_id": 4, "product_id": 1, "role": "sold_here"},
             ],
         )
@@ -189,13 +194,33 @@ def test_map_features_report_product_role_and_hide_unapproved_products(link_clie
     response = link_client.get("/api/v1/map/locations", params={"kind": "shop"})
     features = {f["properties"]["slug"]: f["properties"] for f in response.json()["features"]}
 
-    assert {(p["slug"], p["role"]) for p in features["cua-hang-ocop-trung-tam"]["products"]} == {
+    shop_products = {
+        product["slug"]: product for product in features["cua-hang-ocop-trung-tam"]["products"]
+    }
+    assert {(product["slug"], product["role"]) for product in shop_products.values()} == {
         ("tra-xanh-cau-dat", "sold_here"),
         ("mut-dau-tay", "sold_here"),
+        ("ca-phe-cau-dat", "sold_here"),
+        ("mat-ong-tham-khao", "sold_here"),
     }
     assert [(p["slug"], p["role"]) for p in features["xuong-mut-da-lat"]["products"]] == [
         ("mut-dau-tay", "produced_here")
     ]
+    assert "tra-chua-duyet" not in shop_products
+    assert (shop_products["tra-xanh-cau-dat"]["category_slug"], shop_products["tra-xanh-cau-dat"]["category_name"]) == (
+        "do-uong",
+        "Đồ uống",
+    )
+    assert (shop_products["ca-phe-cau-dat"]["category_slug"], shop_products["ca-phe-cau-dat"]["category_name"]) == (
+        "do-uong",
+        "Đồ uống",
+    )
+    assert (shop_products["mut-dau-tay"]["category_slug"], shop_products["mut-dau-tay"]["category_name"]) == (
+        "thuc-pham",
+        "Thực phẩm",
+    )
+    assert shop_products["mat-ong-tham-khao"]["category_slug"] is None
+    assert shop_products["mat-ong-tham-khao"]["category_name"] is None
 
 
 def test_map_filters_by_product_category_and_subject(link_client: TestClient) -> None:
