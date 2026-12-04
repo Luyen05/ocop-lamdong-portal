@@ -2,8 +2,9 @@
 
 - [1. Biến môi trường](#1-biến-môi-trường)
 - [2. Lưu ảnh trên Cloudinary](#2-lưu-ảnh-trên-cloudinary)
-- [3. Đăng nhập Google, Facebook](#3-đăng-nhập-google-facebook)
-- [4. Triển khai thật](#4-triển-khai-thật)
+- [3. Gửi email](#3-gửi-email-quên-mật-khẩu-xác-nhận-thông-báo)
+- [4. Đăng nhập Google, Facebook](#4-đăng-nhập-google-facebook)
+- [5. Triển khai thật](#5-triển-khai-thật)
 
 Mọi cấu hình nằm trong file `.env` ở thư mục gốc repo (tạo từ `.env.example`, **không commit**). Sau khi sửa `.env`, chạy `docker compose up -d` để tạo lại container có thay đổi.
 
@@ -23,8 +24,8 @@ Mọi cấu hình nằm trong file `.env` ở thư mục gốc repo (tạo từ 
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `CLOUDINARY_FOLDER` | | Bắt buộc khi `IMAGE_STORAGE=cloudinary` (mục 2) |
 | `PUBLIC_BASE_URL` | | Địa chỉ công khai của backend để ghép URL ảnh lưu cục bộ khi chạy sau proxy/tên miền; trống thì lấy theo request |
 | `FRONTEND_BASE_URL` | `http://localhost:5173` | Địa chỉ trang web; Google/Facebook trả người dùng về `FRONTEND_BASE_URL/dang-nhap/mang-xa-hoi/<google\|facebook>` |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | | Bật đăng nhập Google (mục 3); trống thì ẩn nút |
-| `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_GRAPH_VERSION` | `v26.0` | Bật đăng nhập Facebook (mục 3); trống thì ẩn nút |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | | Bật đăng nhập Google (mục 4); trống thì ẩn nút |
+| `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET`, `FACEBOOK_GRAPH_VERSION` | `v26.0` | Bật đăng nhập Facebook (mục 4); trống thì ẩn nút |
 | `NEWS_RSS_URL`, `NEWS_RSS_TIMEOUT_SECONDS`, `NEWS_RSS_MAX_BYTES`, `NEWS_CACHE_TTL_SECONDS` | RSS cổng OCOP tỉnh, 8 giây, 1 MB, 900 giây | Nguồn tin tức |
 | `PUBLIC_CACHE_SECONDS` | `60` | Thời gian (giây) trình duyệt dùng lại phản hồi của danh sách và tổng hợp công khai (danh mục, sản phẩm, điểm du lịch, bản đồ, tin tức, tuyến); kèm `ETag` để nhận 304 khi hết hạn. `0` là tắt. Không áp dụng cho trang chi tiết (tăng lượt xem), yêu cầu có đăng nhập, quản trị và chủ thể |
 | `OSRM_BASE_URL`, `OSRM_TIMEOUT_SECONDS` | máy chủ OSRM công khai, 8 giây | Dịch vụ chỉ đường |
@@ -125,7 +126,7 @@ Nginx trong repo chỉ nghe cổng 80. Chọn một cách để có HTTPS (Googl
 - **Caddy** trước Nginx: `ocop.example.vn { reverse_proxy 127.0.0.1:8080 }` rồi đặt `WEB_PORT=8080` (Caddy tự xin chứng chỉ Let's Encrypt).
 - **certbot** trên máy chủ với Nginx của hệ điều hành làm lớp ngoài, chuyển tiếp về `127.0.0.1:WEB_PORT`.
 
-Lớp HTTPS phải gửi header `X-Forwarded-Proto` và `X-Forwarded-For`. Nếu có lớp proxy phía trước, đặt thêm `set_real_ip_from <IP proxy>; real_ip_header X-Forwarded-For;` trong `frontend/nginx/default.conf` để giới hạn đăng nhập tính theo IP người dùng thật. Sau khi có HTTPS: đổi `SITE_URL` thành `https://…`, thêm địa chỉ `https` vào Google/Facebook (mục 3).
+Lớp HTTPS phải gửi header `X-Forwarded-Proto` và `X-Forwarded-For`. Nếu có lớp proxy phía trước, đặt thêm `set_real_ip_from <IP proxy>; real_ip_header X-Forwarded-For;` trong `frontend/nginx/default.conf` để giới hạn đăng nhập tính theo IP người dùng thật. Sau khi có HTTPS: đổi `SITE_URL` thành `https://…`, thêm địa chỉ `https` vào Google/Facebook (mục 4).
 
 ### Danh sách kiểm tra
 

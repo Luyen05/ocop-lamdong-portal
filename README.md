@@ -322,6 +322,6 @@ API REST dưới `/api/v1` (103 endpoint): danh sách đầy đủ, quyền, mã
 - Chưa có quên mật khẩu qua email; tin tức do quản trị viên tự đăng chưa làm (đang dùng RSS).
 - Ảnh chưa duyệt vẫn mở được nếu biết đường dẫn (đường dẫn ngẫu nhiên 32 ký tự).
 - Tìm kiếm phân biệt dấu ("dâu tây" tìm thấy, "dau tay" thì không).
-- Docker Compose trong repo dành cho môi trường phát triển; triển khai thật xem `docs/CAU_HINH.md` mục 4.
+- Docker Compose trong repo dành cho môi trường phát triển; triển khai thật xem `docs/CAU_HINH.md` mục 5.
 
 Dữ liệu sản phẩm, điểm du lịch trong repo chỉ phục vụ học tập, không thay thế cơ sở dữ liệu OCOP chính thức.
