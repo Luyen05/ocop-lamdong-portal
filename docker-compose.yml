@@ -90,6 +90,8 @@ services:
     volumes:
       - ./backend/app:/app/app
       - ./backend/tests:/app/tests
+      # Test seed đọc các file SQL (chỉ đọc).
+      - ./database:/database:ro
       - backend_uploads:/app/uploads
 
     command:

@@ -1,6 +1,15 @@
+import os
+
 import pytest
 
-from app.core.rate_limit import reset_rate_limits
+# Test phải cho cùng kết quả trên CI và trong container dev: bỏ các biến cấu hình mà .env của máy đưa vào
+# (khóa Cloudinary, khóa JWT, đăng nhập mạng xã hội, email) trước khi ứng dụng đọc cấu hình.
+for _name in list(os.environ):
+    if _name.startswith(("CLOUDINARY_", "GOOGLE_", "FACEBOOK_", "SMTP_", "JWT_")):
+        del os.environ[_name]
+os.environ["IMAGE_STORAGE"] = "local"
+
+from app.core.rate_limit import reset_rate_limits  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
