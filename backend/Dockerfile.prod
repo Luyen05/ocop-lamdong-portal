@@ -21,4 +21,4 @@ USER ocop
 EXPOSE 8000
 
 # --proxy-headers: lấy địa chỉ IP và giao thức thật từ Nginx (giới hạn đăng nhập sai tính theo IP).
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2", "--proxy-headers", "--forwarded-allow-ips", "*"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--proxy-headers", "--forwarded-allow-ips", "*"]

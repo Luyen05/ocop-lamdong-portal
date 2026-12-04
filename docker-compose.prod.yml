@@ -80,7 +80,8 @@ services:
     restart: unless-stopped
     ports:
       # HTTP. HTTPS: đặt Caddy/Cloudflare Tunnel hoặc certbot trước cổng này (docs/CAU_HINH.md mục 5).
-      - "${WEB_PORT:-80}:80"
+      # Có Caddy/certbot phía trước thì đặt WEB_BIND=127.0.0.1 để cổng này không mở ra Internet.
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-80}:80"
     depends_on:
       backend:
         condition: service_healthy

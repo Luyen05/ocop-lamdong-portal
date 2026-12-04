@@ -116,14 +116,14 @@ flowchart LR
 3. `scripts/deploy/trien-khai.sh` (sao lưu, build, khởi động, chờ website phản hồi). Lần đầu, volume database trống nên Docker tự tạo cấu trúc từ `database/schema.sql`; **không nạp seed demo** (`seed_dev.sql`, `seed_product_workflow.sql` có mật khẩu công khai).
 4. Tạo tài khoản quản trị: đăng ký trên website rồi nâng quyền bằng lệnh `UPDATE` trong README (mục "Tạo tài khoản quản trị"), dùng `docker compose --env-file .env.production -f docker-compose.prod.yml exec -T postgres …`.
 5. Nạp dữ liệu OCOP thật đã kiểm chứng: seed tham chiếu công khai (`seed_public_reference.sql`, `seed_ocop_2025_2026.sql`) hoặc nhập qua giao diện chủ thể và duyệt ở khu quản trị.
-6. Database đã có dữ liệu cũ: chạy `database/migrations/014_hoan_thien.sql`, rồi `tools/kiem-tra-database.sql` phải trả rỗng.
+6. Database đã có dữ liệu cũ: chạy lần lượt các file `database/migrations/` từ `014` trở đi theo thứ tự số (mỗi file chạy lặp lại an toàn; `scripts/deploy/trien-khai.sh` không tự chạy migration), rồi `tools/kiem-tra-database.sql` phải trả rỗng.
 
 ### HTTPS
 
 Nginx trong repo chỉ nghe cổng 80. Chọn một cách để có HTTPS (Google/Facebook yêu cầu HTTPS khi chạy thật):
 
 - **Cloudflare** (gói Free): trỏ tên miền về Cloudflare, bật "Full" và proxy; Cloudflare cấp chứng chỉ. Nên giới hạn máy chủ chỉ nhận kết nối từ IP của Cloudflare.
-- **Caddy** trước Nginx: `ocop.example.vn { reverse_proxy 127.0.0.1:8080 }` rồi đặt `WEB_PORT=8080` (Caddy tự xin chứng chỉ Let's Encrypt).
+- **Caddy** trước Nginx: `ocop.example.vn { reverse_proxy 127.0.0.1:8080 }` rồi đặt `WEB_PORT=8080` và `WEB_BIND=127.0.0.1` (Caddy tự xin chứng chỉ Let's Encrypt; Docker mở cổng không đi qua `ufw` nên phải ràng buộc vào `127.0.0.1`).
 - **certbot** trên máy chủ với Nginx của hệ điều hành làm lớp ngoài, chuyển tiếp về `127.0.0.1:WEB_PORT`.
 
 Lớp HTTPS phải gửi header `X-Forwarded-Proto` và `X-Forwarded-For`. Nếu có lớp proxy phía trước, đặt thêm `set_real_ip_from <IP proxy>; real_ip_header X-Forwarded-For;` trong `frontend/nginx/default.conf` để giới hạn đăng nhập tính theo IP người dùng thật. Sau khi có HTTPS: đổi `SITE_URL` thành `https://…`, thêm địa chỉ `https` vào Google/Facebook (mục 4).
