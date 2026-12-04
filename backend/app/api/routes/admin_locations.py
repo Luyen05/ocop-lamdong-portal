@@ -11,7 +11,7 @@ from app.services.email import moderation_message, notify_user
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
 from app.core.geometry import GeoPoint
-from app.core.search import LIKE_ESCAPE, contains_pattern
+from app.core.search import contains_pattern, matches
 from app.models.location import TourismLocation
 from app.models.subject import Subject
 from app.models.user import User
@@ -79,10 +79,10 @@ def list_locations_for_moderation(
         keyword = contains_pattern(search)
         filters.append(
             or_(
-                TourismLocation.name.ilike(keyword, escape=LIKE_ESCAPE),
-                TourismLocation.address.ilike(keyword, escape=LIKE_ESCAPE),
-                TourismLocation.district.ilike(keyword, escape=LIKE_ESCAPE),
-                Subject.name.ilike(keyword, escape=LIKE_ESCAPE),
+                matches(TourismLocation.name, keyword),
+                matches(TourismLocation.address, keyword),
+                matches(TourismLocation.district, keyword),
+                matches(Subject.name, keyword),
             )
         )
     # Bản nháp là việc riêng của chủ thể nên admin không thấy, trừ khi lọc đúng trạng thái này.

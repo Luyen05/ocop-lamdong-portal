@@ -7,7 +7,7 @@ from typing import Literal
 from sqlalchemy import exists, func, or_, select
 
 from app.core.geometry import GeoPoint
-from app.core.search import LIKE_ESCAPE, contains_pattern
+from app.core.search import contains_pattern, matches
 from app.models.category import Category
 from app.models.location import TourismLocation, location_ocop_products
 from app.models.product import Product
@@ -101,9 +101,9 @@ def public_location_filters(
         keyword = contains_pattern(search)
         filters.append(
             or_(
-                TourismLocation.name.ilike(keyword, escape=LIKE_ESCAPE),
-                TourismLocation.description.ilike(keyword, escape=LIKE_ESCAPE),
-                TourismLocation.address.ilike(keyword, escape=LIKE_ESCAPE),
+                matches(TourismLocation.name, keyword),
+                matches(TourismLocation.description, keyword),
+                matches(TourismLocation.address, keyword),
             )
         )
     if location_type:

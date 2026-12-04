@@ -4,7 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.search import LIKE_ESCAPE, contains_pattern
+from app.core.search import contains_pattern, matches
 from app.models.data_source import DataSource
 from app.schemas.error import ErrorResponse
 from app.schemas.product_management import (
@@ -75,9 +75,9 @@ def list_data_sources(
         keyword = contains_pattern(search)
         filters.append(
             or_(
-                DataSource.title.ilike(keyword, escape=LIKE_ESCAPE),
-                DataSource.document_number.ilike(keyword, escape=LIKE_ESCAPE),
-                DataSource.issuing_body.ilike(keyword, escape=LIKE_ESCAPE),
+                matches(DataSource.title, keyword),
+                matches(DataSource.document_number, keyword),
+                matches(DataSource.issuing_body, keyword),
             )
         )
     if source_type:

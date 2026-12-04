@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.services.email import moderation_message, notify_user
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
-from app.core.search import LIKE_ESCAPE, contains_pattern
+from app.core.search import contains_pattern, matches
 from app.models.data_source import DataSource, ProductSource
 from app.models.product import Product
 from app.models.subject import Subject
@@ -83,9 +83,9 @@ def list_products_for_moderation(
         keyword = contains_pattern(search)
         filters.append(
             or_(
-                Product.name.ilike(keyword, escape=LIKE_ESCAPE),
-                Product.cert_code.ilike(keyword, escape=LIKE_ESCAPE),
-                Subject.name.ilike(keyword, escape=LIKE_ESCAPE),
+                matches(Product.name, keyword),
+                matches(Product.cert_code, keyword),
+                matches(Subject.name, keyword),
             )
         )
     if verification_level:

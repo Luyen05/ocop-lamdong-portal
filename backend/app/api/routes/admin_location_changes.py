@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
 from app.core.geometry import GeoPoint
-from app.core.search import LIKE_ESCAPE, contains_pattern
+from app.core.search import contains_pattern, matches
 from app.models.location import TourismLocation, TourismLocationChangeRequest
 from app.models.subject import Subject
 from app.schemas.location_management import (
@@ -62,8 +62,8 @@ def list_location_change_requests(
         keyword = contains_pattern(search)
         filters.append(
             or_(
-                TourismLocation.name.ilike(keyword, escape=LIKE_ESCAPE),
-                Subject.name.ilike(keyword, escape=LIKE_ESCAPE),
+                matches(TourismLocation.name, keyword),
+                matches(Subject.name, keyword),
             )
         )
 

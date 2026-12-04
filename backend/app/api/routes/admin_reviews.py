@@ -7,6 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, s
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
+from app.core.search import contains_pattern, matches
 from app.services.email import notify_user
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
@@ -62,14 +63,14 @@ def list_reviews(
     elif target == "location":
         filters.append(Review.location_id.is_not(None))
     if q and q.strip():
-        keyword = f"%{q.strip()}%"
+        keyword = contains_pattern(q)
         filters.append(
             or_(
-                Review.comment.ilike(keyword),
-                User.full_name.ilike(keyword),
-                User.email.ilike(keyword),
-                Product.name.ilike(keyword),
-                TourismLocation.name.ilike(keyword),
+                matches(Review.comment, keyword),
+                matches(User.full_name, keyword),
+                matches(User.email, keyword),
+                matches(Product.name, keyword),
+                matches(TourismLocation.name, keyword),
             )
         )
 

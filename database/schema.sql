@@ -1,6 +1,8 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS postgis;
+-- Tìm kiếm không dấu (migration 018).
+CREATE EXTENSION IF NOT EXISTS unaccent;
 
 -- Cập nhật updated_at khi sửa dòng; giữ nguyên nếu chỉ tăng lượt xem (views).
 CREATE OR REPLACE FUNCTION set_updated_at()
@@ -381,6 +383,12 @@ CREATE TABLE news_images (
 );
 
 CREATE INDEX idx_subjects_geom ON subjects USING GIST (geom);
+-- Truy vấn khoảng cách ép sang geography (mét) nên cần chỉ mục đúng kiểu biểu thức (migration 018).
+CREATE INDEX idx_tourism_locations_geography ON tourism_locations USING GIST ((geom::geography));
+CREATE INDEX idx_ocop_products_subject ON ocop_products (subject_id);
+CREATE INDEX idx_ocop_products_category ON ocop_products (category_id);
+CREATE INDEX idx_product_images_product ON product_images (product_id, sort_order);
+CREATE INDEX idx_location_images_location ON location_images (location_id, sort_order);
 CREATE INDEX idx_tourism_locations_geom ON tourism_locations USING GIST (geom);
 CREATE INDEX idx_products_public_filters ON ocop_products (status, category_id, star);
 CREATE INDEX idx_products_public_visibility ON ocop_products (status, is_demo, category_id, star);
