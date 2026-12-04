@@ -7,7 +7,8 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 ### Email tài khoản: quên mật khẩu, xác nhận email, thông báo
 
 - Thêm (backend): `POST /auth/forgot-password`, `/auth/reset-password`, `/auth/verify-email`, `/auth/resend-verification`; mã một lần lưu dạng băm (bảng `user_email_tokens`, migration `017_email_tai_khoan.sql`); gửi thư bằng SMTP (`smtplib`, không thêm thư viện); thư xác nhận khi đăng ký, thư báo đổi mật khẩu, thư kết quả duyệt hồ sơ chủ thể, sản phẩm, địa điểm, đánh giá; tùy chọn tắt thư thông báo.
-- Sửa: test backend chạy được trong container (cô lập biến `.env`, gắn thư mục seed); test frontend chạy được trên Windows.
+- Thêm (giao diện): trang mật khẩu riêng `/tai-khoan/mat-khau` (tách khỏi hồ sơ), `/quen-mat-khau`, `/dat-lai-mat-khau`, `/xac-nhan-email`; mục "Email và thông báo" trong hồ sơ; liên kết "Quên mật khẩu?" ở trang đăng nhập.
+- Sửa: test backend chạy được trong container (cô lập biến `.env`, gắn thư mục seed); test frontend chạy được trên Windows; CI kiểm tra database nạp cả seed mới và chạy migration 014–017 hai lần.
 
 ### Điểm du lịch: thêm điểm và ảnh có giấy phép
 

@@ -228,8 +228,8 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
 ## Kiểm thử
 
 ```powershell
-docker compose exec backend python -m pytest -q    # backend: 295 đạt, 9 bỏ qua
-docker compose exec frontend npm test              # frontend: 437 test trong 78 file
+docker compose exec backend python -m pytest -q    # backend: 316 đạt, 9 bỏ qua
+docker compose exec frontend npm test              # frontend: 457 test trong 80 file
 docker compose exec frontend npm run type-check
 docker compose exec frontend npm run build
 python -m pytest -q tests/data                     # dữ liệu OCOP gốc (cần Python trên máy)
@@ -238,7 +238,7 @@ python -m pytest -q tests/data                     # dữ liệu OCOP gốc (c�
 
 9 test backend bỏ qua là test seed Dehavi, chỉ chạy với PostGIS tạm riêng ([`docs/DU_LIEU.md`](docs/DU_LIEU.md) mục 7); CI chạy cả 9 test này. Dịch vụ ngoài (Google, Facebook, Cloudinary, OSRM, RSS) đều được giả lập trong test.
 
-**CI** (GitHub Actions, `.github/workflows/ci.yml`) chạy mỗi lần push vào `main` và mỗi pull request: backend + PostGIS, dữ liệu gốc, frontend (type-check, test, build), database khớp repo (`scripts/ci/kiem-tra-database.sh`: schema + seed + migration 014 chạy 2 lần, rồi `tools/kiem-tra-database.sql` phải rỗng), tài liệu API sinh lại không lệch, và build + chạy thử image production. Chạy tay script database trên máy có PostgreSQL + PostGIS: `PGHOST=localhost PGUSER=postgres PGPASSWORD=... scripts/ci/kiem-tra-database.sh`.
+**CI** (GitHub Actions, `.github/workflows/ci.yml`) chạy mỗi lần push vào `main` và mỗi pull request: backend + PostGIS, dữ liệu gốc, frontend (type-check, test, build), database khớp repo (`scripts/ci/kiem-tra-database.sh`: schema + seed + migration 014 trở đi chạy 2 lần, rồi `tools/kiem-tra-database.sql` phải rỗng), tài liệu API sinh lại không lệch, và build + chạy thử image production. Chạy tay script database trên máy có PostgreSQL + PostGIS: `PGHOST=localhost PGUSER=postgres PGPASSWORD=... scripts/ci/kiem-tra-database.sh`.
 
 ## Cấu trúc thư mục
 
@@ -319,7 +319,7 @@ API REST dưới `/api/v1` (103 endpoint): danh sách đầy đủ, quyền, mã
 
 ## Giới hạn đã biết
 
-- Chưa có quên mật khẩu qua email; tin tức do quản trị viên tự đăng chưa làm (đang dùng RSS).
+- Quên mật khẩu, xác nhận email và thư thông báo cần cấu hình SMTP để gửi thư thật (`docs/CAU_HINH.md` mục 3); tin tức do quản trị viên tự đăng chưa làm (đang dùng RSS).
 - Ảnh chưa duyệt vẫn mở được nếu biết đường dẫn (đường dẫn ngẫu nhiên 32 ký tự).
 - Tìm kiếm phân biệt dấu ("dâu tây" tìm thấy, "dau tay" thì không).
 - Docker Compose trong repo dành cho môi trường phát triển; triển khai thật xem `docs/CAU_HINH.md` mục 5.
