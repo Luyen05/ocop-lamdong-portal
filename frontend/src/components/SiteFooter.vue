@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppIcon from '@/components/ui/AppIcon.vue'
+import { CONTACT_PLACEHOLDER_NOTE, PROJECT_NOTICE, SUPPORT_CONTACT } from '@/constants/contact'
 import { vReveal } from '@/directives/reveal'
 
 const stats = [
@@ -37,9 +38,8 @@ const stats = [
           <h2 id="footer-brand-title">Cổng OCOP Lâm Đồng</h2>
           <p>Cổng thông tin quảng bá sản phẩm OCOP và bản đồ số du lịch nông nghiệp tỉnh Lâm Đồng.</p>
           <address>
-            <span><AppIcon name="map-pin" :size="14" /> Trung tâm Hành chính tỉnh Lâm Đồng, 36 Trần Phú, Đà Lạt</span>
-            <span><AppIcon name="phone" :size="14" /> <a href="tel:02633822000">0263.3822000</a> - <a href="tel:02633831200">0263.3831200</a></span>
-            <span><AppIcon name="mail" :size="14" /> <a href="mailto:sonnptnt@lamdong.gov.vn">sonnptnt@lamdong.gov.vn</a></span>
+            <span><AppIcon name="phone" :size="14" /> {{ SUPPORT_CONTACT.phones[0].display }} ({{ CONTACT_PLACEHOLDER_NOTE }})</span>
+            <span><AppIcon name="mail" :size="14" /> {{ SUPPORT_CONTACT.email }} ({{ CONTACT_PLACEHOLDER_NOTE }})</span>
           </address>
         </section>
 
@@ -69,7 +69,7 @@ const stats = [
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Cổng thông tin quảng bá OCOP và bản đồ số du lịch nông nghiệp Lâm Đồng.</span>
+        <span>© 2026 Cổng thông tin quảng bá OCOP và bản đồ số du lịch nông nghiệp Lâm Đồng. {{ PROJECT_NOTICE }}.</span>
       </div>
     </div>
   </footer>

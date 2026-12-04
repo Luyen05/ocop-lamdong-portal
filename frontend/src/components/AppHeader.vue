@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { CONTACT_PLACEHOLDER_NOTE, PROJECT_NOTICE, SUPPORT_CONTACT } from '@/constants/contact'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
@@ -110,12 +111,12 @@ onBeforeUnmount(() => {
       <div class="site-container announcement-inner">
         <p>
           <AppIcon name="shieldCheck" :size="14" />
-          Sản phẩm, chủ thể và điểm đến được kiểm duyệt trước khi công khai
+          {{ PROJECT_NOTICE }}
         </p>
-        <a class="announcement-hotline" href="tel:02633822000">
+        <span class="announcement-hotline">
           <AppIcon name="phone" :size="14" />
-          Hotline 0263.3822000
-        </a>
+          Hotline {{ SUPPORT_CONTACT.phones[0].display }} ({{ CONTACT_PLACEHOLDER_NOTE }})
+        </span>
       </div>
     </div>
 

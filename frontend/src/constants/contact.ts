@@ -1,11 +1,11 @@
 /**
- * Thông tin liên hệ hỗ trợ của Cổng OCOP Lâm Đồng, lấy đúng từ chân trang (SiteFooter.vue).
- * Không thêm số điện thoại hay email nào khác ở đây khi chưa có xác nhận.
+ * Liên hệ hiển thị trên cổng. Đây là đồ án học tập nên dùng thông tin giữ chỗ rõ ràng (không phải số hay
+ * hộp thư thật của ai); không dùng hotline, email của cơ quan nhà nước. Có liên hệ thật thì sửa tại đây.
  */
 export const SUPPORT_CONTACT = {
-  phones: [
-    { display: '0263.3822000', tel: '02633822000' },
-    { display: '0263.3831200', tel: '02633831200' },
-  ],
-  email: 'sonnptnt@lamdong.gov.vn',
+  phones: [{ display: '0000 000 000', tel: '0000000000' }],
+  email: 'lienhe@example.com',
 } as const
+
+export const CONTACT_PLACEHOLDER_NOTE = 'thông tin minh họa'
+export const PROJECT_NOTICE = 'Đồ án học tập, không phải trang chính thức của cơ quan nhà nước'
