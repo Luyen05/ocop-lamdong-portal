@@ -8,7 +8,7 @@
 -- Sau khi chạy, mở tools/kiem-tra-database.sql trong pgAdmin: kết quả rỗng là khớp repo.
 BEGIN;
 
-CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE EXTENSION IF NOT EXISTS unaccent WITH SCHEMA public;
 
 CREATE INDEX IF NOT EXISTS idx_tourism_locations_geography
   ON tourism_locations USING GIST ((geom::geography));

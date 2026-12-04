@@ -2,7 +2,7 @@ BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS postgis;
 -- Tìm kiếm không dấu (migration 018).
-CREATE EXTENSION IF NOT EXISTS unaccent;
+CREATE EXTENSION IF NOT EXISTS unaccent WITH SCHEMA public;
 
 -- Cập nhật updated_at khi sửa dòng; giữ nguyên nếu chỉ tăng lượt xem (views).
 CREATE OR REPLACE FUNCTION set_updated_at()
