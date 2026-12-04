@@ -35,6 +35,7 @@ Database mới tạo bằng Docker tự chạy `schema.sql`, `seed_dev.sql`, `se
 | 8 | `seed_dalavi_reference.sql` | DaLaVi: 1 sản phẩm OCOP, 1 chủ thể, 2 cơ sở và quan hệ sản phẩm–địa điểm | 2 điểm, 4 nguồn |
 | 9 | `seed_product_drafts_public_sources.sql` | Sản phẩm tham khảo từ Aso Farm/DaLaVi và Dalat Hasfarm, lưu bản nháp | 16 bản nháp |
 | 10 | `seed_nongsan_lamdong.sql` | 312 sản phẩm OCOP từ cổng nongsandalatlamdong.vn (mục 4), nguồn B1, hiển thị công khai | +312 sản phẩm, +128 chủ thể |
+| 13 | `seed_tuyen_tham_quan.sql` | 3 tuyến tham quan gợi ý ghép từ các điểm gần nhau; không ghi thời lượng, giá; chưa khảo sát thực địa | +3 tuyến |
 | 12 | `seed_tourism_media.sql` | Ảnh Wikimedia Commons (giấy phép tự do, ghi tác giả và trang gốc) cho điểm có ảnh đúng địa điểm: Cầu Đất Farm, 2 ảnh | +2 ảnh |
 | 11 | `seed_nongsan_locations.sql` | 76 điểm "Cơ sở sản xuất" trên bản đồ, từ tọa độ đơn vị tự đánh dấu trên cổng, gắn 169 sản phẩm | +76 điểm |
 

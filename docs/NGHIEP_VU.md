@@ -48,6 +48,8 @@ Tài khoản quản trị không tạo được qua giao diện; xem README mụ
 
 **Mật khẩu**
 
+- Đổi hoặc đặt lại mật khẩu đăng xuất các thiết bị khác.
+
 - Đổi mật khẩu: phải nhập đúng mật khẩu hiện tại; mật khẩu mới khác mật khẩu cũ.
 - Tài khoản tạo bằng Google/Facebook chưa có mật khẩu: "Đặt mật khẩu" không cần mật khẩu hiện tại. Trước khi đặt, đăng nhập bằng email + mật khẩu với tài khoản này luôn báo sai.
 - Đổi hoặc đặt lại mật khẩu thì gửi thư báo tới email tài khoản.
@@ -182,7 +184,7 @@ draft -> pending -> approved -> (yêu cầu ngừng hiển thị được duyệ
 ## 10. Giới hạn đã biết
 
 - Ảnh chưa duyệt vẫn mở được nếu biết đường dẫn (đường dẫn chứa mã ngẫu nhiên 32 ký tự, khó đoán). Quyết định giữ cách này ngày 03/10/2026.
-- Token đăng nhập đã cấp vẫn dùng được tới khi hết hạn sau khi đổi hoặc đặt lại mật khẩu.
+- Đổi hoặc đặt lại mật khẩu thu hồi mọi token đăng nhập cấp trước đó (phiên đang đổi mật khẩu nhận token mới). Chưa có nút "đăng xuất mọi thiết bị" riêng.
 - Thư gửi sau khi trả phản hồi, không có hàng đợi gửi lại: SMTP lỗi thì thư mất (chỉ ghi log).
 - Bộ đếm đăng nhập sai nằm trong bộ nhớ của tiến trình backend: mất khi khởi động lại; khi chạy sau proxy cần lấy IP thật của người dùng.
 - Tìm kiếm bỏ qua dấu và hoa thường ("dau tay" ra "Dâu tây"), nhưng chưa sửa lỗi gõ sai và chưa xếp hạng theo độ liên quan.

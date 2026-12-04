@@ -4,6 +4,14 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Hoàn thiện trước bảo vệ, đợt 2
+
+- Thêm: nhãn "Theo nguồn công khai, chưa đối chiếu quyết định" trên thẻ và trang chi tiết sản phẩm (`verification` trong API); nhãn "Ảnh minh họa" trên thẻ điểm du lịch chưa có ảnh riêng; thứ tự mặc định "Gợi ý" (mô tả thật lên trước, xen kẽ chủ thể).
+- Đổi: lớp bản đồ "Cửa hàng" thành "Cơ sở, cửa hàng".
+- Thêm: 3 tuyến tham quan gợi ý (`seed_tuyen_tham_quan.sql`).
+- Bảo mật: đổi hoặc đặt lại mật khẩu thu hồi token cũ (migration `019_thu_hoi_phien.sql`); Nginx giới hạn tần suất đăng ký và gửi thư.
+- Kiểm thử: 7 test tích hợp trên PostGIS thật, chạy trong CI.
+
 ### Hoàn thiện trước bảo vệ, đợt 1
 
 - Sửa (bảo mật triển khai): Nginx chỉ gửi địa chỉ thật của kết nối trong `X-Forwarded-For` (trước đó có thể giả IP để vượt giới hạn); bản thật chạy 1 tiến trình; thêm `WEB_BIND`.

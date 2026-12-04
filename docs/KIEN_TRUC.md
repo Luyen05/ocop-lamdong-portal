@@ -141,4 +141,5 @@ Quy ước chung: khóa chính `BIGSERIAL`; thời gian `TIMESTAMPTZ`; trigger `
 
 - Backend test chạy trên SQLite trong bộ nhớ (đăng ký hàm khoảng cách thay PostGIS), gọi API thật qua `TestClient`; dịch vụ ngoài (Google, Facebook, Cloudinary, OSRM, RSS) được giả lập bằng `httpx.MockTransport`.
 - Frontend test dùng Vitest + Vue Test Utils (jsdom), giả lập service API.
+- `backend/tests/test_postgis_integration.py` chạy trên PostGIS thật khi đặt `OCOP_POSTGIS_TEST_URL` (CI luôn chạy): khoảng cách theo mét, tìm không dấu, chỉ mục không gian được dùng, ràng buộc ảnh chính và vị trí, khóa dòng khi duyệt.
 - CI (GitHub Actions) chạy toàn bộ các lệnh trên cùng kiểm tra database khớp repo và build image production (`docs/CAU_HINH.md` mục 5). Kiểm thử luồng đầy đủ trên trình duyệt (khách, người dùng, chủ thể, quản trị viên) và kiểm tra trợ năng bằng axe (WCAG 2.2 AA), tràn ngang ở 375/1280 px được chạy thủ công bằng Playwright trước khi phát hành.

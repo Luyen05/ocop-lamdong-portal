@@ -176,7 +176,7 @@ npm run dev
 
 ```powershell
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
-foreach ($seed in 'seed_public_reference','seed_ocop_2025_2026','seed_product_workflow','seed_dehavi_demo','seed_dehavi_media','seed_dalavi_reference','seed_product_drafts_public_sources','seed_nongsan_lamdong','seed_nongsan_locations','seed_tourism_media') {
+foreach ($seed in 'seed_public_reference','seed_ocop_2025_2026','seed_product_workflow','seed_dehavi_demo','seed_dehavi_media','seed_dalavi_reference','seed_product_drafts_public_sources','seed_nongsan_lamdong','seed_nongsan_locations','seed_tourism_media','seed_tuyen_tham_quan') {
   Get-Content ".\database\$seed.sql" -Raw -Encoding UTF8 | docker compose exec -T postgres sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 }
 ```
@@ -204,7 +204,7 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
   Get-Content .\database\migrations\014_hoan_thien.sql -Raw -Encoding UTF8 | docker compose exec -T postgres sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
   ```
 
-  Sau 014, chạy lần lượt `015_lien_ket_ban_do.sql` (vai trò sản phẩm tại điểm, cửa hàng) và `016_tuyen_tham_quan.sql` (tuyến tham quan), `017_email_tai_khoan.sql` (xác nhận email, quên mật khẩu), `018_tim_kiem_va_chi_muc.sql` (tìm không dấu, chỉ mục) theo cùng cách.
+  Sau 014, chạy lần lượt `015_lien_ket_ban_do.sql` (vai trò sản phẩm tại điểm, cửa hàng) và `016_tuyen_tham_quan.sql` (tuyến tham quan), `017_email_tai_khoan.sql` (xác nhận email, quên mật khẩu), `018_tim_kiem_va_chi_muc.sql` (tìm không dấu, chỉ mục), `019_thu_hoi_phien.sql` (thu hồi phiên khi đổi mật khẩu) theo cùng cách.
 
 - **Kiểm tra database khớp repo:** chạy `tools/kiem-tra-database.sql` trong pgAdmin (Query Tool) hoặc:
 
@@ -228,8 +228,8 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
 ## Kiểm thử
 
 ```powershell
-docker compose exec backend python -m pytest -q    # backend: 320 đạt, 9 bỏ qua
-docker compose exec frontend npm test              # frontend: 457 test trong 80 file
+docker compose exec backend python -m pytest -q    # backend: 324 đạt, 16 bỏ qua (thêm OCOP_POSTGIS_TEST_URL: 331 đạt)
+docker compose exec frontend npm test              # frontend: 459 test trong 81 file
 docker compose exec frontend npm run type-check
 docker compose exec frontend npm run build
 python -m pytest -q tests/data                     # dữ liệu OCOP gốc (cần Python trên máy)
