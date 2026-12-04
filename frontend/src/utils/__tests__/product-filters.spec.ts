@@ -12,7 +12,7 @@ describe('normalizeProductFilters', () => {
     for (const star of ['2', '6', '0', 'abc', '33', '', null, ['3']]) {
       expect(normalizeProductFilters({ star }).star).toBe('')
     }
-    expect(normalizeProductFilters({ sort: 'bogus' }).sort).toBe('newest')
+    expect(normalizeProductFilters({ sort: 'bogus' }).sort).toBe('featured')
   })
 
   it('gia phai la so khong am', () => {

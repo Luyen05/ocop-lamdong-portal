@@ -182,6 +182,9 @@ function retryLoad(): void {
             </RouterLink>
             <aside class="ocop-info" aria-labelledby="ocop-info-title">
               <h2 id="ocop-info-title">Thông tin OCOP</h2>
+              <p v-if="product.verification === 'public_source'" class="verification-note" data-test="verification-note">
+                Hạng sao lấy theo cổng thông tin và nguồn công khai, chưa đối chiếu với quyết định công nhận.
+              </p>
               <dl class="certification-list">
                 <div v-if="product.cert_code"><dt>Số quyết định / chứng nhận</dt><dd>{{ product.cert_code }}</dd></div>
                 <div v-if="product.cert_year"><dt>Năm chứng nhận</dt><dd>{{ product.cert_year }}</dd></div>
@@ -281,6 +284,7 @@ function retryLoad(): void {
 .source-block li > div,
 .location-block li > div { min-width: 0; }
 .product-producer, .metadata-note { color: var(--ocop-text-secondary); }
+.verification-note { margin-bottom: var(--ocop-space-2); color: var(--ocop-text-secondary); font-size: var(--ocop-font-size-small); }
 .ocop-info { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--ocop-border); }
 .ocop-info h2 { font-size: 1rem; font-weight: 750; }
 .ocop-info:has(.metadata-note) { padding-top: .65rem; }

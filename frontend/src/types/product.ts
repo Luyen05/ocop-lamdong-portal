@@ -42,7 +42,11 @@ export interface ProductFilterOptions {
   districts: string[]
 }
 
+/** Căn cứ công khai: giấy chứng nhận trong hệ thống, quyết định chính thức, hoặc nguồn công khai chưa đối chiếu. */
+export type ProductVerification = 'certificate' | 'decision' | 'public_source'
+
 export interface ProductListItem {
+  verification?: ProductVerification
   id: number
   name: string
   slug: string
@@ -74,7 +78,7 @@ export interface ProductDetail extends ProductListItem {
   updated_at: string
 }
 
-export type ProductSort = 'newest' | 'name' | '-name' | 'price' | '-price' | 'rating'
+export type ProductSort = 'featured' | 'newest' | 'name' | '-name' | 'price' | '-price' | 'rating'
 
 export interface ProductFilters {
   page?: number

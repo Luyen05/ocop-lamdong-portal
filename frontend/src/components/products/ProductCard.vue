@@ -72,6 +72,11 @@ const formattedPrice = computed(() => {
           <span v-if="product.vietgap_code" class="vietgap"><AppIcon name="checkCircle" :size="12" /> VietGAP</span>
         </p>
 
+        <p v-if="product.verification === 'public_source'" class="source-note" data-test="source-note"
+          title="Hạng sao theo nguồn công khai, chưa đối chiếu quyết định công nhận">
+          Theo nguồn công khai, chưa đối chiếu quyết định
+        </p>
+
         <p class="product-subject" :title="product.subject.name">
           <AppIcon name="building" :size="13" />
           <span>{{ product.subject.name }}</span>
@@ -90,6 +95,12 @@ const formattedPrice = computed(() => {
 </template>
 
 <style scoped>
+.source-note {
+  margin: 0 0 var(--ocop-space-1);
+  color: var(--ocop-text-secondary);
+  font-size: var(--ocop-font-size-caption);
+}
+
 .product-card {
   display: flex;
   container-type: inline-size;

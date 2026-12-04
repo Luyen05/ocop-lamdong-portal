@@ -330,7 +330,7 @@ describe('ProductsView', () => {
       await flushPromises()
 
       expect(getProducts).toHaveBeenLastCalledWith(expect.objectContaining({
-        star: undefined, min_price: undefined, max_price: undefined, sort: 'newest',
+        star: undefined, min_price: undefined, max_price: undefined, sort: 'featured',
       }))
       const chips = wrapper.find('.active-filters').text()
       expect(chips).not.toContain('NaN')

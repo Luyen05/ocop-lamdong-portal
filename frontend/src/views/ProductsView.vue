@@ -63,10 +63,11 @@ const form = reactive<ProductFilterValues>({
   district: '',
   minPrice: '',
   maxPrice: '',
-  sort: 'newest',
+  sort: 'featured',
 })
 
 const sortOptions: Array<{ value: ProductSort; label: string }> = [
+  { value: 'featured', label: 'Gợi ý' },
   { value: 'newest', label: 'Mới nhất' },
   { value: 'name', label: 'Tên A–Z' },
   { value: '-name', label: 'Tên Z–A' },
@@ -248,7 +249,7 @@ function filterQuery(page = 1, filters: ProductFilterValues = appliedForm.value)
   if (normalized.district) query.district = normalized.district
   if (normalized.minPrice) query.min_price = normalized.minPrice
   if (normalized.maxPrice) query.max_price = normalized.maxPrice
-  if (normalized.sort !== 'newest') query.sort = normalized.sort
+  if (normalized.sort !== 'featured') query.sort = normalized.sort
   return query
 }
 
@@ -269,7 +270,7 @@ async function clearFilters(): Promise<void> {
 
 async function removeFilter(key: keyof typeof form): Promise<void> {
   const filters = { ...appliedForm.value }
-  if (key === 'sort') filters.sort = 'newest'
+  if (key === 'sort') filters.sort = 'featured'
   else filters[key] = ''
   await router.push({ name: 'products', query: filterQuery(1, filters) })
 }

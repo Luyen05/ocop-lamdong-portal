@@ -8,7 +8,7 @@ export const DISTRICT_MAX_LENGTH = 100
 /** Backend chỉ nhận star 3 đến 5 (`Query(ge=3, le=5)`). */
 export const VALID_STARS = ['3', '4', '5'] as const
 
-export const PRODUCT_SORTS: ProductSort[] = ['newest', 'name', '-name', 'price', '-price', 'rating']
+export const PRODUCT_SORTS: ProductSort[] = ['featured', 'newest', 'name', '-name', 'price', '-price', 'rating']
 
 const MAX_PRICE = 1_000_000_000_000
 
@@ -62,6 +62,6 @@ export function normalizeProductFilters(raw: Partial<Record<keyof ProductFilterV
     district: text(raw.district, DISTRICT_MAX_LENGTH),
     minPrice: normalizePrice(raw.minPrice),
     maxPrice: normalizePrice(raw.maxPrice),
-    sort: (PRODUCT_SORTS as string[]).includes(sort) ? (sort as ProductSort) : 'newest',
+    sort: (PRODUCT_SORTS as string[]).includes(sort) ? (sort as ProductSort) : 'featured',
   }
 }

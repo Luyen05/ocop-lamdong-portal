@@ -34,6 +34,7 @@ const visibleServices = computed(() => props.location.services.slice(0, 3))
         loading="lazy"
         @error="imageFailed = true"
       />
+      <span v-if="!hasOwnImage" class="illustration-note" data-test="illustration-note">Ảnh minh họa</span>
       <span class="type-badge" :style="{ '--type-color': typeStyle.color }">
         <AppIcon :name="typeStyle.icon" :size="13" /> {{ location.type_label }}
       </span>
@@ -67,6 +68,18 @@ const visibleServices = computed(() => props.location.services.slice(0, 3))
 </template>
 
 <style scoped>
+.illustration-note {
+  position: absolute;
+  right: var(--ocop-space-2);
+  bottom: var(--ocop-space-2);
+  z-index: 1;
+  padding: 2px var(--ocop-space-2);
+  border-radius: var(--ocop-radius-pill);
+  background: color-mix(in srgb, var(--ocop-mist-950) 78%, transparent);
+  color: var(--ocop-white);
+  font-size: var(--ocop-font-size-caption);
+}
+
 .location-card {
   display: flex;
   overflow: hidden;
