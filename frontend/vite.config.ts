@@ -3,8 +3,14 @@ import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
-  plugins: [vue()],
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    vue(
+      // Khi chạy test, không biến đường dẫn tuyệt đối trong template (ảnh ở public/) thành import:
+      // trên Windows việc đó tạo URL "file:///assets/..." không hợp lệ và làm hỏng cả file test.
+      mode === 'test' ? { template: { transformAssetUrls: { includeAbsolute: false } } } : undefined,
+    ),
+  ],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -19,5 +25,4 @@ export default defineConfig({
       '/sitemap.xml': process.env.VITE_BACKEND_ORIGIN ?? 'http://localhost:8000',
     },
   },
-})
-
+}))
