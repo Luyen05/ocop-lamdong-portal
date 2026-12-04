@@ -26,6 +26,7 @@ def create_access_token(
     *,
     user_id: int,
     role: RoleName | str,
+    version: int = 0,
     expires_delta: timedelta | None = None,
 ) -> str:
     settings = get_settings()
@@ -39,6 +40,7 @@ def create_access_token(
         "sub": str(user_id),
         "role": str(role),
         "type": "access",
+        "ver": version,
         "iat": now,
         "exp": expires_at,
     }

@@ -40,6 +40,7 @@ def get_current_user(
         if payload.get("type") != "access":
             raise _credentials_exception()
         user_id = int(payload["sub"])
+        version = int(payload.get("ver", 0))
     except (jwt.InvalidTokenError, KeyError, TypeError, ValueError) as exc:
         raise _credentials_exception() from exc
 
@@ -48,7 +49,8 @@ def get_current_user(
         .options(joinedload(User.role))
         .where(User.id == user_id)
     )
-    if user is None:
+    # Token cấp trước lần đổi hoặc đặt lại mật khẩu gần nhất không còn dùng được.
+    if user is None or version != user.token_version:
         raise _credentials_exception()
     if not user.is_active:
         raise HTTPException(

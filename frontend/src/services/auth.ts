@@ -1,4 +1,5 @@
 import http from '@/services/http'
+import { saveAccessToken } from '@/services/token'
 import type {
   ChangePasswordPayload,
   LoginPayload,
@@ -36,7 +37,10 @@ export async function updateMe(payload: UpdateProfilePayload): Promise<User> {
 
 /** Đổi mật khẩu, hoặc đặt mật khẩu lần đầu cho tài khoản tạo bằng Google/Facebook. */
 export async function changePassword(payload: ChangePasswordPayload): Promise<void> {
-  await http.post('/auth/change-password', payload)
+  const response = await http.post('/auth/change-password', payload)
+  // Đổi mật khẩu làm mọi token cũ hết hiệu lực: lưu token mới để phiên này không bị đăng xuất.
+  const token = response?.headers?.['x-access-token']
+  if (typeof token === 'string' && token) saveAccessToken(token)
 }
 
 /** Luôn trả cùng một thông báo, kể cả khi email không có tài khoản. */

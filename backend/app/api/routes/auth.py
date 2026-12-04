@@ -189,7 +189,7 @@ def login(
             },
         )
 
-    access_token = create_access_token(user_id=user.id, role=user.role.name)
+    access_token = create_access_token(user_id=user.id, role=user.role.name, version=user.token_version)
     return TokenResponse(
         access_token=access_token,
         expires_in=settings.jwt_access_token_expire_minutes * 60,
@@ -295,7 +295,10 @@ def change_password(
             )
 
     current_user.hashed_password = hash_password(new_password)
+    # Đăng xuất các phiên khác; phiên đang đổi mật khẩu nhận token mới để không bị đăng xuất.
+    current_user.token_version += 1
     db.add(current_user)
     db.commit()
     queue_email(background, current_user.email, *password_changed_email(current_user.full_name))
-    return Response(status_code=status.HTTP_204_NO_CONTENT)
+    token = create_access_token(user_id=current_user.id, role=current_user.role.name, version=current_user.token_version)
+    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"X-Access-Token": token})

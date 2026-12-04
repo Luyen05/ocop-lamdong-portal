@@ -38,6 +38,8 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    # Token mới sau khi đổi mật khẩu.
+    expose_headers=["X-Access-Token"],
 )
 
 # Chỉ công khai ảnh sản phẩm và ảnh điểm du lịch; file chứng nhận (uploads/certificates) được tải qua API có

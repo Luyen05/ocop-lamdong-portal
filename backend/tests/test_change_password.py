@@ -115,6 +115,9 @@ def test_social_account_sets_first_password_without_current(auth_context) -> Non
     response = client.post(URL, headers=headers, json={"new_password": NEW})
 
     assert response.status_code == 204
+    # Đặt mật khẩu thu hồi token cũ; phiên hiện tại dùng token mới máy chủ trả về.
+    assert client.get("/api/v1/auth/me", headers=headers).status_code == 401
+    headers = bearer(response.headers["x-access-token"])
     me = client.get("/api/v1/auth/me", headers=headers).json()
     assert me["has_password"] is True
     assert me["social_providers"] == ["google"]

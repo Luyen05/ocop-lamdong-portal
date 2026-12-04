@@ -86,7 +86,7 @@ def finish_social_login(
     profile = fetch_profile(client, settings, provider, payload.code, payload.code_verifier)
     result = sign_in_with_profile(db, profile)
     return SocialLoginResponse(
-        access_token=create_access_token(user_id=result.user.id, role=result.user.role.name),
+        access_token=create_access_token(user_id=result.user.id, role=result.user.role.name, version=result.user.token_version),
         expires_in=settings.jwt_access_token_expire_minutes * 60,
         is_new_user=result.created,
     )

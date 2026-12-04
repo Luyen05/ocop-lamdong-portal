@@ -36,7 +36,9 @@ CREATE TABLE users (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
   -- Xác nhận email và tùy chọn nhận thư thông báo (migration 017).
   email_verified_at TIMESTAMPTZ,
-  email_notifications BOOLEAN NOT NULL DEFAULT TRUE
+  email_notifications BOOLEAN NOT NULL DEFAULT TRUE,
+  -- Tăng khi đổi mật khẩu để token cấp trước đó hết hiệu lực (migration 019).
+  token_version INTEGER NOT NULL DEFAULT 0
 );
 
 -- Mã một lần gửi qua email (xác nhận email, đặt lại mật khẩu); chỉ lưu SHA-256 của mã.

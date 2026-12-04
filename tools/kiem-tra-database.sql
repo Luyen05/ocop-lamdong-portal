@@ -228,6 +228,7 @@ WITH expected(kind, name) AS (
     ('column','users.is_active boolean not null default true'),
     ('column','users.phone character varying(20)'),
     ('column','users.role_id bigint not null'),
+    ('column','users.token_version integer not null default 0'),
     ('column','users.updated_at timestamp with time zone not null default CURR'),
     ('constraint','categories.categories_name_key UNIQUE (name)'),
     ('constraint','categories.categories_pkey PRIMARY KEY (id)'),

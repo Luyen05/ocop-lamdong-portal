@@ -129,6 +129,29 @@ def test_expired_and_superseded_reset_links_are_rejected(context) -> None:
     assert login(client, "nguoidung@example.com").status_code == 200
 
 
+def test_changing_or_resetting_the_password_revokes_older_sessions(context) -> None:
+    client, _, outbox = context
+    register(client)
+    other_device = header(client, "nguoidung@example.com")
+    this_device = header(client, "nguoidung@example.com")
+
+    changed = client.post(
+        "/api/v1/auth/change-password",
+        headers=this_device,
+        json={"current_password": PASSWORD, "new_password": "MatKhauMoi456"},
+    )
+
+    assert changed.status_code == 204
+    assert client.get("/api/v1/auth/me", headers=other_device).status_code == 401
+    assert client.get("/api/v1/auth/me", headers=this_device).status_code == 401
+    renewed = {"Authorization": f"Bearer {changed.headers['x-access-token']}"}
+    assert client.get("/api/v1/auth/me", headers=renewed).status_code == 200
+
+    client.post("/api/v1/auth/forgot-password", json={"email": "nguoidung@example.com"})
+    client.post("/api/v1/auth/reset-password", json={"token": token_in(outbox[-1][2]), "new_password": "MatKhauKhac789"})
+    assert client.get("/api/v1/auth/me", headers=renewed).status_code == 401
+
+
 def test_only_token_hashes_are_stored(context) -> None:
     client, testing_session, outbox = context
     register(client)

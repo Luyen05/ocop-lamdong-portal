@@ -103,6 +103,7 @@ def reset_password(
         db.rollback()
         raise invalid_token()
     user.hashed_password = hash_password(payload.new_password.get_secret_value())
+    user.token_version += 1
     # Mở được đường dẫn trong hộp thư chứng minh người dùng sở hữu email.
     user.email_verified_at = user.email_verified_at or now_utc()
     revoke_tokens(db, user.id)

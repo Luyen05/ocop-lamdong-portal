@@ -48,6 +48,8 @@ class User(Base):
     # Thời điểm xác nhận email; trống là chưa xác nhận (vẫn đăng nhập được, chưa nhận thư thông báo).
     email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     email_notifications: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=text("true"))
+    # Ghi trong token đăng nhập; tăng khi đổi mật khẩu để token cũ hết hiệu lực.
+    token_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default=text("0"))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
