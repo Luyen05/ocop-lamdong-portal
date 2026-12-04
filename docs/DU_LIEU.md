@@ -38,7 +38,7 @@ Database mới tạo bằng Docker tự chạy `schema.sql`, `seed_dev.sql`, `se
 | 12 | `seed_tourism_media.sql` | Ảnh Wikimedia Commons (giấy phép tự do, ghi tác giả và trang gốc) cho điểm có ảnh đúng địa điểm: Cầu Đất Farm, 2 ảnh | +2 ảnh |
 | 11 | `seed_nongsan_locations.sql` | 76 điểm "Cơ sở sản xuất" trên bản đồ, từ tọa độ đơn vị tự đánh dấu trên cổng, gắn 169 sản phẩm | +76 điểm |
 
-Nạp đủ 8 file đầu: **62 sản phẩm** và **12 điểm du lịch** hiển thị công khai (còn lại là dữ liệu demo, nháp, chờ duyệt hoặc thiếu nguồn công nhận).
+Nạp các file trên một database mới theo README: **373 sản phẩm**, **12 điểm du lịch** và **88 điểm trên bản đồ** hiển thị công khai (đo ngày 04/12/2026; còn lại là dữ liệu demo, nháp, chờ duyệt hoặc thiếu nguồn công nhận).
 
 **Tài khoản kỹ thuật `@local.invalid`:** chủ thể nhập từ nguồn công khai được gắn với tài khoản kỹ thuật luôn ở trạng thái khóa, không đăng nhập được. Nội dung của chúng vẫn hiển thị (xem `docs/NGHIEP_VU.md` mục 3).
 

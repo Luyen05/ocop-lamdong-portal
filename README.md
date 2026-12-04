@@ -181,7 +181,7 @@ foreach ($seed in 'seed_public_reference','seed_ocop_2025_2026','seed_product_wo
 }
 ```
 
-Sau khi nạp: 62 sản phẩm và 12 điểm du lịch hiển thị công khai. Tài khoản demo (mật khẩu `DemoOCOP@2026`, **không dùng cho bản triển khai**): `admin.ocop.demo@example.com` (quản trị), `chuthe.ocop.demo@example.com` (chủ thể), `ungvien.ocop.demo@example.com` (người dùng có hồ sơ chủ thể đang chờ). Chi tiết: [`docs/DU_LIEU.md`](docs/DU_LIEU.md).
+Sau khi nạp trên database mới (đo ngày 04/12/2026): 373 sản phẩm, 12 điểm du lịch và 88 điểm trên bản đồ hiển thị công khai. Tài khoản demo (mật khẩu `DemoOCOP@2026`, **không dùng cho bản triển khai**): `admin.ocop.demo@example.com` (quản trị), `chuthe.ocop.demo@example.com` (chủ thể), `ungvien.ocop.demo@example.com` (người dùng có hồ sơ chủ thể đang chờ). Chi tiết: [`docs/DU_LIEU.md`](docs/DU_LIEU.md).
 
 ## Cấu hình
 
@@ -204,7 +204,7 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
   Get-Content .\database\migrations\014_hoan_thien.sql -Raw -Encoding UTF8 | docker compose exec -T postgres sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
   ```
 
-  Sau 014, chạy lần lượt `015_lien_ket_ban_do.sql` (vai trò sản phẩm tại điểm, cửa hàng) và `016_tuyen_tham_quan.sql` (tuyến tham quan), `017_email_tai_khoan.sql` (xác nhận email, quên mật khẩu) theo cùng cách.
+  Sau 014, chạy lần lượt `015_lien_ket_ban_do.sql` (vai trò sản phẩm tại điểm, cửa hàng) và `016_tuyen_tham_quan.sql` (tuyến tham quan), `017_email_tai_khoan.sql` (xác nhận email, quên mật khẩu), `018_tim_kiem_va_chi_muc.sql` (tìm không dấu, chỉ mục) theo cùng cách.
 
 - **Kiểm tra database khớp repo:** chạy `tools/kiem-tra-database.sql` trong pgAdmin (Query Tool) hoặc:
 
@@ -228,7 +228,7 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
 ## Kiểm thử
 
 ```powershell
-docker compose exec backend python -m pytest -q    # backend: 316 đạt, 9 bỏ qua
+docker compose exec backend python -m pytest -q    # backend: 320 đạt, 9 bỏ qua
 docker compose exec frontend npm test              # frontend: 457 test trong 80 file
 docker compose exec frontend npm run type-check
 docker compose exec frontend npm run build
@@ -321,7 +321,7 @@ API REST dưới `/api/v1` (103 endpoint): danh sách đầy đủ, quyền, mã
 
 - Quên mật khẩu, xác nhận email và thư thông báo cần cấu hình SMTP để gửi thư thật (`docs/CAU_HINH.md` mục 3); tin tức do quản trị viên tự đăng chưa làm (đang dùng RSS).
 - Ảnh chưa duyệt vẫn mở được nếu biết đường dẫn (đường dẫn ngẫu nhiên 32 ký tự).
-- Tìm kiếm phân biệt dấu ("dâu tây" tìm thấy, "dau tay" thì không).
+- Tìm kiếm bỏ qua dấu và hoa thường, nhưng chưa sửa lỗi gõ sai và chưa xếp hạng theo độ liên quan.
 - Docker Compose trong repo dành cho môi trường phát triển; triển khai thật xem `docs/CAU_HINH.md` mục 5.
 
 Dữ liệu sản phẩm, điểm du lịch trong repo chỉ phục vụ học tập, không thay thế cơ sở dữ liệu OCOP chính thức.

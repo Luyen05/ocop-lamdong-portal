@@ -185,5 +185,5 @@ draft -> pending -> approved -> (yêu cầu ngừng hiển thị được duyệ
 - Token đăng nhập đã cấp vẫn dùng được tới khi hết hạn sau khi đổi hoặc đặt lại mật khẩu.
 - Thư gửi sau khi trả phản hồi, không có hàng đợi gửi lại: SMTP lỗi thì thư mất (chỉ ghi log).
 - Bộ đếm đăng nhập sai nằm trong bộ nhớ của tiến trình backend: mất khi khởi động lại; khi chạy sau proxy cần lấy IP thật của người dùng.
-- Tìm kiếm phân biệt dấu: "dâu tây" tìm thấy, "dau tay" thì không.
+- Tìm kiếm bỏ qua dấu và hoa thường ("dau tay" ra "Dâu tây"), nhưng chưa sửa lỗi gõ sai và chưa xếp hạng theo độ liên quan.
 - Chứng nhận hết hạn làm sản phẩm tự ẩn khỏi trang công khai (theo điều kiện hiển thị) nhưng chưa có thông báo nhắc chủ thể gia hạn.

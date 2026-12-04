@@ -4,6 +4,14 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Hoàn thiện trước bảo vệ, đợt 1
+
+- Sửa (bảo mật triển khai): Nginx chỉ gửi địa chỉ thật của kết nối trong `X-Forwarded-For` (trước đó có thể giả IP để vượt giới hạn); bản thật chạy 1 tiến trình; thêm `WEB_BIND`.
+- Thêm: tìm kiếm không phân biệt dấu; migration `018_tim_kiem_va_chi_muc.sql` (extension `unaccent`, chỉ mục không gian trên `geom::geography`, chỉ mục khóa ngoại).
+- Đổi: bỏ hotline, email, địa chỉ cơ quan nhà nước khỏi đầu trang và chân trang, dùng thông tin giữ chỗ ghi rõ "minh họa" và dòng "Đồ án học tập".
+- Dữ liệu: thêm `tools/day_anh_noi_bo_len_cloudinary.py`; 10 ảnh URL `localhost` đã chuyển lên Cloudinary.
+- Sửa tài liệu: thứ tự migration khi nâng cấp, số liệu sau khi nạp seed.
+
 ### Email tài khoản: quên mật khẩu, xác nhận email, thông báo
 
 - Thêm (backend): `POST /auth/forgot-password`, `/auth/reset-password`, `/auth/verify-email`, `/auth/resend-verification`; mã một lần lưu dạng băm (bảng `user_email_tokens`, migration `017_email_tai_khoan.sql`); gửi thư bằng SMTP (`smtplib`, không thêm thư viện); thư xác nhận khi đăng ký, thư báo đổi mật khẩu, thư kết quả duyệt hồ sơ chủ thể, sản phẩm, địa điểm, đánh giá; tùy chọn tắt thư thông báo.
