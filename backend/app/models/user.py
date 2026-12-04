@@ -4,15 +4,18 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from sqlalchemy import (
+    CHAR,
     BigInteger,
     Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -42,6 +45,9 @@ class User(Base):
     phone: Mapped[str | None] = mapped_column(String(20))
     avatar_url: Mapped[str | None] = mapped_column(String(500))
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    # Thời điểm xác nhận email; trống là chưa xác nhận (vẫn đăng nhập được, chưa nhận thư thông báo).
+    email_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    email_notifications: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=text("true"))
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
@@ -65,6 +71,27 @@ class User(Base):
         cascade="all, delete-orphan",
         order_by="SocialAccount.provider",
     )
+
+
+class UserEmailToken(Base):
+    """Mã một lần gửi qua email (xác nhận email, đặt lại mật khẩu); chỉ lưu SHA-256 của mã."""
+
+    __tablename__ = "user_email_tokens"
+    __table_args__ = (
+        CheckConstraint("purpose IN ('verify_email', 'reset_password')", name="user_email_tokens_purpose_check"),
+        UniqueConstraint("token_hash", name="uq_user_email_tokens_hash"),
+        Index("idx_user_email_tokens_user", "user_id", "purpose"),
+    )
+
+    id: Mapped[int] = mapped_column(BigInteger().with_variant(Integer, "sqlite"), primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        BigInteger().with_variant(Integer, "sqlite"), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    purpose: Mapped[str] = mapped_column(String(20), nullable=False)
+    token_hash: Mapped[str] = mapped_column(CHAR(64), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class SocialAccount(Base):

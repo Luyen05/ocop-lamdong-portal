@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
@@ -13,6 +13,7 @@ from app.models.role import Role
 from app.models.subject import Subject
 from app.models.user import User
 from app.schemas.error import ErrorResponse
+from app.services.email import notify_user
 from app.schemas.subject import (
     AdminSubjectApplicationRead,
     ApplicantRead,
@@ -117,6 +118,7 @@ def moderate_subject_application(
     application_id: int,
     payload: SubjectModerationRequest,
     current_admin: CurrentUser,
+    background: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> AdminSubjectApplicationRead:
     subject = db.scalar(
@@ -192,4 +194,6 @@ def moderate_subject_application(
     subject.user.role = target_role
     db.add_all([subject, subject.user])
     db.commit()
+    outcome = "đã được duyệt. Bạn có thể quản lý sản phẩm và điểm của đơn vị" if payload.status == "approved" else f"chưa được duyệt. Lý do: {payload.note}"
+    notify_user(background, subject.user, "Kết quả xét duyệt hồ sơ chủ thể", f"Hồ sơ chủ thể \"{subject.name}\" {outcome}.")
     return to_admin_subject_application_read(subject)

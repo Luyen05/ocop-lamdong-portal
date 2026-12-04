@@ -4,6 +4,11 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Email tài khoản: quên mật khẩu, xác nhận email, thông báo
+
+- Thêm (backend): `POST /auth/forgot-password`, `/auth/reset-password`, `/auth/verify-email`, `/auth/resend-verification`; mã một lần lưu dạng băm (bảng `user_email_tokens`, migration `017_email_tai_khoan.sql`); gửi thư bằng SMTP (`smtplib`, không thêm thư viện); thư xác nhận khi đăng ký, thư báo đổi mật khẩu, thư kết quả duyệt hồ sơ chủ thể, sản phẩm, địa điểm, đánh giá; tùy chọn tắt thư thông báo.
+- Sửa: test backend chạy được trong container (cô lập biến `.env`, gắn thư mục seed); test frontend chạy được trên Windows.
+
 ### Điểm du lịch: thêm điểm và ảnh có giấy phép
 
 - Thêm: 2 điểm du lịch (làng hoa Thái Phiên, làng hoa Vạn Thành, tọa độ từ OpenStreetMap, gần đúng); 2 ảnh thật của đồi chè Cầu Đất từ Wikimedia Commons (CC BY 2.0, ghi tác giả và trang gốc) trong `seed_tourism_media.sql`; `tools/tim_anh_commons.py` để tìm ảnh có giấy phép. 10 điểm còn lại chưa có ảnh đúng địa điểm có giấy phép.

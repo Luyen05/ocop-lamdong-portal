@@ -108,6 +108,38 @@
           }
         },
         {
+          "name": "POST /auth/forgot-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/forgot-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Luôn trả cùng một thông báo để không lộ email nào đã đăng ký.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"nguoidung@example.com\"\n}"
+            }
+          }
+        },
+        {
           "name": "POST /auth/login",
           "request": {
             "method": "POST",
@@ -197,7 +229,7 @@
             "description": "Sửa họ tên, số điện thoại, ảnh đại diện.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"full_name\": \"chuoi\",\n  \"phone\": \"chuoi\",\n  \"avatar_url\": \"https://example.com\"\n}"
+              "raw": "{\n  \"full_name\": \"chuoi\",\n  \"phone\": \"chuoi\",\n  \"avatar_url\": \"https://example.com\",\n  \"email_notifications\": true\n}"
             }
           }
         },
@@ -230,6 +262,58 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"nguoidung@example.com\",\n  \"password\": \"MatKhauAnToan123\",\n  \"full_name\": \"chuoi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/resend-verification",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/resend-verification",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "resend-verification"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Resend Verification"
+          }
+        },
+        {
+          "name": "POST /auth/reset-password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/reset-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Reset Password",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"chuoi\",\n  \"new_password\": \"MatKhauAnToan123\"\n}"
             }
           }
         },
@@ -394,6 +478,38 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"code\": \"chuoi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/verify-email",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/verify-email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "verify-email"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Verify Email",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"chuoi\"\n}"
             }
           }
         }

@@ -368,6 +368,7 @@ def sign_in_with_profile(db: Session, profile: SocialProfile) -> SocialLoginResu
         role=user_role,
         email=profile.email,
         hashed_password=None,
+        email_verified_at=datetime.now(timezone.utc),
         full_name=_display_name(profile),
         avatar_url=profile.avatar_url,
         is_active=True,

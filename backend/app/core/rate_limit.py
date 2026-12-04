@@ -124,9 +124,12 @@ class PasswordAttemptLimiter:
 
 
 password_attempts = PasswordAttemptLimiter()
+# Yêu cầu gửi thư (quên mật khẩu, gửi lại thư xác nhận): tối đa 3 lần mỗi email, 10 lần mỗi IP trong 15 phút.
+email_requests = PasswordAttemptLimiter(email_limit=3, ip_limit=10)
 
 
 def reset_rate_limits() -> None:
     """Xóa toàn bộ bộ đếm (dùng trong kiểm thử)."""
 
     password_attempts.clear()
+    email_requests.clear()

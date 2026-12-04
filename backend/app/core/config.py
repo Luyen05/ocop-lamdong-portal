@@ -60,6 +60,16 @@ class Settings(BaseSettings):
     facebook_app_secret: SecretStr = SecretStr("")
     facebook_graph_version: str = Field(default="v26.0", pattern=r"^v\d+\.\d+$")
     social_login_timeout_seconds: float = Field(default=10.0, ge=1.0, le=30.0)
+    # Gửi email (quên mật khẩu, xác nhận email, thông báo duyệt). Trống SMTP_HOST hoặc SMTP_FROM là chưa cấu hình.
+    smtp_host: str = ""
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_username: str = ""
+    smtp_password: SecretStr = SecretStr("")
+    smtp_from: str = ""
+    smtp_starttls: bool = True
+    smtp_timeout_seconds: float = Field(default=10.0, ge=1.0, le=60.0)
+    # Chỉ dùng khi phát triển: chưa cấu hình SMTP thì in nội dung thư (có đường dẫn) ra log.
+    email_log_body: bool = False
 
     model_config = SettingsConfigDict(
         env_file=PROJECT_ROOT / ".env",

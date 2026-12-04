@@ -78,6 +78,14 @@ services:
       NEWS_RSS_MAX_BYTES: ${NEWS_RSS_MAX_BYTES:-1048576}
       NEWS_CACHE_TTL_SECONDS: ${NEWS_CACHE_TTL_SECONDS:-900}
       PUBLIC_CACHE_SECONDS: ${PUBLIC_CACHE_SECONDS:-60}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      # Môi trường phát triển: chưa cấu hình SMTP thì in nội dung thư ra log của backend.
+      EMAIL_LOG_BODY: ${EMAIL_LOG_BODY:-true}
       OSRM_BASE_URL: ${OSRM_BASE_URL:-https://router.project-osrm.org}
       OSRM_TIMEOUT_SECONDS: ${OSRM_TIMEOUT_SECONDS:-8}
       FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:5173}

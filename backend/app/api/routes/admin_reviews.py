@@ -3,10 +3,11 @@
 from datetime import datetime, timezone
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
+from app.services.email import notify_user
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
 from app.models.location import TourismLocation
@@ -108,6 +109,7 @@ def moderate_review(
     review_id: int,
     payload: ReviewModerationRequest,
     current_admin: CurrentUser,
+    background: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> AdminReviewRead:
     review = db.scalar(select(Review).where(Review.id == review_id).with_for_update())
@@ -152,6 +154,8 @@ def moderate_review(
     db.flush()
     recalculate_review_target(db, review)
     db.commit()
+    outcome = "đã được hiển thị trên trang." if new_status == "approved" else f"không được hiển thị. Lý do: {payload.reason}"
+    notify_user(background, review.user, "Đánh giá của bạn", f"Đánh giá bạn viết {outcome}")
 
     moderated = db.scalar(
         select(Review)

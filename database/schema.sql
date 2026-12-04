@@ -31,8 +31,25 @@ CREATE TABLE users (
   avatar_url VARCHAR(500),
   is_active BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  -- Xác nhận email và tùy chọn nhận thư thông báo (migration 017).
+  email_verified_at TIMESTAMPTZ,
+  email_notifications BOOLEAN NOT NULL DEFAULT TRUE
 );
+
+-- Mã một lần gửi qua email (xác nhận email, đặt lại mật khẩu); chỉ lưu SHA-256 của mã.
+CREATE TABLE user_email_tokens (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  purpose VARCHAR(20) NOT NULL
+    CONSTRAINT user_email_tokens_purpose_check CHECK (purpose IN ('verify_email', 'reset_password')),
+  token_hash CHAR(64) NOT NULL CONSTRAINT uq_user_email_tokens_hash UNIQUE,
+  expires_at TIMESTAMPTZ NOT NULL,
+  used_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_user_email_tokens_user ON user_email_tokens (user_id, purpose);
 
 CREATE TABLE user_social_accounts (
   id BIGSERIAL PRIMARY KEY,

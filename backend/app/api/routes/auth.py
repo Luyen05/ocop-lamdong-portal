@@ -1,11 +1,12 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.dependencies import CurrentUser
+from app.api.routes.auth_email import send_verification
 from app.core.config import get_settings
 from app.core.database import get_db
 from app.core.rate_limit import password_attempts
@@ -27,6 +28,7 @@ from app.schemas.auth import (
     UserRead,
 )
 from app.schemas.error import ErrorResponse
+from app.services.email import password_changed_email, queue_email
 
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -64,6 +66,8 @@ def to_user_read(user: User) -> UserRead:
         is_active=user.is_active,
         role=user.role.name,
         has_password=user.hashed_password is not None,
+        email_verified=user.email_verified_at is not None,
+        email_notifications=user.email_notifications,
         social_providers=[account.provider for account in user.social_accounts],
         created_at=user.created_at,
         updated_at=user.updated_at,
@@ -81,6 +85,7 @@ def to_user_read(user: User) -> UserRead:
 )
 def register(
     payload: RegisterRequest,
+    background: BackgroundTasks,
     db: Annotated[Session, Depends(get_db)],
 ) -> UserRead:
     existing_user = db.scalar(
@@ -128,6 +133,8 @@ def register(
                 "details": {"field": "email"},
             },
         ) from exc
+    db.refresh(user)
+    send_verification(db, background, user)
     db.refresh(user)
     return to_user_read(user)
 
@@ -224,6 +231,8 @@ def update_me(
         current_user.avatar_url = (
             str(payload.avatar_url) if payload.avatar_url is not None else None
         )
+    if "email_notifications" in fields:
+        current_user.email_notifications = payload.email_notifications
 
     db.add(current_user)
     db.commit()
@@ -251,6 +260,7 @@ def password_error(status_code: int, code: str, message: str, field: str) -> HTT
 def change_password(
     payload: ChangePasswordRequest,
     request: Request,
+    background: BackgroundTasks,
     current_user: CurrentUser,
     db: Annotated[Session, Depends(get_db)],
 ) -> Response:
@@ -287,4 +297,5 @@ def change_password(
     current_user.hashed_password = hash_password(new_password)
     db.add(current_user)
     db.commit()
+    queue_email(background, current_user.email, *password_changed_email(current_user.full_name))
     return Response(status_code=status.HTTP_204_NO_CONTENT)

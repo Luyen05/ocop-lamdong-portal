@@ -204,7 +204,7 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
   Get-Content .\database\migrations\014_hoan_thien.sql -Raw -Encoding UTF8 | docker compose exec -T postgres sh -lc 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
   ```
 
-  Sau 014, chạy lần lượt `015_lien_ket_ban_do.sql` (vai trò sản phẩm tại điểm, cửa hàng) và `016_tuyen_tham_quan.sql` (tuyến tham quan) theo cùng cách.
+  Sau 014, chạy lần lượt `015_lien_ket_ban_do.sql` (vai trò sản phẩm tại điểm, cửa hàng) và `016_tuyen_tham_quan.sql` (tuyến tham quan), `017_email_tai_khoan.sql` (xác nhận email, quên mật khẩu) theo cùng cách.
 
 - **Kiểm tra database khớp repo:** chạy `tools/kiem-tra-database.sql` trong pgAdmin (Query Tool) hoặc:
 

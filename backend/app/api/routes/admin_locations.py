@@ -2,11 +2,12 @@
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, status
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.services.email import moderation_message, notify_user
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
 from app.core.geometry import GeoPoint
@@ -167,6 +168,7 @@ def moderate_location(
     location_id: int,
     payload: LocationModerationRequest,
     current_admin: CurrentUser,
+    background: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> ManagedLocationRead:
     location = get_location_for_admin(db, location_id, lock=True)
@@ -229,5 +231,6 @@ def moderate_location(
             "LOCATION_MODERATION_CONFLICT",
             "Không lưu được quyết định duyệt vì dữ liệu điểm không còn hợp lệ.",
         ) from exc
+    notify_user(background, owner, "Kết quả duyệt địa điểm", moderation_message("Địa điểm", location.name, payload.status, note))
     db.expire_all()
     return read_for_admin(db, location.id)

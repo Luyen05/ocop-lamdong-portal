@@ -38,6 +38,12 @@ services:
       # Giao diện và API cùng một tên miền (Nginx chuyển /api/): CORS_ORIGINS chỉ là dự phòng.
       CORS_ORIGINS: "${SITE_URL:?Set SITE_URL}"
       FRONTEND_BASE_URL: "${SITE_URL}"
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
       PUBLIC_BASE_URL: "${SITE_URL}"
       UPLOAD_DIRECTORY: /app/uploads
       IMAGE_STORAGE: ${IMAGE_STORAGE:-local}

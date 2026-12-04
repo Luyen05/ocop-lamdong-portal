@@ -63,6 +63,7 @@ class UpdateMeRequest(BaseModel):
     full_name: str | None = Field(default=None, min_length=2, max_length=150)
     phone: str | None = Field(default=None, min_length=8, max_length=20, pattern=PHONE_PATTERN)
     avatar_url: AnyHttpUrl | None = Field(default=None, max_length=500)
+    email_notifications: bool | None = None
 
     @field_validator("full_name", "phone", mode="before")
     @classmethod
@@ -86,7 +87,34 @@ class UpdateMeRequest(BaseModel):
             raise ValueError("Cần cung cấp ít nhất một trường để cập nhật.")
         if "full_name" in self.model_fields_set and self.full_name is None:
             raise ValueError("Họ tên không được để trống.")
+        if "email_notifications" in self.model_fields_set and self.email_notifications is None:
+            raise ValueError("Tùy chọn nhận thông báo phải là đúng hoặc sai.")
         return self
+
+
+class ForgotPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: EmailStr) -> str:
+        return str(value).strip().lower()
+
+
+class VerifyEmailRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=20, max_length=200)
+
+
+class ResetPasswordRequest(VerifyEmailRequest):
+    new_password: SecretStr = Field(min_length=8, max_length=128)
+
+
+class MessageResponse(BaseModel):
+    message: str
 
 
 class UserRead(BaseModel):
@@ -101,6 +129,8 @@ class UserRead(BaseModel):
     role: RoleName
     # Tài khoản tạo bằng Google/Facebook chưa có mật khẩu.
     has_password: bool = True
+    email_verified: bool = False
+    email_notifications: bool = True
     social_providers: list[str] = Field(default_factory=list)
     created_at: datetime
     updated_at: datetime

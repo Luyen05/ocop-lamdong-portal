@@ -40,7 +40,21 @@ Mọi cấu hình nằm trong file `.env` ở thư mục gốc repo (tạo từ 
 - Gói Free có hạn mức (khoảng 25 credit/tháng). Hết hạn mức hoặc dịch vụ lỗi thì đặt lại `IMAGE_STORAGE=local`.
 - Lỡ để lộ API secret: tạo khóa mới trên Cloudinary và cập nhật `.env`.
 
-## 3. Đăng nhập Google, Facebook
+## 3. Gửi email (quên mật khẩu, xác nhận, thông báo)
+
+| Biến | Mặc định | Ghi chú |
+|---|---|---|
+| `SMTP_HOST`, `SMTP_FROM` | trống | Trống một trong hai là chưa gửi thư |
+| `SMTP_PORT` | `587` | `465` dùng TLS ngay; cổng khác dùng STARTTLS khi `SMTP_STARTTLS=true` |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | trống | Không đưa lên git |
+| `SMTP_STARTTLS` | `true` | |
+| `EMAIL_LOG_BODY` | `true` trong `docker-compose.yml` (phát triển), tắt ở bản thật | Chưa cấu hình SMTP thì in nội dung thư ra log |
+
+**Khi phát triển, chưa có SMTP:** bấm gửi trên giao diện rồi chạy `docker compose logs backend --since 5m` để lấy đường dẫn trong thư.
+
+**Gmail (gửi thật):** bật xác minh 2 bước, tạo **Mật khẩu ứng dụng** (Google Account → Security → App passwords), rồi đặt trong `.env`: `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=587`, `SMTP_USERNAME=<địa chỉ gmail>`, `SMTP_PASSWORD=<mật khẩu ứng dụng>`, `SMTP_FROM=<địa chỉ gmail>`. Sau đó `docker compose up -d backend`. Gmail giới hạn số thư mỗi ngày, đủ cho đồ án; triển khai thật nên dùng dịch vụ gửi thư riêng (ví dụ Brevo) với cùng các biến này.
+
+## 4. Đăng nhập Google, Facebook
 
 Quy tắc tài khoản xem `docs/NGHIEP_VU.md` mục 3. Luồng OAuth 2.0 "authorization code": trình duyệt tạo `state` (và PKCE với Google), Google/Facebook trả về `/dang-nhap/mang-xa-hoi/<nhà cung cấp>`, backend dùng khóa bí mật đổi mã lấy thông tin người dùng rồi cấp JWT. Khóa bí mật chỉ nằm ở backend.
 
@@ -81,7 +95,7 @@ Sau khi điền khóa, chạy `docker compose up -d backend` rồi mở <http://
 
 Lỡ để lộ khóa bí mật: Google tạo secret mới rồi xóa secret cũ trong Client; Facebook bấm **Reset** App Secret; cập nhật `.env`.
 
-## 4. Triển khai thật
+## 5. Triển khai thật
 
 Docker Compose gốc (`docker-compose.yml`) dành cho **môi trường phát triển** (backend `--reload`, Vite dev server, cổng database mở trên máy). Bản chạy thật nằm ở `docker-compose.prod.yml`: PostgreSQL + PostGIS (không mở cổng), backend (`backend/Dockerfile.prod`, người dùng thường, 2 tiến trình, `--proxy-headers`) và Nginx (`frontend/Dockerfile.prod`) phục vụ bản build Vue, chuyển `/api/`, `/uploads/` về backend và trả `robots.txt`, `sitemap.xml`.
 

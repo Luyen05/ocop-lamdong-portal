@@ -1,11 +1,12 @@
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Query, status
 from fastapi.responses import FileResponse
 from sqlalchemy import and_, case, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.services.email import moderation_message, notify_user
 from app.api.dependencies import CurrentUser
 from app.core.database import get_db
 from app.core.search import LIKE_ESCAPE, contains_pattern
@@ -270,6 +271,7 @@ def moderate_product(
     product_id: int,
     payload: ProductModerationRequest,
     current_admin: CurrentUser,
+    background: BackgroundTasks,
     db: Session = Depends(get_db),
 ) -> ManagedProductRead:
     product = get_product_for_admin(db, product_id, lock=True)
@@ -307,4 +309,5 @@ def moderate_product(
         product.version += 1
     db.add(product)
     db.commit()
+    notify_user(background, owner, "Kết quả duyệt sản phẩm", moderation_message("Sản phẩm", product.name, payload.status, payload.note))
     return to_managed_product_read(get_product_for_admin(db, product.id))

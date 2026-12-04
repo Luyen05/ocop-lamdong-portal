@@ -83,6 +83,7 @@ docs/                Tài liệu (API, nghiệp vụ, dữ liệu, cấu hình, 
 erDiagram
   roles ||--o{ users : "vai trò"
   users ||--o{ user_social_accounts : "liên kết"
+  users ||--o{ user_email_tokens : "mã gửi qua email"
   users ||--o| subjects : "hồ sơ chủ thể"
   subjects ||--o{ ocop_products : "sở hữu"
   categories ||--o{ ocop_products : "phân loại"
