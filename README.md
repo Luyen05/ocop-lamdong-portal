@@ -229,7 +229,7 @@ Mọi cấu hình nằm trong `.env`; danh sách đầy đủ ở [`docs/CAU_HIN
 
 ```powershell
 docker compose exec backend python -m pytest -q    # backend: 324 đạt, 16 bỏ qua (thêm OCOP_POSTGIS_TEST_URL: 331 đạt)
-docker compose exec frontend npm test              # frontend: 459 test trong 81 file
+docker compose exec frontend npm test              # frontend: 460 test trong 81 file
 docker compose exec frontend npm run type-check
 docker compose exec frontend npm run build
 python -m pytest -q tests/data                     # dữ liệu OCOP gốc (cần Python trên máy)
