@@ -8,6 +8,7 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 - Sửa: thẻ "Điểm du lịch" ở trang tổng quan quản trị không còn đếm cửa hàng, cơ sở sản xuất; biểu đồ loại hình hiện tên tiếng Việt cho hai loại này.
 - Sửa: nhãn lớp bản đồ rút gọn thành "Cơ sở" để không tràn khung.
+- Sửa đầu trang: khi đã đăng nhập, menu không còn xuống dòng (ô tìm kiếm thu thành nút; máy tính hẹp hơn 1440 px chỉ hiện ảnh đại diện và biểu tượng đăng xuất); điện thoại hiện lại dòng "Đồ án học tập" thay cho số liên hệ; chữ vai trò, họ tên không còn mất dấu.
 
 ### Hoàn thiện trước bảo vệ, đợt 2
 

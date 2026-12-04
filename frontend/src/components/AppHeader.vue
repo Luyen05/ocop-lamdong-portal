@@ -106,7 +106,7 @@ onBeforeUnmount(() => {
 
 <template>
   <a class="skip-link" href="#noi-dung-chinh" @click.prevent="skipToContent">Bỏ qua điều hướng, tới nội dung chính</a>
-  <header class="site-header" :class="{ 'is-condensed': isCondensed }">
+  <header class="site-header" :class="{ 'is-condensed': isCondensed, 'is-signed-in': isAuthenticated }">
     <div class="announcement-bar">
       <div class="site-container announcement-inner">
         <p>
@@ -191,7 +191,7 @@ onBeforeUnmount(() => {
               </span>
             </RouterLink>
             <button class="logout-button" type="button" @click="logout">
-              <AppIcon name="logout" :size="14" /> Đăng xuất
+              <AppIcon name="logout" :size="14" /> <span class="logout-label">Đăng xuất</span>
             </button>
           </div>
           <div v-else class="account-actions guest-actions">
@@ -525,6 +525,7 @@ onBeforeUnmount(() => {
   line-height: 14px;
   text-align: center;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .main-nav a:hover {
@@ -584,7 +585,8 @@ onBeforeUnmount(() => {
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  line-height: 1.15;
+  /* Đủ cao để dấu tiếng Việt không bị cắt khi chữ viết hoa nằm trong khung overflow: hidden. */
+  line-height: 1.4;
 }
 
 .user-copy small,
@@ -665,6 +667,46 @@ onBeforeUnmount(() => {
   }
 }
 
+/* Đã đăng nhập: menu có thêm mục theo vai trò và khối tài khoản, ô tìm kiếm thu thành nút để menu không xuống dòng. */
+@media (min-width: 1200px) {
+  .site-header.is-signed-in .header-search {
+    display: none;
+  }
+
+  .site-header.is-signed-in .search-toggle {
+    display: inline-flex;
+  }
+
+  .site-header.is-signed-in .responsive-search {
+    display: grid;
+  }
+}
+
+/* Máy tính hẹp khi đã đăng nhập: ẩn dòng phụ của thương hiệu, khối tài khoản chỉ còn biểu tượng (chữ vẫn đọc được bằng trình đọc màn hình). */
+@media (min-width: 1200px) and (max-width: 1439.98px) {
+  .site-header.is-signed-in .site-brand {
+    min-width: 0;
+  }
+
+  .site-header.is-signed-in .brand-copy > span:not(.brand-title),
+  .site-header.is-signed-in .user-copy,
+  .site-header.is-signed-in .logout-label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-header.is-signed-in .user-link,
+  .site-header.is-signed-in .logout-button {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
 @media (max-width: 1199.98px) {
   .announcement-inner p {
     overflow: hidden;
@@ -729,9 +771,16 @@ onBeforeUnmount(() => {
     justify-content: center;
   }
 
+  /* Điện thoại: giữ dòng ghi rõ đây là đồ án; số liên hệ đã có ở chân trang. */
   .announcement-inner p {
     max-width: 100%;
     font-size: var(--ocop-font-size-caption);
+    text-align: center;
+    white-space: normal;
+  }
+
+  .announcement-hotline {
+    display: none;
   }
 
 
@@ -780,10 +829,6 @@ onBeforeUnmount(() => {
 
   .menu-toggle .account-icon {
     display: inline-flex;
-  }
-
-  .announcement-inner p {
-    display: none;
   }
 }
 </style>
