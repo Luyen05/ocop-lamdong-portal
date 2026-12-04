@@ -4,6 +4,11 @@ Các thay đổi đáng chú ý của dự án. Định dạng theo [Keep a Chan
 
 ## [Chưa phát hành] — nhánh `2312682_HaLuyen_NangCapBanDo`
 
+### Sửa sau đợt chụp giao diện (04/12)
+
+- Sửa: thẻ "Điểm du lịch" ở trang tổng quan quản trị không còn đếm cửa hàng, cơ sở sản xuất; biểu đồ loại hình hiện tên tiếng Việt cho hai loại này.
+- Sửa: nhãn lớp bản đồ rút gọn thành "Cơ sở" để không tràn khung.
+
 ### Hoàn thiện trước bảo vệ, đợt 2
 
 - Thêm: nhãn "Theo nguồn công khai, chưa đối chiếu quyết định" trên thẻ và trang chi tiết sản phẩm (`verification` trong API); nhãn "Ảnh minh họa" trên thẻ điểm du lịch chưa có ảnh riêng; thứ tự mặc định "Gợi ý" (mô tả thật lên trước, xen kẽ chủ thể).

@@ -50,6 +50,8 @@ const statistics: AdminStatistics = {
   locations_by_type: [
     { key: 'tea_coffee_farm', count: 3 },
     { key: 'dairy_farm', count: 1 },
+    { key: 'workshop', count: 7 },
+    { key: 'ocop_store', count: 2 },
   ],
 }
 
@@ -87,7 +89,8 @@ describe('AdminDashboardView', () => {
     expect(wrapper.text()).toContain('Thiếu số quyết định8')
     // Số chủ thể và điểm du lịch lấy từ API thống kê.
     expect(wrapper.text()).toContain('Chủ thể đã duyệt35')
-    expect(wrapper.text()).toContain('Điểm du lịch4')
+    // Thẻ điểm du lịch không đếm cửa hàng và cơ sở sản xuất.
+    expect(wrapper.text()).toContain('Điểm du lịch42 loại hình · thêm 9 cơ sở, cửa hàng')
   })
 
   it('dem danh gia cho duyet vao hang doi viec', async () => {
@@ -121,7 +124,7 @@ describe('AdminDashboardView', () => {
       '2 xã, phường có nhiều sản phẩm nhất',
       'Sản phẩm được duyệt theo tháng',
       'Giấy chứng nhận OCOP',
-      'Điểm du lịch theo loại hình',
+      'Địa điểm trên bản đồ theo loại hình',
     ])
     const text = wrapper.text()
     // Trạng thái sắp theo thứ tự cố định, đã duyệt đứng đầu, kèm tỉ lệ.
@@ -132,6 +135,8 @@ describe('AdminDashboardView', () => {
     expect(text).toContain('Tháng 8/2026: 9 sản phẩm; Tháng 9/2026: 11 sản phẩm')
     expect(text).toContain('4 sản phẩm nhập sẵn không có ngày duyệt')
     expect(text).toContain('Đồi chè, cà phê: 3 điểm')
+    expect(text).toContain('Cơ sở sản xuất: 7 điểm; Cửa hàng OCOP: 2 điểm')
+    expect(text).toContain('4 điểm du lịch và 9 cơ sở, cửa hàng đang hiển thị')
     // Chưa có lượt xem: trạng thái rỗng có giải thích, không vẽ biểu đồ toàn số 0.
     expect(text).toContain('Chưa ghi nhận lượt xem nào')
   })

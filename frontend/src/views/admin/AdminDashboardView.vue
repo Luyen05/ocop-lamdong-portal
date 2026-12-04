@@ -11,7 +11,7 @@ import {
 } from '@/services/admin'
 import { getApiErrorMessage } from '@/services/api-error'
 import { categoryTheme } from '@/utils/category'
-import { locationTypeStyle } from '@/utils/location'
+import { locationKind, locationTypeStyle } from '@/utils/location'
 
 
 const stats = ref<AdminDashboardStats | null>(null)
@@ -104,6 +104,8 @@ const LOCATION_LABELS: Record<string, string> = {
   vegetable_farm: 'Nông trại rau',
   craft_village: 'Làng nghề',
   farmstay: 'Farmstay',
+  ocop_store: 'Cửa hàng OCOP',
+  workshop: 'Cơ sở sản xuất',
   other: 'Loại hình khác',
 }
 
@@ -208,7 +210,13 @@ const locationItems = computed<StatChartItem[]>(() =>
   })),
 )
 
+// API trả mọi địa điểm trên bản đồ; tách điểm du lịch khỏi cửa hàng, cơ sở sản xuất.
 const locationTotal = computed(() => locationItems.value.reduce((sum, item) => sum + item.value, 0))
+const attractionTypes = computed(
+  () => (statistics.value?.locations_by_type ?? []).filter((item) => locationKind(item.key) === 'attraction'),
+)
+const attractionTotal = computed(() => attractionTypes.value.reduce((sum, item) => sum + item.count, 0))
+const shopTotal = computed(() => locationTotal.value - attractionTotal.value)
 const approvedSubjects = computed(
   () => statistics.value?.subjects_by_status.find((item) => item.key === 'approved')?.count ?? 0,
 )
@@ -318,8 +326,8 @@ onMounted(() => {
             <AppIcon name="map-pin" :size="20" />
           </div>
           <span class="kpi-label">Điểm du lịch</span>
-          <strong class="kpi-value">{{ statisticsLoading ? '–' : locationTotal }}</strong>
-          <span class="kpi-note">{{ locationItems.length }} loại hình trên bản đồ</span>
+          <strong class="kpi-value">{{ statisticsLoading ? '–' : attractionTotal }}</strong>
+          <span class="kpi-note">{{ attractionTypes.length }} loại hình · thêm {{ shopTotal }} cơ sở, cửa hàng</span>
         </article>
         <article class="ad-card kpi-card" :class="{ 'is-warning': hasStats && (stats?.products_missing_decision ?? 0) > 0 }">
           <div class="kpi-icon-wrap" :class="hasStats && (stats?.products_missing_decision ?? 0) > 0 ? 'is-warning' : 'is-neutral'">
@@ -420,7 +428,7 @@ onMounted(() => {
             <p>Bảng xếp hạng sẽ hiện khi người dân bắt đầu mở trang chi tiết sản phẩm.</p>
           </div>
         </article>
-        <StatChart kind="bar" title="Điểm du lịch theo loại hình" :description="`${locationTotal} điểm đang hiển thị trên bản đồ số`" :items="locationItems" :summary="describe(locationItems, 'điểm')" unit="điểm" :height="Math.max(160, locationItems.length * 40)" />
+        <StatChart kind="bar" title="Địa điểm trên bản đồ theo loại hình" :description="`${attractionTotal} điểm du lịch và ${shopTotal} cơ sở, cửa hàng đang hiển thị`" :items="locationItems" :summary="describe(locationItems, 'điểm')" unit="điểm" :height="Math.max(160, locationItems.length * 40)" />
       </div>
     </section>
   </div>
