@@ -41,3 +41,21 @@ def test_media_seed_images_have_free_license_author_and_source_page() -> None:
         assert image_url.startswith("https://upload.wikimedia.org/") and len(image_url) < 500
         assert credit.strip() and license_name in FREE_LICENSES
         assert page_url.startswith("https://commons.wikimedia.org/wiki/File:")
+
+
+ROUTES = ROOT / "database" / "seed_tuyen_tham_quan.sql"
+
+
+def test_route_stops_use_known_points_in_order() -> None:
+    sql = ROUTES.read_text(encoding="utf-8")
+    stops = re.findall(r"\('([a-z0-9-]+)', '([a-z0-9-]+)', (\d+), '", sql)
+    known = {row["slug"] for row in csv_rows()}
+    by_route: dict[str, list[int]] = {}
+    for route, location, position in stops:
+        assert location in known, location
+        by_route.setdefault(route, []).append(int(position))
+    assert len(by_route) == 3
+    assert all(positions == list(range(1, len(positions) + 1)) and len(positions) >= 2 for positions in by_route.values())
+    # Không tự đặt thời lượng khi chưa có nguồn.
+    assert "duration_text" not in sql
+
