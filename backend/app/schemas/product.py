@@ -1,5 +1,7 @@
 from datetime import date, datetime
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 
@@ -15,6 +17,11 @@ class ProductSubjectRead(BaseModel):
     district: str
 
 
+# Căn cứ để công khai: giấy chứng nhận còn hạn trong hệ thống, quyết định chính thức (nguồn A),
+# hoặc nguồn công khai (B1) chưa đối chiếu quyết định công nhận.
+ProductVerification = Literal["certificate", "decision", "public_source"]
+
+
 class ProductListItem(BaseModel):
     id: int
     name: str
@@ -26,6 +33,7 @@ class ProductListItem(BaseModel):
     rating_avg: float
     vietgap_code: str | None
     primary_image_url: str | None
+    verification: ProductVerification = "public_source"
     category: ProductCategoryRead
     subject: ProductSubjectRead
     created_at: datetime

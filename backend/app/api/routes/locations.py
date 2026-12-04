@@ -135,6 +135,7 @@ def get_location(slug: str, db: Session = Depends(get_db)) -> LocationDetail:
             joinedload(Product.category),
             joinedload(Product.subject),
             selectinload(Product.images),
+            selectinload(Product.source_links),
         )
         .order_by(Product.name.asc(), Product.id.asc())
     ).all()

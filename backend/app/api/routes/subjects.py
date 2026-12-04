@@ -57,6 +57,7 @@ def get_public_subject(subject_id: int, db: Session = Depends(get_db)) -> Public
             joinedload(Product.category),
             joinedload(Product.subject),
             selectinload(Product.images),
+            selectinload(Product.source_links),
         )
         .order_by(Product.name.asc(), Product.id.asc())
     ).all()

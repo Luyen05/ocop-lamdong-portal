@@ -37,7 +37,9 @@ from app.services.location_catalog import (
 
 router = APIRouter(prefix="/products", tags=["Products"])
 
-SortOption = Literal["newest", "name", "-name", "price", "-price", "rating"]
+SortOption = Literal["featured", "newest", "name", "-name", "price", "-price", "rating"]
+# Câu mô tả sinh tự động khi nhập dữ liệu: sản phẩm còn mang câu này chưa có mô tả thật.
+TEMPLATE_DESCRIPTIONS = ("chủ thể sẽ bổ sung mô tả chi tiết", "Dữ liệu mô tả tối thiểu được tổng hợp")
 
 
 def public_eligibility_filter():
@@ -105,6 +107,34 @@ def increment_views(db: Session, model, row_id: int, current_views: int) -> int:
     return current_views + 1
 
 
+def verification_of(product: Product) -> str:
+    if (
+        product.cert_code
+        and product.cert_issued_at
+        and product.cert_expires_at
+        and product.cert_expires_at >= date.today()
+        and product.issuing_authority
+    ):
+        return "certificate"
+    if any(link.evidence_role == "recognition" and link.verification_level == "A" for link in product.source_links):
+        return "decision"
+    return "public_source"
+
+
+def featured_order():
+    """Sản phẩm có mô tả thật lên trước; trong mỗi nhóm lần lượt mỗi chủ thể một sản phẩm để trang đầu
+    không bị một đơn vị đăng nhiều quy cách chiếm hết."""
+
+    templated = case(
+        (or_(*(Product.description.contains(phrase, autoescape=True) for phrase in TEMPLATE_DESCRIPTIONS)), 1),
+        else_=0,
+    )
+    turn = func.row_number().over(
+        partition_by=(Product.subject_id, templated), order_by=(Product.created_at.desc(), Product.id.desc())
+    )
+    return (templated.asc(), turn.asc(), Product.created_at.desc())
+
+
 def to_product_list_item(product: Product) -> ProductListItem:
     primary_image = product.images[0].image_url if product.images else None
     return ProductListItem(
@@ -118,6 +148,7 @@ def to_product_list_item(product: Product) -> ProductListItem:
         rating_avg=float(product.rating_avg),
         vietgap_code=product.vietgap_code,
         primary_image_url=primary_image,
+        verification=verification_of(product),
         category=ProductCategoryRead(
             id=product.category.id,
             name=product.category.name,
@@ -193,6 +224,7 @@ def list_products(
         else_=0,
     )
     sort_columns = {
+        "featured": featured_order(),
         "newest": (Product.created_at.desc(),),
         "name": (Product.name.asc(),),
         "-name": (Product.name.desc(),),
@@ -205,6 +237,7 @@ def list_products(
             joinedload(Product.category),
             joinedload(Product.subject),
             selectinload(Product.images),
+            selectinload(Product.source_links),
         )
         .order_by(*sort_columns[sort], Product.id.desc())
         .offset((page - 1) * page_size)
