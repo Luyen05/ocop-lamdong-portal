@@ -44,6 +44,31 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/tai-khoan/mat-khau',
+      name: 'password',
+      component: () => import('@/views/PasswordView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/quen-mat-khau',
+      name: 'forgot-password',
+      component: () => import('@/views/ForgotPasswordView.vue'),
+      meta: { layout: 'auth' },
+    },
+    {
+      // Đường dẫn trong thư (FRONTEND_BASE_URL/dat-lai-mat-khau?token=...).
+      path: '/dat-lai-mat-khau',
+      name: 'reset-password',
+      component: () => import('@/views/ResetPasswordView.vue'),
+      meta: { layout: 'auth' },
+    },
+    {
+      path: '/xac-nhan-email',
+      name: 'verify-email',
+      component: () => import('@/views/VerifyEmailView.vue'),
+      meta: { layout: 'auth' },
+    },
+    {
       path: '/tai-khoan/danh-gia',
       name: 'my-reviews',
       component: () => import('@/views/MyReviewsView.vue'),

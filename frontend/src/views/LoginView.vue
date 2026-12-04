@@ -44,7 +44,7 @@ async function submit(): Promise<void> {
   <AuthLayout title="Đăng nhập" subtitle="Dùng tài khoản OCOP Lâm Đồng của bạn.">
     <form class="d-grid gap-3" @submit.prevent="submit">
       <div v-if="wasRegistered" class="alert alert-success py-2" role="status">
-        Tạo tài khoản thành công. Bạn có thể đăng nhập ngay.
+        Tạo tài khoản thành công. Bạn có thể đăng nhập ngay, rồi xác nhận email trong trang Tài khoản.
       </div>
       <div v-if="accountLocked" class="alert alert-danger py-2" role="alert">
         Tài khoản của bạn đã bị quản trị viên khóa. Vui lòng liên hệ quản trị viên nếu cần hỗ trợ.
@@ -71,7 +71,12 @@ async function submit(): Promise<void> {
       </div>
 
       <div>
-        <label class="form-label fw-semibold" for="login-password">Mật khẩu</label>
+        <div class="password-label-row">
+          <label class="form-label fw-semibold mb-0" for="login-password">Mật khẩu</label>
+          <RouterLink class="forgot-link" :to="{ path: '/quen-mat-khau', query: email ? { email } : {} }">
+            Quên mật khẩu?
+          </RouterLink>
+        </div>
         <div class="input-group input-group-lg">
           <input
             id="login-password"
@@ -114,6 +119,19 @@ async function submit(): Promise<void> {
 </template>
 
 <style scoped>
+.password-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ocop-space-2);
+}
+
+.forgot-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
 .password-toggle {
   display: inline-grid;
   min-width: 48px;

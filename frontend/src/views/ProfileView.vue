@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
-import PasswordSettings from '@/components/auth/PasswordSettings.vue'
+import EmailSettings from '@/components/auth/EmailSettings.vue'
 import SocialAccountLinks from '@/components/auth/SocialAccountLinks.vue'
 
 import { getApiErrorMessage } from '@/services/api-error'
@@ -199,7 +199,15 @@ async function submit(): Promise<void> {
           </form>
         </section>
 
-        <PasswordSettings class="profile-form-card" />
+        <EmailSettings class="profile-form-card" />
+
+        <section class="profile-form-card" aria-labelledby="security-title">
+          <h2 id="security-title" class="h4 mb-1">Mật khẩu và bảo mật</h2>
+          <p class="mb-3 text-secondary">Đổi mật khẩu ở một trang riêng.</p>
+          <RouterLink class="ocop-btn-ghost profile-reviews-link" to="/tai-khoan/mat-khau" data-testid="password-link">
+            {{ user.has_password === false ? 'Đặt mật khẩu' : 'Đổi mật khẩu' }}
+          </RouterLink>
+        </section>
 
         <SocialAccountLinks class="profile-form-card" :just-linked="justLinked" />
         </div>

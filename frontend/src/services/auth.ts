@@ -2,6 +2,7 @@ import http from '@/services/http'
 import type {
   ChangePasswordPayload,
   LoginPayload,
+  MessageResponse,
   RegisterPayload,
   SocialAuthorizePayload,
   SocialCallbackPayload,
@@ -36,6 +37,27 @@ export async function updateMe(payload: UpdateProfilePayload): Promise<User> {
 /** Đổi mật khẩu, hoặc đặt mật khẩu lần đầu cho tài khoản tạo bằng Google/Facebook. */
 export async function changePassword(payload: ChangePasswordPayload): Promise<void> {
   await http.post('/auth/change-password', payload)
+}
+
+/** Luôn trả cùng một thông báo, kể cả khi email không có tài khoản. */
+export async function forgotPassword(email: string): Promise<MessageResponse> {
+  const response = await http.post<MessageResponse>('/auth/forgot-password', { email })
+  return response.data
+}
+
+export async function resetPassword(token: string, newPassword: string): Promise<MessageResponse> {
+  const response = await http.post<MessageResponse>('/auth/reset-password', { token, new_password: newPassword })
+  return response.data
+}
+
+export async function verifyEmail(token: string): Promise<MessageResponse> {
+  const response = await http.post<MessageResponse>('/auth/verify-email', { token })
+  return response.data
+}
+
+export async function resendVerification(): Promise<MessageResponse> {
+  const response = await http.post<MessageResponse>('/auth/resend-verification')
+  return response.data
 }
 
 export async function getSocialProviders(): Promise<SocialProvider[]> {

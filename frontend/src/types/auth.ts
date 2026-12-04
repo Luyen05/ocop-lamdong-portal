@@ -11,6 +11,9 @@ export interface User {
   role: UserRole
   /** false: tài khoản tạo bằng Google/Facebook, chưa có mật khẩu. */
   has_password?: boolean
+  email_verified?: boolean
+  /** Nhận email khi có kết quả duyệt. */
+  email_notifications?: boolean
   social_providers?: readonly SocialProvider[]
   created_at: string
   updated_at: string
@@ -38,6 +41,11 @@ export interface UpdateProfilePayload {
   full_name?: string
   phone?: string | null
   avatar_url?: string | null
+  email_notifications?: boolean
+}
+
+export interface MessageResponse {
+  message: string
 }
 
 /** Đổi mật khẩu; tài khoản chưa có mật khẩu (Google/Facebook) không gửi current_password. */

@@ -44,10 +44,10 @@ function makeUser(overrides: Partial<User> = {}): User {
   }
 }
 
-async function mountProfile(user: User) {
-  const { default: ProfileView } = await import('@/views/ProfileView.vue')
+async function mountPasswordPage(user: User) {
+  const { default: PasswordView } = await import('@/views/PasswordView.vue')
   mocks.user.value = user
-  const wrapper = mount(ProfileView, { global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } })
+  const wrapper = mount(PasswordView, { global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } })
   await flushPromises()
   return wrapper
 }
@@ -62,7 +62,7 @@ function apiError(status: number, message: string): AxiosError {
   })
 }
 
-describe('ProfileView: khung mật khẩu', () => {
+describe('PasswordView: trang mật khẩu riêng', () => {
   beforeEach(() => {
     mocks.changePassword.mockReset()
     mocks.refreshUser.mockReset()
@@ -71,7 +71,7 @@ describe('ProfileView: khung mật khẩu', () => {
   it('tài khoản có mật khẩu: đổi mật khẩu cần mật khẩu hiện tại rồi tải lại người dùng', async () => {
     mocks.changePassword.mockResolvedValue(undefined)
     mocks.refreshUser.mockResolvedValue(makeUser())
-    const wrapper = await mountProfile(makeUser())
+    const wrapper = await mountPasswordPage(makeUser())
     const section = wrapper.get('[data-testid="password-settings"]')
 
     expect(section.get('h2').text()).toBe('Mật khẩu')
@@ -97,7 +97,7 @@ describe('ProfileView: khung mật khẩu', () => {
       mocks.user.value = makeUser({ has_password: true, social_providers: ['google'] })
       return mocks.user.value
     })
-    const wrapper = await mountProfile(makeUser({ has_password: false, social_providers: ['google'] }))
+    const wrapper = await mountPasswordPage(makeUser({ has_password: false, social_providers: ['google'] }))
     const section = wrapper.get('[data-testid="password-settings"]')
 
     expect(section.get('h2').text()).toBe('Đặt mật khẩu')
@@ -108,13 +108,12 @@ describe('ProfileView: khung mật khẩu', () => {
     await flushPromises()
 
     expect(mocks.changePassword).toHaveBeenCalledWith({ new_password: 'MatKhauMoi456' })
-    expect(wrapper.get('[data-testid="login-methods"]').text()).toBe('Email và mật khẩu, Google')
     expect(wrapper.get('[data-testid="password-settings"] h2').text()).toBe('Mật khẩu')
     expect(wrapper.get('[data-testid="password-settings"] [role="status"]').text()).toContain('Đã đặt mật khẩu')
   })
 
   it('báo lỗi khi nhập lại không khớp hoặc mật khẩu quá ngắn, không gọi API', async () => {
-    const wrapper = await mountProfile(makeUser())
+    const wrapper = await mountPasswordPage(makeUser())
     const section = wrapper.get('[data-testid="password-settings"]')
 
     await section.get('#current-password').setValue('MatKhauCu123')
@@ -133,7 +132,7 @@ describe('ProfileView: khung mật khẩu', () => {
 
   it('hiện lỗi từ máy chủ khi mật khẩu hiện tại sai', async () => {
     mocks.changePassword.mockRejectedValue(apiError(400, 'Mật khẩu hiện tại không đúng.'))
-    const wrapper = await mountProfile(makeUser())
+    const wrapper = await mountPasswordPage(makeUser())
     const section = wrapper.get('[data-testid="password-settings"]')
 
     await section.get('#current-password').setValue('Sai')
@@ -147,7 +146,7 @@ describe('ProfileView: khung mật khẩu', () => {
   })
 
   it('nút hiện/ẩn mật khẩu đổi kiểu ô nhập và có nhãn', async () => {
-    const wrapper = await mountProfile(makeUser())
+    const wrapper = await mountPasswordPage(makeUser())
     const toggle = wrapper.get('button[aria-label="Hiện mật khẩu mới"]')
 
     await toggle.trigger('click')
