@@ -31,6 +31,8 @@ jobs:
     env:
       DEHAVI_SEED_TEST_DATABASE_URL: postgresql://postgres:ci-only-password@127.0.0.1:5432/dehavi_seed_test
       DEHAVI_ISOLATED_POSTGIS: "1"
+      # Test tích hợp: tự tạo và xóa database tạm trên cùng máy chủ PostGIS.
+      OCOP_POSTGIS_TEST_URL: postgresql://postgres:ci-only-password@127.0.0.1:5432/dehavi_seed_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

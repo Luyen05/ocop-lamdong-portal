@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 DB="${1:-ocop_kiem_tra}"
 SEEDS=(seed_dev seed_tourism_locations seed_public_reference seed_ocop_2025_2026 seed_product_workflow seed_dehavi_demo seed_dehavi_media
   seed_dalavi_reference seed_product_drafts_public_sources seed_nongsan_lamdong seed_nongsan_locations seed_tourism_media
-  seed_nongsan_lamdong seed_nongsan_locations seed_tourism_media)
+  seed_nongsan_lamdong seed_nongsan_locations seed_tourism_media seed_tuyen_tham_quan seed_tuyen_tham_quan)
 
 psql -v ON_ERROR_STOP=1 -q -d postgres -c "DROP DATABASE IF EXISTS \"$DB\"" -c "CREATE DATABASE \"$DB\""
 run() { psql -v ON_ERROR_STOP=1 -q -d "$DB" -f "$1" >/dev/null; }
