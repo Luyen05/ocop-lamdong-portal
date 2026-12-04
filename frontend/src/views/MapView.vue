@@ -779,7 +779,7 @@ onBeforeUnmount(() => {
           v-for="option in [
             { value: 'all', label: 'Tất cả', count: kindCounts.all },
             { value: 'attraction', label: 'Du lịch', count: kindCounts.attraction },
-            { value: 'shop', label: 'Cơ sở, cửa hàng', count: kindCounts.shop },
+            { value: 'shop', label: 'Cơ sở', count: kindCounts.shop },
           ] as const"
           :key="option.value"
           type="button"
